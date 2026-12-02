@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:52:12.527Z",
+  "updatedAt": "2026-12-02T12:52:24.265Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -83,8 +83,8 @@
     "2610424805": {
       "pid": "2610424805",
       "name": "NGUYỄN THỊ YẾN NHI",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "11 Tuổi",
       "dob": "23/10/2015",
       "address": "Xã Phú Nghĩa, Tỉnh Đồng Nai",
       "lastVisitId": "VS2610947810",
@@ -112,7 +112,28 @@
       "bloodGroup": "B Rh+",
       "genetics": "",
       "electrophoresis": "HbA: 96.6%, HbA2: 3.1%, HbF: 0.3%, HbE: 0%, HbCs: 0%, HbD: 0%, HbBart: 0%, HbH: 0% (25/11/26)",
-      "drugs": [],
+      "drugs": [
+        {
+          "key": "deferasirox125",
+          "name": "pms-Deferasirox 125mg",
+          "dose": "S:6",
+          "slg": "6",
+          "mgPerDay": 750,
+          "note": "Uống uống 8h",
+          "date": "24/11/26",
+          "ts": 1795486620000
+        },
+        {
+          "key": "deferoxamin",
+          "name": "Deferoxamin 500mg",
+          "dose": "S:760",
+          "slg": "2",
+          "mgPerDay": 760,
+          "note": "Tiêm truyền Hoà dd Nacl 0.9% đủ 500ml Truyền tĩnh mạch··trong 10h lúc 8h",
+          "date": "24/11/26",
+          "ts": 1795486620000
+        }
+      ],
       "transfusion": {
         "bloodGroup": "B Rh+",
         "volumeTotal": 350,
@@ -125,7 +146,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (B Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch truyền tĩnh mạch chậm trong 4 giờ  chiếu xạ. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-02T12:52:12.527Z"
+      "updatedAt": "2026-12-02T12:52:24.265Z"
     },
     "2610498600": {
       "pid": "2610498600",
