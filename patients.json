@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:51:34.202Z",
+  "updatedAt": "2026-12-02T12:51:47.580Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -87,22 +87,29 @@
       "age": "",
       "dob": "23/10/2015",
       "address": "Xã Phú Nghĩa, Tỉnh Đồng Nai",
-      "lastVisitId": "VS2610947810",
+      "lastVisitId": "VS2610947810_23",
       "weight": "19",
       "height": "110",
       "anthroDate": "23/11/26",
-      "iron": "",
-      "ironDate": "",
+      "iron": "32.34",
+      "ironDate": "23/11/26",
       "ferritin": "",
       "ferritinDate": "",
-      "hgbHistory": [],
-      "bloodGroup": "",
+      "hgbHistory": [
+        {
+          "val": "8.2",
+          "date": "23/11/26",
+          "fullTime": "23/11/2026 14:36:47",
+          "ts": 1795419407000
+        }
+      ],
+      "bloodGroup": "B Rh(D)+",
       "genetics": "",
-      "electrophoresis": "",
+      "electrophoresis": "HbA: 96.6%, HbA2: 3.1%, HbF: 0.3%, HbE: 0%, HbCs: 0%, HbD: 0%, HbBart: 0%, HbH: 0% (25/11/26)",
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-02T12:51:34.202Z"
+      "updatedAt": "2026-12-02T12:51:47.580Z"
     },
     "2610498600": {
       "pid": "2610498600",
