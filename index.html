@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>ThalTrack — Quản lý Bệnh nhân Thalassemia</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --warn: #d97706;
+            --info: #0284c7;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg); color: var(--text); padding-bottom: 40px;
+        }
+        header {
+            background: var(--primary); color: #fff; padding: 12px 16px;
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+        }
+        header h1 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 6px; }
+        .hd-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        button {
+            border: none; border-radius: 7px; padding: 7px 11px; font-size: 13px;
+            font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
+        .btn-light:hover { background: rgba(255,255,255,0.28); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .btn-danger { background: var(--danger); color: #fff; }
+
+        .container { max-width: 1400px; margin: 14px auto; padding: 0 12px; }
+
+        .toolbar {
+            background: var(--card); padding: 12px; border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 12px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .search-row input {
+            flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 14px; outline: none;
+        }
+        .search-row input:focus { border-color: var(--primary); }
+        .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chip {
+            padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+            background: #e2e8f0; color: #334155; cursor: pointer; border: none;
+        }
+        .chip.active { background: var(--primary); color: #fff; }
+        .stats-bar { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+        /* Table view (Desktop) */
+        .table-wrap {
+            background: var(--card); border-radius: 10px; overflow: auto;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1050px; }
+        th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: #f8fafc; font-size: 12px; color: #475569; position: sticky; top: 0; }
+        tr:hover td { background: #f8fafc; }
+
+        /* Card view (Android Mobile) */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+        .p-card {
+            background: var(--card); border-radius: 12px; padding: 13px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 4px solid var(--primary);
+        }
+        .p-card-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+        .p-name { font-weight: 700; font-size: 15px; color: var(--text); }
+        .p-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .p-section { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; }
+        .p-kv { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+        .p-label { color: var(--muted); font-size: 12px; }
+
+        .tag {
+            display: inline-block; padding: 2px 7px; border-radius: 99px;
+            font-size: 11px; font-weight: 700; margin: 1px 2px 1px 0;
+        }
+        .tag-red { background: #fee2e2; color: #b91c1c; }
+        .tag-blue { background: #e0f2fe; color: #0369a1; }
+        .tag-amber { background: #fef3c7; color: #92400e; }
+        .tag-green { background: #dcfce7; color: #15803d; }
+
+        /* Modal */
+        .backdrop {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200;
+            display: none; align-items: center; justify-content: center; padding: 12px;
+        }
+        .backdrop.open { display: flex; }
+        .modal {
+            background: #fff; width: min(680px, 100%); max-height: 90vh;
+            border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .modal-hd {
+            background: var(--primary); color: #fff; padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-bd { padding: 14px 16px; overflow-y: auto; flex: 1; }
+        .modal-ft { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .field label { font-size: 12px; font-weight: 600; color: #475569; }
+        .field input, .field textarea {
+            padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; font-family: inherit;
+        }
+        .log-box {
+            background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px;
+            font-family: Consolas, monospace; font-size: 12px; max-height: 55vh; overflow-y: auto;
+        }
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px;
+            font-size: 13px; font-weight: 600; z-index: 999; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🩸 ThalTrack</h1>
+        <div class="hd-actions">
+            <button class="btn-light" id="btn-sync">🔄 Đồng bộ</button>
+            <button class="btn-light" id="btn-view-toggle">📱/💻 Giao diện</button>
+            <button class="btn-light" id="btn-export">📥 Xuất CSV</button>
+            <button class="btn-light" id="btn-log">🐞 Log</button>
+            <button class="btn-light" id="btn-settings">⚙️ Cài đặt</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="toolbar">
+            <div class="search-row">
+                <input id="search-input" type="search" placeholder="🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc...">
+                <button class="btn-primary" id="btn-add">+ Thêm BN</button>
+            </div>
+            <div class="chips" id="filter-chips">
+                <button class="chip active" data-filter="all">Tất cả</button>
+                <button class="chip" data-filter="deferasirox">Deferasirox</button>
+                <button class="chip" data-filter="deferoxamin">Deferoxamin</button>
+                <button class="chip" data-filter="hytinon">Hytinon</button>
+                <button class="chip" data-filter="xa">Truyền Xạ</button>
+                <button class="chip" data-filter="loc">Có Bộ lọc</button>
+                <button class="chip" data-filter="rua">Có Rửa</button>
+                <button class="chip" data-filter="highfer">Ferritin ≥ 2500</button>
+            </div>
+            <div class="stats-bar">
+                <span id="stat-count">0 bệnh nhân</span>
+                <span id="stat-updated">Chưa đồng bộ</span>
+            </div>
+        </div>
+
+        <div id="content-area"></div>
+    </div>
+
+    <!-- Modal Cài đặt GitHub -->
+    <div class="backdrop" id="modal-settings">
+        <div class="modal">
+            <div class="modal-hd">
+                <b>⚙️ Cấu hình GitHub Private Repo</b>
+                <button class="btn-light" onclick="closeModal('modal-settings')">✕</button>
+            </div>
+            <div class="modal-bd">
+                <div class="form-grid">
+                    <div class="field"><label>GitHub Username (Owner)</label><input id="s-owner" placeholder="username"></div>
+                    <div class="field"><label>Private Repo Name</label><input id="s-repo" placeholder="thal-data-private"></div>
+                    <div class="field"><label>Branch</label><input id="s-branch" value="main"></div>
+                    <div class="field"><label>File Path</label><input id="s-path" value="patients.json"></div>
+                </div>
+                <div class="field">
+                    <label>Personal Access Token (PAT) — lưu trong localStorage trình duyệt này</label>
+                    <input id="s-token" type="password" placeholder="github_pat_...">
+                </div>
+            </div>
+            <div class="modal-ft">
+                <button class="btn-secondary" onclick="closeModal('modal-settings')">Đóng</button>
+                <button class="btn-primary" id="btn-save-settings">💾 Lưu & Tải dữ liệu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm / Sửa BN -->
+    <div class="backdrop" id="modal-edit">
+        <div class="modal">
+            <div class="modal-hd">
+                <b id="edit-title">Chỉnh sửa bệnh nhân</b>
+                <button class="btn-light" onclick="closeModal('modal-edit')">✕</button>
+            </div>
+            <div class="modal-bd">
+                <div class="form-grid">
+                    <div class="field"><label>Mã bệnh nhân (PID) *</label><input id="e-pid"></div>
+                    <div class="field"><label>Họ và tên</label><input id="e-name"></div>
+                    <div class="field"><label>Tuổi</label><input id="e-age"></div>
+                    <div class="field"><label>Ngày sinh (DD/MM/YYYY)</label><input id="e-dob"></div>
+                    <div class="field"><label>Cân nặng (kg)</label><input id="e-weight"></div>
+                    <div class="field"><label>Nhóm máu</label><input id="e-bg"></div>
+                    <div class="field"><label>Sắt (µmol/L)</label><input id="e-iron"></div>
+                    <div class="field"><label>Ferritin (ng/mL)</label><input id="e-ferritin"></div>
+                </div>
+                <div class="field"><label>Địa chỉ (Xã/Tỉnh)</label><input id="e-address"></div>
+                <div class="field"><label>Gen Thalassemia</label><input id="e-gen"></div>
+                <div class="field"><label>Điện di huyết sắc tố</label><input id="e-elec"></div>
+                <div class="field"><label>Ghi chú</label><textarea id="e-note" rows="2"></textarea></div>
+            </div>
+            <div class="modal-ft">
+                <button class="btn-danger" id="btn-delete-patient" style="margin-right:auto;display:none;">🗑️ Xóa BN</button>
+                <button class="btn-secondary" onclick="closeModal('modal-edit')">Hủy</button>
+                <button class="btn-primary" id="btn-save-patient">☁️ Lưu lên GitHub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Debug Log -->
+    <div class="backdrop" id="modal-log">
+        <div class="modal">
+            <div class="modal-hd">
+                <b>🐞 Nhật ký hoạt động & Lỗi (Debug Log)</b>
+                <button class="btn-light" onclick="closeModal('modal-log')">✕</button>
+            </div>
+            <div class="modal-bd">
+                <div style="display:flex;gap:8px;margin-bottom:8px;">
+                    <button class="btn-secondary" id="btn-copy-log">📋 Copy Log</button>
+                    <button class="btn-danger" id="btn-clear-log">🗑️ Xóa Log</button>
+                </div>
+                <div class="log-box" id="log-box"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const CFG_KEY = 'thal_webapp_cfg_v1';
+const CACHE_KEY = 'thal_webapp_cache_v1';
+let db = { version: 1, updatedAt: '', patients: {} };
+let remoteSha = null;
+let currentFilter = 'all';
+let viewMode = window.innerWidth < 820 ? 'card' : 'table';
+const LOGS = [];
+
+function log(level, mod, msg, detail = null) {
+    const time = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+    LOGS.unshift({ time, level, mod, msg, detail });
+    if (LOGS.length > 200) LOGS.pop();
+    console.log(`[ThalApp][${level}][${mod}] ${msg}`, detail || '');
+    renderLogs();
+}
+
+function renderLogs() {
+    const box = document.getElementById('log-box');
+    if (!box) return;
+    const colors = { INFO: '#38bdf8', SUCCESS: '#4ade80', WARN: '#fbbf24', ERROR: '#f87171' };
+    box.innerHTML = LOGS.map(l => `
+        <div style="margin-bottom:5px;border-bottom:1px solid #1e293b;padding-bottom:3px;">
+            <span style="color:#94a3b8">[${l.time}]</span>
+            <span style="color:${colors[l.level]};font-weight:bold">[${l.level}][${l.mod}]</span>
+            ${esc(l.msg)}
+            ${l.detail ? `<div style="color:#cbd5e1;padding-left:12px;font-size:11px;">${esc(JSON.stringify(l.detail))}</div>` : ''}
+        </div>
+    `).join('') || 'Chưa có log.';
+}
+
+function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+}
+
+function esc(s) {
+    return String(s ?? '').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+}
+function normVN(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
+}
+function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+}
+function b64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+}
+function daysSince(shortDate) {
+    if (!shortDate) return null;
+    const m = shortDate.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (!m) return null;
+    let [, d, mo, y] = m;
+    if (y.length === 2) y = '20' + y;
+    const diff = Math.floor((Date.now() - new Date(+y, +mo - 1, +d).getTime()) / 86400000);
+    return diff >= 0 ? diff : null;
+}
+
+function getCfg() {
+    try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch { return {}; }
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+async function syncFromGitHub() {
+    const cfg = getCfg();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+        log('WARN', 'GITHUB', 'Chưa cấu hình GitHub. Mở Cài đặt.');
+        openModal('modal-settings');
+        return;
+    }
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'patients.json'}?ref=${encodeURIComponent(cfg.branch || 'main')}&_t=${Date.now()}`;
+    log('INFO', 'GITHUB', `Đang tải dữ liệu từ ${cfg.owner}/${cfg.repo}...`);
+    try {
+        const res = await fetch(url, {
+            cache: 'no-store',
+            headers: {
+                'Authorization': `Bearer ${cfg.token}`,
+                'Accept': 'application/vnd.github+json'
+            }
+        });
+        const data = await res.json();
+        if (!res.ok) throw { status: res.status, message: data.message || res.statusText };
+        remoteSha = data.sha;
+        db = JSON.parse(b64ToUtf8(data.content || '') || '{"version":1,"patients":{}}');
+        if (!db.patients) db.patients = {};
+        localStorage.setItem(CACHE_KEY, JSON.stringify(db));
+        log('SUCCESS', 'GITHUB', `Đồng bộ xong: ${Object.keys(db.patients).length} BN (SHA ${remoteSha.slice(0,7)})`);
+        toast(`Đã đồng bộ ${Object.keys(db.patients).length} bệnh nhân`);
+        render();
+    } catch (err) {
+        log('ERROR', 'GITHUB', `Lỗi tải (${err.status || 'NET'}): ${err.message}`, err);
+        toast(`Lỗi đồng bộ: ${err.message}`);
+    }
+}
+
+async function pushToGitHub(commitMsg) {
+    const cfg = getCfg();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+        toast('Chưa cấu hình GitHub!');
+        return false;
+    }
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'patients.json'}`;
+    db.updatedAt = new Date().toISOString();
+    const body = {
+        message: commitMsg,
+        content: utf8ToB64(JSON.stringify(db, null, 2)),
+        branch: cfg.branch || 'main'
+    };
+    if (remoteSha) body.sha = remoteSha;
+
+    try {
+        log('INFO', 'GITHUB', `Đang ghi lên GitHub: ${commitMsg}`);
+        const res = await fetch(url, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${cfg.token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) throw { status: res.status, message: data.message || res.statusText };
+        remoteSha = data.content.sha;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(db));
+        log('SUCCESS', 'GITHUB', `Đã lưu thành công (SHA ${remoteSha.slice(0,7)})`);
+        toast('Đã lưu lên GitHub!');
+        render();
+        return true;
+    } catch (err) {
+        log('ERROR', 'GITHUB', `Lỗi ghi (${err.status || 'NET'}): ${err.message}`, err);
+        toast(`Lỗi lưu (${err.status}): ${err.message}`);
+        return false;
+    }
+}
+
+function getFilteredList() {
+    const q = normVN(document.getElementById('search-input').value);
+    return Object.values(db.patients || {})
+        .filter(p => {
+            if (q && !normVN(JSON.stringify(p)).includes(q)) return false;
+            const drugsNorm = normVN((p.drugs || []).map(d => d.name).join(' '));
+            if (currentFilter === 'deferasirox') return drugsNorm.includes('deferasirox');
+            if (currentFilter === 'deferoxamin') return drugsNorm.includes('deferoxamin');
+            if (currentFilter === 'hytinon') return drugsNorm.includes('hytinon');
+            if (currentFilter === 'xa') return p.transfusion?.irradiated;
+            if (currentFilter === 'loc') return p.transfusion?.filtered;
+            if (currentFilter === 'rua') return p.transfusion?.washed;
+            if (currentFilter === 'highfer') return parseFloat(p.ferritin) >= 2500;
+            return true;
+        })
+        .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+}
+
+function formatClinicalHelpers(p) {
+    const w = parseFloat(p.weight);
+    const helpers = [];
+    if (w > 0 && p.drugs?.length) {
+        p.drugs.forEach(d => {
+            if (d.mgPerDay > 0) {
+                helpers.push(`${d.name.split(' ')[0]}: ${(d.mgPerDay / w).toFixed(1)} mg/kg/ng`);
+            }
+        });
+    }
+    if (w > 0 && p.transfusion?.volumeTotal > 0) {
+        helpers.push(`HCK: ${(p.transfusion.volumeTotal / w).toFixed(1)} ml/kg`);
+    }
+    return helpers;
+}
+
+function render() {
+    const list = getFilteredList();
+    document.getElementById('stat-count').textContent = `Hiển thị ${list.length} / ${Object.keys(db.patients || {}).length} bệnh nhân`;
+    document.getElementById('stat-updated').textContent = db.updatedAt
+        ? `Cập nhật: ${new Date(db.updatedAt).toLocaleString('vi-VN')}`
+        : 'Chưa có dữ liệu đồng bộ';
+
+    const area = document.getElementById('content-area');
+    if (!list.length) {
+        area.innerHTML = `<div style="text-align:center;padding:40px;color:#64748b;background:#fff;border-radius:10px;">Chưa có bệnh nhân nào khớp bộ lọc.</div>`;
+        return;
+    }
+
+    if (viewMode === 'table') {
+        area.innerHTML = `
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bệnh nhân / Mã BN</th>
+                            <th>CN</th>
+                            <th>HGB (2 lần gần nhất)</th>
+                            <th>Sắt / Ferritin</th>
+                            <th>Thuốc & Liều/kg</th>
+                            <th>Truyền máu gần nhất</th>
+                            <th>Gen / Điện di</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(p => {
+                            const hgb = (p.hgbHistory || []).slice(0, 2).map(h => `<div><b>${esc(h.val)}</b> <small>(${esc(h.date)})</small></div>`).join('') || '-';
+                            const ferNum = parseFloat(p.ferritin);
+                            const ferTag = ferNum >= 2500 ? 'tag-red' : (ferNum >= 1000 ? 'tag-amber' : 'tag-green');
+                            const tf = p.transfusion;
+                            const dSince = tf?.date ? daysSince(tf.date) : null;
+                            const helpers = formatClinicalHelpers(p);
+                            return `
+                                <tr>
+                                    <td>
+                                        <b>${esc(p.name)}</b><br>
+                                        <span class="tag tag-blue">${esc(p.pid)}</span> <small>${esc(p.age)} ${p.dob ? `(${esc(p.dob)})` : ''}</small><br>
+                                        <small style="color:#64748b">${esc(p.address || '')}</small>
+                                    </td>
+                                    <td>${p.weight ? `<b>${esc(p.weight)} kg</b><br><small>${esc(p.anthroDate || '')}</small>` : '-'}</td>
+                                    <td>${hgb}</td>
+                                    <td>
+                                        Fe: <b>${esc(p.iron || '-')}</b> <small>${p.ironDate ? `(${esc(p.ironDate)})` : ''}</small><br>
+                                        Fer: ${p.ferritin ? `<span class="tag ${ferTag}">${esc(p.ferritin)}</span> <small>${p.ferritinDate ? `(${esc(p.ferritinDate)})` : ''}</small>` : '-'}
+                                    </td>
+                                    <td>
+                                        ${(p.drugs || []).map(d => `<div>• <b>${esc(d.name)}</b>: ${esc(d.dose)} <small>${d.date ? `(${esc(d.date)})` : ''}</small></div>`).join('') || '-'}
+                                        ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:11px;font-weight:600;">${esc(helpers.join(' | '))}</div>` : ''}
+                                    </td>
+                                    <td>
+                                        ${tf ? `
+                                            <div><b>${esc(tf.bloodGroup || p.bloodGroup || '?')}</b> • <b>${esc(tf.volumeDetail || tf.volumeTotal)} ml</b></div>
+                                            <small>${esc(tf.date || '')} ${dSince !== null ? `(${dSince} ngày trước)` : ''}</small>
+                                            <div style="margin-top:3px;">
+                                                ${tf.irradiated ? '<span class="tag tag-red">Xạ</span>' : ''}
+                                                ${tf.filtered ? '<span class="tag tag-blue">Bộ lọc</span>' : ''}
+                                                ${tf.washed ? '<span class="tag tag-amber">Rửa</span>' : ''}
+                                            </div>
+                                        ` : (p.bloodGroup ? `<span class="tag tag-blue">${esc(p.bloodGroup)}</span>` : '-')}
+                                    </td>
+                                    <td>
+                                        <small>${esc(p.genetics || '')}</small>
+                                        ${p.electrophoresis ? `<div><small style="color:#475569">${esc(p.electrophoresis)}</small></div>` : ''}
+                                        ${p.note ? `<div style="margin-top:3px;color:#b45309;font-size:11px;">📝 ${esc(p.note)}</div>` : ''}
+                                    </td>
+                                    <td><button class="btn-secondary" onclick="openEdit('${esc(p.pid)}')">✏️</button></td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    } else {
+        area.innerHTML = `<div class="card-grid">${list.map(p => {
+            const hgb = (p.hgbHistory || []).slice(0, 2).map(h => `<b>${esc(h.val)}</b>(${esc(h.date)})`).join('  |  ') || '-';
+            const tf = p.transfusion;
+            const dSince = tf?.date ? daysSince(tf.date) : null;
+            const helpers = formatClinicalHelpers(p);
+            const ferNum = parseFloat(p.ferritin);
+            const ferTag = ferNum >= 2500 ? 'tag-red' : (ferNum >= 1000 ? 'tag-amber' : 'tag-green');
+            return `
+                <div class="p-card">
+                    <div class="p-card-hd">
+                        <div>
+                            <div class="p-name">${esc(p.name)}</div>
+                            <div class="p-sub"><b>${esc(p.pid)}</b> • ${esc(p.age)} ${p.weight ? `• <b>${esc(p.weight)} kg</b>` : ''}</div>
+                            ${p.address ? `<div class="p-sub">${esc(p.address)}</div>` : ''}
+                        </div>
+                        <button class="btn-secondary" style="padding:5px 8px;" onclick="openEdit('${esc(p.pid)}')">✏️</button>
+                    </div>
+
+                    <div class="p-section">
+                        <div class="p-kv"><span class="p-label">HGB 2 lần gần nhất</span><span>${hgb}</span></div>
+                        <div class="p-kv"><span class="p-label">Sắt / Ferritin</span>
+                            <span>Fe: <b>${esc(p.iron || '-')}</b> | Fer: ${p.ferritin ? `<span class="tag ${ferTag}">${esc(p.ferritin)}</span>` : '-'}</span>
+                        </div>
+                    </div>
+
+                    ${(p.drugs && p.drugs.length) ? `
+                        <div class="p-section">
+                            <div class="p-label" style="margin-bottom:3px;">Thuốc:</div>
+                            ${p.drugs.map(d => `<div>• <b>${esc(d.name)}</b>: ${esc(d.dose)}</div>`).join('')}
+                            ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:12px;font-weight:600;">⚡ ${esc(helpers.join(' | '))}</div>` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${tf ? `
+                        <div class="p-section">
+                            <div class="p-kv">
+                                <span class="p-label">🩸 Truyền máu (${esc(tf.date || '?')}${dSince !== null ? ` • ${dSince}ng` : ''})</span>
+                                <b>${esc(tf.bloodGroup || p.bloodGroup || '?')} • ${esc(tf.volumeDetail || tf.volumeTotal)}ml</b>
+                            </div>
+                            <div>
+                                ${tf.irradiated ? '<span class="tag tag-red">Có Xạ</span>' : ''}
+                                ${tf.filtered ? '<span class="tag tag-blue">Có Bộ lọc</span>' : ''}
+                                ${tf.washed ? '<span class="tag tag-amber">Có Rửa</span>' : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${(p.genetics || p.electrophoresis || p.note) ? `
+                        <div class="p-section" style="font-size:12px;color:#475569;">
+                            ${p.genetics ? `<div><b>Gen:</b> ${esc(p.genetics)}</div>` : ''}
+                            ${p.electrophoresis ? `<div><b>Điện di:</b> ${esc(p.electrophoresis)}</div>` : ''}
+                            ${p.note ? `<div style="color:#b45309;margin-top:2px;">📝 ${esc(p.note)}</div>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('')}</div>`;
+    }
+}
+
+window.openEdit = function(pid = '') {
+    const p = pid ? db.patients[pid] : null;
+    document.getElementById('edit-title').textContent = p ? `Sửa BN: ${p.name}` : 'Thêm bệnh nhân mới';
+    document.getElementById('e-pid').value = p?.pid || '';
+    document.getElementById('e-pid').disabled = !!p;
+    document.getElementById('e-name').value = p?.name || '';
+    document.getElementById('e-age').value = p?.age || '';
+    document.getElementById('e-dob').value = p?.dob || '';
+    document.getElementById('e-weight').value = p?.weight || '';
+    document.getElementById('e-bg').value = p?.bloodGroup || '';
+    document.getElementById('e-iron').value = p?.iron || '';
+    document.getElementById('e-ferritin').value = p?.ferritin || '';
+    document.getElementById('e-address').value = p?.address || '';
+    document.getElementById('e-gen').value = p?.genetics || '';
+    document.getElementById('e-elec').value = p?.electrophoresis || '';
+    document.getElementById('e-note').value = p?.note || '';
+
+    const delBtn = document.getElementById('btn-delete-patient');
+    delBtn.style.display = p ? 'inline-flex' : 'none';
+    delBtn.onclick = async () => {
+        if (!confirm(`Xóa bệnh nhân ${p.name} (${p.pid})?`)) return;
+        delete db.patients[p.pid];
+        if (await pushToGitHub(`Delete BN ${p.pid}`)) closeModal('modal-edit');
+    };
+    openModal('modal-edit');
+};
+
+document.getElementById('btn-save-patient').onclick = async () => {
+    const pid = document.getElementById('e-pid').value.trim();
+    if (!pid) return toast('Cần nhập Mã bệnh nhân!');
+    const old = db.patients[pid] || { pid, hgbHistory: [], drugs: [] };
+    db.patients[pid] = {
+        ...old,
+        pid,
+        name: document.getElementById('e-name').value.trim(),
+        age: document.getElementById('e-age').value.trim(),
+        dob: document.getElementById('e-dob').value.trim(),
+        weight: document.getElementById('e-weight').value.trim(),
+        bloodGroup: document.getElementById('e-bg').value.trim(),
+        iron: document.getElementById('e-iron').value.trim(),
+        ferritin: document.getElementById('e-ferritin').value.trim(),
+        address: document.getElementById('e-address').value.trim(),
+        genetics: document.getElementById('e-gen').value.trim(),
+        electrophoresis: document.getElementById('e-elec').value.trim(),
+        note: document.getElementById('e-note').value.trim(),
+        updatedAt: new Date().toISOString()
+    };
+    if (await pushToGitHub(`Edit BN ${pid} from WebApp`)) closeModal('modal-edit');
+};
+
+document.getElementById('btn-export').onclick = () => {
+    const list = getFilteredList();
+    const headers = ['MaBN','HoTen','Tuoi','NgaySinh','DiaChi','CanNang','HGB_1','HGB_2','Sat','Ferritin','Thuoc','NhomMau','TheTich_ml','NgayTruyen','Xa','BoLoc','Rua','Gen','DienDi','GhiChu'];
+    const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = list.map(p => {
+        const h1 = p.hgbHistory?.[0] ? `${p.hgbHistory[0].val}(${p.hgbHistory[0].date})` : '';
+        const h2 = p.hgbHistory?.[1] ? `${p.hgbHistory[1].val}(${p.hgbHistory[1].date})` : '';
+        const drugs = (p.drugs || []).map(d => `${d.name} (${d.dose})`).join('; ');
+        const tf = p.transfusion || {};
+        return [
+            p.pid, p.name, p.age, p.dob, p.address, p.weight, h1, h2, p.iron, p.ferritin,
+            drugs, tf.bloodGroup || p.bloodGroup, tf.volumeDetail || tf.volumeTotal, tf.date,
+            tf.irradiated ? 'Có' : '', tf.filtered ? 'Có' : '', tf.washed ? 'Có' : '',
+            p.genetics, p.electrophoresis, p.note
+        ].map(csvCell).join(',');
+    });
+    const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Thalassemia_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    log('SUCCESS', 'EXPORT', `Đã xuất CSV (${list.length} dòng)`);
+};
+
+document.getElementById('btn-sync').onclick = syncFromGitHub;
+document.getElementById('btn-add').onclick = () => openEdit('');
+document.getElementById('btn-view-toggle').onclick = () => { viewMode = viewMode === 'table' ? 'card' : 'table'; render(); };
+document.getElementById('btn-log').onclick = () => { renderLogs(); openModal('modal-log'); };
+document.getElementById('btn-settings').onclick = () => {
+    const c = getCfg();
+    document.getElementById('s-owner').value = c.owner || '';
+    document.getElementById('s-repo').value = c.repo || '';
+    document.getElementById('s-branch').value = c.branch || 'main';
+    document.getElementById('s-path').value = c.path || 'patients.json';
+    document.getElementById('s-token').value = c.token || '';
+    openModal('modal-settings');
+};
+document.getElementById('btn-save-settings').onclick = () => {
+    const cfg = {
+        owner: document.getElementById('s-owner').value.trim(),
+        repo: document.getElementById('s-repo').value.trim(),
+        branch: document.getElementById('s-branch').value.trim() || 'main',
+        path: document.getElementById('s-path').value.trim() || 'patients.json',
+        token: document.getElementById('s-token').value.trim()
+    };
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    closeModal('modal-settings');
+    syncFromGitHub();
+};
+document.getElementById('btn-copy-log').onclick = () => {
+    navigator.clipboard.writeText(LOGS.map(l => `[${l.time}][${l.level}][${l.mod}] ${l.msg} ${l.detail ? JSON.stringify(l.detail) : ''}`).join('\n'));
+    toast('Đã copy Log!');
+};
+document.getElementById('btn-clear-log').onclick = () => { LOGS.length = 0; renderLogs(); };
+document.getElementById('search-input').oninput = render;
+document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    ch.classList.add('active');
+    currentFilter = ch.dataset.filter;
+    render();
+});
+
+// Khởi chạy: nạp cache cục bộ trước rồi đồng bộ từ GitHub
+try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.patients) { db = cached; render(); }
+} catch {}
+if (getCfg().token) syncFromGitHub(); else openModal('modal-settings');
+</script>
+</body>
+</html>
