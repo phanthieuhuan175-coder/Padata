@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:11:29.441Z",
+  "updatedAt": "2026-12-02T12:11:38.308Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -124,22 +124,29 @@
       "age": "",
       "dob": "11/11/2016",
       "address": "Xã Mai Sơn, Tỉnh Sơn La",
-      "lastVisitId": "VS2610946972",
+      "lastVisitId": "VS2610946972_23",
       "weight": "26",
       "height": "132",
       "anthroDate": "23/11/26",
-      "iron": "",
-      "ironDate": "",
-      "ferritin": "",
-      "ferritinDate": "",
-      "hgbHistory": [],
-      "bloodGroup": "",
+      "iron": "31.94",
+      "ironDate": "23/11/26",
+      "ferritin": "3033",
+      "ferritinDate": "23/11/26",
+      "hgbHistory": [
+        {
+          "val": "11.2",
+          "date": "23/11/26",
+          "fullTime": "23/11/2026 13:49:48",
+          "ts": 1795416588000
+        }
+      ],
+      "bloodGroup": "B Rh(D)+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-02T12:11:29.441Z"
+      "updatedAt": "2026-12-02T12:11:38.308Z"
     },
     "2610576149": {
       "pid": "2610576149",
