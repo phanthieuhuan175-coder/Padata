@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:08:51.797Z",
+  "updatedAt": "2026-12-02T12:11:29.441Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -116,6 +116,30 @@
       "transfusion": null,
       "note": "",
       "updatedAt": "2026-12-02T10:25:09.516Z"
+    },
+    "2610511287": {
+      "pid": "2610511287",
+      "name": "LÙ NGUYÊN KHANG",
+      "gender": "",
+      "age": "",
+      "dob": "11/11/2016",
+      "address": "Xã Mai Sơn, Tỉnh Sơn La",
+      "lastVisitId": "VS2610946972",
+      "weight": "26",
+      "height": "132",
+      "anthroDate": "23/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T12:11:29.441Z"
     },
     "2610576149": {
       "pid": "2610576149",
