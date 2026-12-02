@@ -1,7 +1,31 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:05:55.409Z",
+  "updatedAt": "2026-12-02T12:06:16.357Z",
   "patients": {
+    "2610374404": {
+      "pid": "2610374404",
+      "name": "NGUYỄN DUY KHANG",
+      "gender": "",
+      "age": "",
+      "dob": "12/01/2019",
+      "address": "Xã An Viễn, Tỉnh Đồng Nai",
+      "lastVisitId": "VS2610947142",
+      "weight": "21",
+      "height": "115",
+      "anthroDate": "23/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T12:06:16.357Z"
+    },
     "2610499488": {
       "pid": "2610499488",
       "name": "Hà Lương Hoài An",
