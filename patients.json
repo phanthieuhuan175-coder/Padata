@@ -1,5 +1,105 @@
 {
   "version": 1,
-  "updatedAt": "",
-  "patients": {}
+  "updatedAt": "2026-12-02T12:05:55.409Z",
+  "patients": {
+    "2610499488": {
+      "pid": "2610499488",
+      "name": "Hà Lương Hoài An",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "Xã Ea Knốp, Tỉnh Đắk Lắk",
+      "lastVisitId": "",
+      "weight": "25",
+      "height": "126",
+      "anthroDate": "23/11/26",
+      "iron": "24.23",
+      "ironDate": "23/11/26",
+      "ferritin": "3964",
+      "ferritinDate": "23/11/26",
+      "hgbHistory": [
+        {
+          "val": "12.5",
+          "date": "30/11/26",
+          "fullTime": "30/11/2026 12:32:09",
+          "ts": 1796016729000
+        },
+        {
+          "val": "10.0",
+          "date": "23/11/26",
+          "fullTime": "23/11/2026 11:06:33",
+          "ts": 1795406793000
+        }
+      ],
+      "bloodGroup": "B Rh(D)+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T10:25:09.516Z"
+    },
+    "2610576149": {
+      "pid": "2610576149",
+      "name": "LÝ THỊ DIỆP BÍCH",
+      "gender": "Nữ",
+      "age": "6 Tuổi",
+      "dob": "05/02/2020",
+      "address": "Xã Nâm Nung, Tỉnh Lâm Đồng",
+      "lastVisitId": "VS2610966619",
+      "weight": "17",
+      "height": "106",
+      "anthroDate": "02/12/26",
+      "iron": "55.21",
+      "ironDate": "02/12/26",
+      "ferritin": "1080.3",
+      "ferritinDate": "02/12/26",
+      "hgbHistory": [
+        {
+          "val": "9.5",
+          "date": "02/12/26",
+          "fullTime": "02/12/2026 13:05:52",
+          "ts": 1796191552000
+        }
+      ],
+      "bloodGroup": "O Rh(D)+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [
+        {
+          "key": "deferasirox125",
+          "name": "pms-Deferasirox 125mg",
+          "dose": "S:4",
+          "slg": "4",
+          "mgPerDay": 500,
+          "note": "Uống uống 8h,",
+          "date": "04/12/26",
+          "ts": 1796343660000
+        },
+        {
+          "key": "hytinon",
+          "name": "Hytinon 500mg",
+          "dose": "SL:1",
+          "slg": "1",
+          "mgPerDay": 500,
+          "note": "Uống 8h",
+          "date": "04/12/26",
+          "ts": 1796343660000
+        },
+        {
+          "key": "deferoxamin",
+          "name": "Deferoxamin 500mg",
+          "dose": "S:680",
+          "slg": "2",
+          "mgPerDay": 680,
+          "note": "Tiêm truyền HÒA NACL 0.9% 500ML TRUYỀN 10h LÚC 8H",
+          "date": "04/12/26",
+          "ts": 1796343660000
+        }
+      ],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T10:20:31.259Z"
+    }
+  }
 }
