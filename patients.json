@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:38:57.336Z",
+  "updatedAt": "2026-12-02T12:51:34.202Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -79,6 +79,30 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:08:51.797Z"
+    },
+    "2610424805": {
+      "pid": "2610424805",
+      "name": "NGUYỄN THỊ YẾN NHI",
+      "gender": "",
+      "age": "",
+      "dob": "23/10/2015",
+      "address": "Xã Phú Nghĩa, Tỉnh Đồng Nai",
+      "lastVisitId": "VS2610947810",
+      "weight": "19",
+      "height": "110",
+      "anthroDate": "23/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T12:51:34.202Z"
     },
     "2610498600": {
       "pid": "2610498600",
