@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:38:08.766Z",
+  "updatedAt": "2026-12-02T12:38:39.511Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -83,8 +83,8 @@
     "2610498600": {
       "pid": "2610498600",
       "name": "VƯƠNG NGỌC LAN VY",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "2 Tuổi",
       "dob": "05/12/2024",
       "address": "Xã Ea Nuôl, Tỉnh Đắk Lắk",
       "lastVisitId": "VS2610905665",
@@ -112,7 +112,28 @@
       "bloodGroup": "O Rh+",
       "genetics": "",
       "electrophoresis": "",
-      "drugs": [],
+      "drugs": [
+        {
+          "key": "deferasirox250",
+          "name": "pms-Deferasirox 250mg",
+          "dose": "S:1",
+          "slg": "1",
+          "mgPerDay": 250,
+          "note": "Uống 8h",
+          "date": "09/11/26",
+          "ts": 1794188640000
+        },
+        {
+          "key": "deferoxamin",
+          "name": "Deferoxamin 500mg",
+          "dose": "S:200",
+          "slg": "1",
+          "mgPerDay": 200,
+          "note": "Truyền tĩnh mạch Hoà dd NaCl 0.9% 250 mL truyền TM trong 10h lúc 8h",
+          "date": "09/11/26",
+          "ts": 1794188640000
+        }
+      ],
       "transfusion": {
         "bloodGroup": "O Rh+",
         "volumeTotal": 250,
@@ -125,7 +146,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , XẠ. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-02T12:38:08.766Z"
+      "updatedAt": "2026-12-02T12:38:39.511Z"
     },
     "2610499488": {
       "pid": "2610499488",
