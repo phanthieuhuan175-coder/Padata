@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:33:25.429Z",
+  "updatedAt": "2026-12-02T12:37:40.040Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -79,6 +79,30 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:08:51.797Z"
+    },
+    "2610498600": {
+      "pid": "2610498600",
+      "name": "VƯƠNG NGỌC LAN VY",
+      "gender": "",
+      "age": "",
+      "dob": "05/12/2024",
+      "address": "Xã Ea Nuôl, Tỉnh Đắk Lắk",
+      "lastVisitId": "VS2610946944",
+      "weight": "8.5",
+      "height": "82",
+      "anthroDate": "23/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-02T12:37:40.040Z"
     },
     "2610499488": {
       "pid": "2610499488",
