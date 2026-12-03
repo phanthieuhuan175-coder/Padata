@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:40:34.818Z",
+  "updatedAt": "2026-12-03T04:40:39.762Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -773,16 +773,23 @@
       "age": "4 Tuổi",
       "dob": "28/12/2022",
       "address": "Phường Điện Bàn, Thành phố Đà Nẵng",
-      "lastVisitId": "VS2610968960",
+      "lastVisitId": "VS2610968960_2",
       "weight": "16",
       "height": "95",
       "anthroDate": "02/12/26",
-      "iron": "",
-      "ironDate": "",
-      "ferritin": "",
-      "ferritinDate": "",
-      "hgbHistory": [],
-      "bloodGroup": "",
+      "iron": "15.65",
+      "ironDate": "02/12/26",
+      "ferritin": "1330.5",
+      "ferritinDate": "02/12/26",
+      "hgbHistory": [
+        {
+          "val": "9.3",
+          "date": "02/12/26",
+          "fullTime": "02/12/2026 21:40:19",
+          "ts": 1796222419000
+        }
+      ],
+      "bloodGroup": "O Rh(D)+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [
@@ -799,7 +806,7 @@
       ],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-03T04:40:34.818Z"
+      "updatedAt": "2026-12-03T04:40:39.762Z"
     },
     "0014022": {
       "pid": "0014022",
