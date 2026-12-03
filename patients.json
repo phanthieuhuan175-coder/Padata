@@ -1,7 +1,52 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:40:39.762Z",
+  "updatedAt": "2026-12-03T04:41:07.858Z",
   "patients": {
+    "2610109435": {
+      "pid": "2610109435",
+      "name": "TRẦN HUỲNH NGỌC HÂN",
+      "gender": "Nữ",
+      "age": "13 Tuổi",
+      "dob": "25/06/2013",
+      "address": "Phường Buôn Hồ, Tỉnh Đắk Lắk",
+      "lastVisitId": "VS2610970134",
+      "weight": "26",
+      "height": "122",
+      "anthroDate": "03/12/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [
+        {
+          "key": "hytinon",
+          "name": "Hytinon 500mg",
+          "dose": "S:1",
+          "slg": "1",
+          "mgPerDay": 500,
+          "note": "Uống 9h",
+          "date": "04/12/26",
+          "ts": 1796346000000
+        },
+        {
+          "key": "deferasirox125",
+          "name": "pms-Deferasirox 125mg",
+          "dose": "S:6",
+          "slg": "6",
+          "mgPerDay": 750,
+          "note": "Uống uống 9h",
+          "date": "04/12/26",
+          "ts": 1796346000000
+        }
+      ],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-03T04:41:07.858Z"
+    },
     "2610374404": {
       "pid": "2610374404",
       "name": "NGUYỄN DUY KHANG",
