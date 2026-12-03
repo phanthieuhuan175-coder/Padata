@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:33:36.180Z",
+  "updatedAt": "2026-12-03T09:34:25.615Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
       "name": "PHẠM MINH ĐỨC",
-      "gender": "",
-      "age": "",
+      "gender": "Nam",
+      "age": "15 Tuổi",
       "dob": "18/01/2011",
       "address": "Phường Bình Tân, Thành phố Hồ Chí Minh",
       "lastVisitId": "VS2610904387",
@@ -21,7 +21,28 @@
       "bloodGroup": "O Rh+",
       "genetics": "",
       "electrophoresis": "",
-      "drugs": [],
+      "drugs": [
+        {
+          "key": "deferasirox250",
+          "name": "pms-Deferasirox 250mg",
+          "dose": "S:4",
+          "slg": "4",
+          "mgPerDay": 1000,
+          "note": "Uống 8h",
+          "date": "04/11/26",
+          "ts": 1793762340000
+        },
+        {
+          "key": "deferoxamin",
+          "name": "Deferoxamin 500mg",
+          "dose": "S:840",
+          "slg": "2",
+          "mgPerDay": 840,
+          "note": "Tiêm truyền Hoà dd Nacl 0.9% đủ 500ml Truyền tĩnh mạch··trong 10h lúc 8h",
+          "date": "04/11/26",
+          "ts": 1793762340000
+        }
+      ],
       "transfusion": {
         "bloodGroup": "O Rh+",
         "volumeTotal": 600,
@@ -34,7 +55,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , XẠ. Chiều 1 Túi/ Bịch \n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền TM 4H, XẠ. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-03T09:33:36.180Z"
+      "updatedAt": "2026-12-03T09:34:25.615Z"
     },
     "2610109435": {
       "pid": "2610109435",
