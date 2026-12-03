@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:23:54.432Z",
+  "updatedAt": "2026-12-03T09:24:28.417Z",
   "patients": {
     "2610109435": {
       "pid": "2610109435",
@@ -149,14 +149,14 @@
       "age": "11 Tuổi",
       "dob": "23/10/2015",
       "address": "Xã Phú Nghĩa, Tỉnh Đồng Nai",
-      "lastVisitId": "VS2610947810",
+      "lastVisitId": "VS2610947810_23",
       "weight": "19",
       "height": "110",
       "anthroDate": "23/11/26",
       "iron": "32.34",
       "ironDate": "23/11/26",
-      "ferritin": "",
-      "ferritinDate": "",
+      "ferritin": ">2000",
+      "ferritinDate": "23/11/26",
       "hgbHistory": [
         {
           "val": "11.0",
@@ -208,7 +208,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (B Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch truyền tĩnh mạch chậm trong 4 giờ  chiếu xạ. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-02T12:52:24.265Z"
+      "updatedAt": "2026-12-03T09:24:28.417Z"
     },
     "2610432555": {
       "pid": "2610432555",
