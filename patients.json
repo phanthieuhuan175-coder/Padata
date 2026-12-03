@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:39:50.447Z",
+  "updatedAt": "2026-12-03T04:40:34.818Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -765,6 +765,41 @@
       },
       "note": "",
       "updatedAt": "2026-12-03T04:30:06.950Z"
+    },
+    "2610625168": {
+      "pid": "2610625168",
+      "name": "VÕ NHƯ HOÀNG PHÁT",
+      "gender": "Nam",
+      "age": "4 Tuổi",
+      "dob": "28/12/2022",
+      "address": "Phường Điện Bàn, Thành phố Đà Nẵng",
+      "lastVisitId": "VS2610968960",
+      "weight": "16",
+      "height": "95",
+      "anthroDate": "02/12/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [
+        {
+          "key": "deferasirox125",
+          "name": "pms-Deferasirox 125mg",
+          "dose": "S:4",
+          "slg": "4",
+          "mgPerDay": 500,
+          "note": "Uống uống 9h",
+          "date": "06/12/26",
+          "ts": 1796520060000
+        }
+      ],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-03T04:40:34.818Z"
     },
     "0014022": {
       "pid": "0014022",
