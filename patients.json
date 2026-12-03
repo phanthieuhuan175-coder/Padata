@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:29:17.628Z",
+  "updatedAt": "2026-12-03T04:29:33.319Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -502,10 +502,10 @@
       "weight": "30",
       "height": "144",
       "anthroDate": "12/11/26",
-      "iron": "",
-      "ironDate": "",
-      "ferritin": "",
-      "ferritinDate": "",
+      "iron": "20.85",
+      "ironDate": "12/11/26",
+      "ferritin": "7041",
+      "ferritinDate": "12/11/26",
       "hgbHistory": [
         {
           "val": "9.6",
@@ -518,15 +518,21 @@
           "date": "26/11/26",
           "fullTime": "26/11/2026 12:33:28",
           "ts": 1795671208000
+        },
+        {
+          "val": "6.3",
+          "date": "12/11/26",
+          "fullTime": "12/11/2026 13:47:33",
+          "ts": 1794466053000
         }
       ],
-      "bloodGroup": "",
+      "bloodGroup": "B Rh(D)+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-03T04:29:17.628Z"
+      "updatedAt": "2026-12-03T04:29:33.319Z"
     }
   }
 }
