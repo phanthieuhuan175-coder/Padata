@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <meta name="mobile-web-app-capable" content="yes">
     <title>ThalTrack — Quản lý Bệnh nhân Thalassemia</title>
     <style>
@@ -312,6 +315,12 @@ function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 async function syncFromGitHub() {
+    if (!navigator.onLine) {
+        log('INFO', 'OFFLINE', 'Không có kết nối mạng — đang hiển thị dữ liệu lưu cục bộ.');
+        document.getElementById('stat-updated').textContent = '📴 Chế độ Offline (bản lưu gần nhất)';
+        toast('📴 Đang mở ở chế độ Offline');
+        return;
+    }
     const cfg = getCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) {
         log('WARN', 'GITHUB', 'Chưa cấu hình GitHub. Mở Cài đặt.');
@@ -675,6 +684,17 @@ try {
     if (cached && cached.patients) { db = cached; render(); }
 } catch {}
 if (getCfg().token) syncFromGitHub(); else openModal('modal-settings');
+    if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(() => log('SUCCESS', 'PWA', 'Service Worker đã kích hoạt (hỗ trợ Offline).'))
+            .catch(err => log('ERROR', 'PWA', 'Lỗi đăng ký Service Worker', err.message));
+    });
+}
+window.addEventListener('online', () => {
+    toast('🌐 Đã có mạng — đang đồng bộ lại...');
+    syncFromGitHub();
+});
 </script>
 </body>
 </html>
