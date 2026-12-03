@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:31:36.760Z",
+  "updatedAt": "2026-12-03T09:31:46.030Z",
   "patients": {
     "2610109435": {
       "pid": "2610109435",
@@ -989,8 +989,8 @@
     "2610601804": {
       "pid": "2610601804",
       "name": "NGUYỄN HÀ LINH",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "8 Tuổi",
       "dob": "28/01/2018",
       "address": "Phường Khương Đình, Thành phố Hà Nội",
       "lastVisitId": "VS2610919207",
@@ -1005,7 +1005,18 @@
       "bloodGroup": "A Rh+",
       "genetics": "",
       "electrophoresis": "",
-      "drugs": [],
+      "drugs": [
+        {
+          "key": "deferasirox125",
+          "name": "pms-Deferasirox 125mg",
+          "dose": "S:6",
+          "slg": "6",
+          "mgPerDay": 750,
+          "note": "Uống 8h",
+          "date": "14/11/26",
+          "ts": 1794622140000
+        }
+      ],
       "transfusion": {
         "bloodGroup": "A Rh+",
         "volumeTotal": 350,
@@ -1018,7 +1029,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (A Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch truyền tĩnh mạch 4 giờ,. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-03T09:31:36.760Z"
+      "updatedAt": "2026-12-03T09:31:46.030Z"
     },
     "2610603954": {
       "pid": "2610603954",
