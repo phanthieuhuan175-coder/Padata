@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:20:54.136Z",
+  "updatedAt": "2026-12-03T04:29:02.409Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -490,6 +490,30 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:31:24.656Z"
+    },
+    "2610603954": {
+      "pid": "2610603954",
+      "name": "HÀ DUY HÙNG",
+      "gender": "",
+      "age": "",
+      "dob": "03/01/2015",
+      "address": "Xã Đắk Sắk, Tỉnh Lâm Đồng",
+      "lastVisitId": "VS2610924002",
+      "weight": "30",
+      "height": "144",
+      "anthroDate": "12/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-03T04:29:02.409Z"
     }
   }
 }
