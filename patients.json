@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:43:52.960Z",
+  "updatedAt": "2026-12-03T04:43:57.026Z",
   "patients": {
     "2610109435": {
       "pid": "2610109435",
@@ -673,16 +673,22 @@
       "weight": "22",
       "height": "115",
       "anthroDate": "11/11/26",
-      "iron": "60.69",
-      "ironDate": "27/11/26",
-      "ferritin": "3509",
-      "ferritinDate": "27/11/26",
+      "iron": "50.49",
+      "ironDate": "11/11/26",
+      "ferritin": "3381",
+      "ferritinDate": "11/11/26",
       "hgbHistory": [
         {
           "val": "11.2",
           "date": "27/11/26",
           "fullTime": "27/11/2026 12:49:53",
           "ts": 1795758593000
+        },
+        {
+          "val": "11.9",
+          "date": "11/11/26",
+          "fullTime": "11/11/2026 13:18:51",
+          "ts": 1794377931000
         }
       ],
       "bloodGroup": "O Rh+",
@@ -722,7 +728,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch TRUYỀN TĨNH MẠCH 4H. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-03T04:43:52.960Z"
+      "updatedAt": "2026-12-03T04:43:57.026Z"
     },
     "2610576149": {
       "pid": "2610576149",
