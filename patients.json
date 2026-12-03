@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:30:18.944Z",
+  "updatedAt": "2026-12-03T04:37:02.250Z",
   "patients": {
     "2610374404": {
       "pid": "2610374404",
@@ -194,6 +194,40 @@
       },
       "note": "",
       "updatedAt": "2026-12-03T04:20:54.136Z"
+    },
+    "2610498449": {
+      "pid": "2610498449",
+      "name": "HÀ VĨNH THÔNG",
+      "gender": "Nam",
+      "age": "10 Tuổi",
+      "dob": "22/04/2016",
+      "address": "Xã Ea Knốp, Tỉnh Đắk Lắk",
+      "lastVisitId": "VS2610953778",
+      "weight": "28",
+      "height": "137",
+      "anthroDate": "26/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "B Rh+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": {
+        "bloodGroup": "B Rh+",
+        "volumeTotal": 500,
+        "volumeDetail": "500 (250+250)",
+        "irradiated": true,
+        "filtered": false,
+        "washed": false,
+        "date": "30/11/26",
+        "ts": 1796024640000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (B Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 02 Túi/ Bịch. Truyền tĩnh mạch truyền tĩnh mạch 4 giờ,xạ. Chiều 2 Túi/ Bịch"
+      },
+      "note": "",
+      "updatedAt": "2026-12-03T04:37:02.250Z"
     },
     "2610498600": {
       "pid": "2610498600",
