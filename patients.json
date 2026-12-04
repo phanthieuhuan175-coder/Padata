@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:36:12.871Z",
+  "updatedAt": "2026-12-04T12:35:53.243Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -105,7 +105,7 @@
           "mgPerDay": 500,
           "note": "Uống 9h",
           "date": "05/12/26",
-          "ts": 1796432400000
+          "ts": 1796432940000
         },
         {
           "key": "deferasirox125",
@@ -115,7 +115,17 @@
           "mgPerDay": 750,
           "note": "Uống uống 9h",
           "date": "05/12/26",
-          "ts": 1796432400000
+          "ts": 1796432940000
+        },
+        {
+          "key": "deferoxamin",
+          "name": "Deferoxamin 500mg",
+          "dose": "S:1,000",
+          "slg": "2",
+          "mgPerDay": 1000,
+          "note": "Tiêm truyền HÒA NACL 0.9% 500ML TRUYỀN 10h LÚC 8H",
+          "date": "05/12/26",
+          "ts": 1796432940000
         }
       ],
       "transfusion": {
@@ -130,7 +140,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n- Rửa hồng cầu/tiểu cầu bằng máy ly tâm lạnh\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền TM 4H, RỬA. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-03T08:08:10.316Z"
+      "updatedAt": "2026-12-04T12:35:53.243Z"
     },
     "2610374404": {
       "pid": "2610374404",
