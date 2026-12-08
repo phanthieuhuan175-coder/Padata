@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:28:18.045Z",
+  "updatedAt": "2026-12-08T13:28:29.268Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -379,11 +379,11 @@
     "2610437101": {
       "pid": "2610437101",
       "name": "BÙI HOÀNG NHƯ Ý",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "9 tuổi (NS: 10/05/2017)",
       "dob": "",
       "address": "",
-      "lastVisitId": "VS2610979483",
+      "lastVisitId": "2610437101",
       "weight": "22",
       "height": "",
       "anthroDate": "",
@@ -398,15 +398,64 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:28:18.045Z",
+      "updatedAt": "2026-12-08T13:28:29.268Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "",
         "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
-          "updatedAt": "",
-          "items": {}
+          "updatedAt": "2026-12-08T13:28:29.268Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "4.6",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:11",
+              "ts": 1796690771000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "65.0",
+              "unit": "%",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:11",
+              "ts": 1796690771000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "3.0",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:11",
+              "ts": 1796690771000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "10.2",
+              "unit": "g/dL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:11",
+              "ts": 1796690771000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "170",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:11",
+              "ts": 1796690771000
+            },
+            "Định lượng Cyclosporine": {
+              "name": "Định lượng Cyclosporine",
+              "val": "198.5",
+              "unit": "ng/mL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 10:22:51",
+              "ts": 1796700171000
+            }
+          }
         }
       }
     },
