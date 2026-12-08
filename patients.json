@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:44:30.850Z",
+  "updatedAt": "2026-12-08T13:45:44.546Z",
   "patients": {
     "2510089199": {
       "pid": "2510089199",
@@ -1442,6 +1442,40 @@
               "ts": 1794534053000
             }
           }
+        }
+      }
+    },
+    "2610547740": {
+      "pid": "2610547740",
+      "name": "LÊ NGỌC HÂN",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610929915",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:45:44.546Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "2025-07-01",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
