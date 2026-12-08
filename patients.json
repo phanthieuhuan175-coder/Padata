@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:51:23.721Z",
+  "updatedAt": "2026-12-08T13:51:28.694Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -474,15 +474,136 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:51:23.720Z",
+      "updatedAt": "2026-12-08T13:51:28.694Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "",
         "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
-          "updatedAt": "",
-          "items": {}
+          "updatedAt": "2026-12-08T13:51:28.694Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "9.6",
+              "unit": "K/µL",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 07:47:35",
+              "ts": 1791938855000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "60.8",
+              "unit": "%",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 07:47:35",
+              "ts": 1791938855000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "5.8",
+              "unit": "K/µL",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 07:47:35",
+              "ts": 1791938855000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "10.2",
+              "unit": "g/dL",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 07:47:35",
+              "ts": 1791938855000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "418",
+              "unit": "K/µL",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 07:47:35",
+              "ts": 1791938855000
+            },
+            "Định lượng Creatinine": {
+              "name": "Định lượng Creatinine",
+              "val": "37.4",
+              "unit": "µmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Bilirubin T.P": {
+              "name": "Bilirubin T.P",
+              "val": "3.29",
+              "unit": "µmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Bilirubin TT": {
+              "name": "Bilirubin TT",
+              "val": "1.97",
+              "unit": "µmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Đo hoạt độ AST (GOT)": {
+              "name": "Đo hoạt độ AST (GOT)",
+              "val": "26.5",
+              "unit": "U/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Đo hoạt độ ALT (GPT)": {
+              "name": "Đo hoạt độ ALT (GPT)",
+              "val": "11.4",
+              "unit": "U/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Na+": {
+              "name": "Na+",
+              "val": "136.6",
+              "unit": "mmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "K+": {
+              "name": "K+",
+              "val": "4.14",
+              "unit": "mmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "CL-": {
+              "name": "CL-",
+              "val": "105.5",
+              "unit": "mmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Định lượng Mg": {
+              "name": "Định lượng Mg",
+              "val": "0.731",
+              "unit": "mmol/L",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 08:26:00",
+              "ts": 1791941160000
+            },
+            "Định lượng Cyclosporine": {
+              "name": "Định lượng Cyclosporine",
+              "val": "105.6",
+              "unit": "ng/mL",
+              "date": "14/10/26",
+              "fullTime": "14/10/2026 11:24:10",
+              "ts": 1791951850000
+            }
+          }
         }
       }
     },
