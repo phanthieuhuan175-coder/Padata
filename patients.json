@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:49:40.419Z",
+  "updatedAt": "2026-12-08T13:50:05.598Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -2573,6 +2573,40 @@
       },
       "note": "",
       "updatedAt": "2026-12-03T04:30:06.950Z"
+    },
+    "2610606873": {
+      "pid": "2610606873",
+      "name": "TRẦN VIẾT THIỆN",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610929638",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:50:05.598Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
     },
     "2610611582": {
       "pid": "2610611582",
