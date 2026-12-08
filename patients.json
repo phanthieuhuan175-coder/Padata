@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:50:25.252Z",
+  "updatedAt": "2026-12-08T13:51:23.721Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -451,6 +451,40 @@
       },
       "note": "",
       "updatedAt": "2026-12-04T12:35:53.243Z"
+    },
+    "2610257190": {
+      "pid": "2610257190",
+      "name": "HỒ ÁNH DƯƠNG",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610856001",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:51:23.720Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
     },
     "2610374404": {
       "pid": "2610374404",
