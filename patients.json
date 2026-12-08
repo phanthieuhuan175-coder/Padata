@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:31:40.158Z",
+  "updatedAt": "2026-12-08T13:31:48.911Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -850,11 +850,11 @@
     "2610515678": {
       "pid": "2610515678",
       "name": "NGUYỄN BẢO CHÂU",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "11 tuổi (NS: 10/10/2015)",
       "dob": "",
       "address": "",
-      "lastVisitId": "VS2610979580",
+      "lastVisitId": "2610515678",
       "weight": "30",
       "height": "",
       "anthroDate": "",
@@ -869,7 +869,7 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:31:40.158Z",
+      "updatedAt": "2026-12-08T13:31:48.911Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "2026-07-01",
@@ -878,8 +878,105 @@
         ],
         "problemNotes": [],
         "latestLabs": {
-          "updatedAt": "",
-          "items": {}
+          "updatedAt": "2026-12-08T13:31:48.911Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "4.1",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:17",
+              "ts": 1796690777000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "74.9",
+              "unit": "%",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:17",
+              "ts": 1796690777000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "3.1",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:17",
+              "ts": 1796690777000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "8.6",
+              "unit": "g/dL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:17",
+              "ts": 1796690777000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "249",
+              "unit": "K/µL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 07:46:17",
+              "ts": 1796690777000
+            },
+            "Định lượng Creatinine": {
+              "name": "Định lượng Creatinine",
+              "val": "55",
+              "unit": "µmol/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Bilirubin T.P": {
+              "name": "Bilirubin T.P",
+              "val": "23.2",
+              "unit": "µmol/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Bilirubin TT": {
+              "name": "Bilirubin TT",
+              "val": "12.2",
+              "unit": "µmol/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Đo hoạt độ AST (GOT)": {
+              "name": "Đo hoạt độ AST (GOT)",
+              "val": "31.1",
+              "unit": "U/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Đo hoạt độ ALT (GPT)": {
+              "name": "Đo hoạt độ ALT (GPT)",
+              "val": "401",
+              "unit": "U/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Định lượng Mg": {
+              "name": "Định lượng Mg",
+              "val": "0.795",
+              "unit": "mmol/L",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 08:00:07",
+              "ts": 1796691607000
+            },
+            "Định lượng Cyclosporine": {
+              "name": "Định lượng Cyclosporine",
+              "val": "474.8",
+              "unit": "ng/mL",
+              "date": "08/12/26",
+              "fullTime": "08/12/2026 12:07:07",
+              "ts": 1796706427000
+            }
+          }
         }
       }
     },
