@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:30:59.926Z",
+  "updatedAt": "2026-12-08T13:31:40.158Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -846,6 +846,42 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:12:36.224Z"
+    },
+    "2610515678": {
+      "pid": "2610515678",
+      "name": "NGUYỄN BẢO CHÂU",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610979580",
+      "weight": "30",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:31:40.158Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "2026-07-01",
+        "chimerismDates": [
+          "2026-12-08"
+        ],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
     },
     "2610551080": {
       "pid": "2610551080",
