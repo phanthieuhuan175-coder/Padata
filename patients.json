@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:51:43.093Z",
+  "updatedAt": "2026-12-08T13:52:27.432Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -309,6 +309,40 @@
               "ts": 1794795568000
             }
           }
+        }
+      }
+    },
+    "2510094674": {
+      "pid": "2510094674",
+      "name": "LÊ HOÀNG MINH ANH",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610926097",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:52:27.432Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
