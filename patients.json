@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:47:52.475Z",
+  "updatedAt": "2026-12-08T13:48:11.187Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -923,6 +923,40 @@
               "ts": 1796690771000
             }
           }
+        }
+      }
+    },
+    "2610473573": {
+      "pid": "2610473573",
+      "name": "BÙI HOÀNG THIÊN",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610929592",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:48:11.187Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
