@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:45:53.560Z",
+  "updatedAt": "2026-12-08T13:47:04.898Z",
   "patients": {
     "2510089199": {
       "pid": "2510089199",
@@ -768,6 +768,40 @@
               "ts": 1796690771000
             }
           }
+        }
+      }
+    },
+    "2610497735": {
+      "pid": "2610497735",
+      "name": "BÙI THÙY DƯƠNG",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610929895",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:47:04.898Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "2025-05-19",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
