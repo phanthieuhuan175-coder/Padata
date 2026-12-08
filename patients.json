@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:27:17.755Z",
+  "updatedAt": "2026-12-08T13:28:18.045Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -375,6 +375,40 @@
       },
       "note": "",
       "updatedAt": "2026-12-03T04:20:54.136Z"
+    },
+    "2610437101": {
+      "pid": "2610437101",
+      "name": "BÙI HOÀNG NHƯ Ý",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610979483",
+      "weight": "22",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:28:18.045Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
     },
     "2610498449": {
       "pid": "2610498449",
