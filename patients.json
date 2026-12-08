@@ -1,7 +1,41 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:47:13.103Z",
+  "updatedAt": "2026-12-08T13:47:31.894Z",
   "patients": {
+    "2510060174": {
+      "pid": "2510060174",
+      "name": "ĐẶNG THANH MAI THƯ",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610929666",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:47:31.894Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
+    },
     "2510089199": {
       "pid": "2510089199",
       "name": "PHẠM LÊ HOÀNG VƯƠNG",
