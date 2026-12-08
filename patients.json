@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:31:48.911Z",
+  "updatedAt": "2026-12-08T13:34:57.189Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -219,6 +219,40 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:08:51.797Z"
+    },
+    "2610401788": {
+      "pid": "2610401788",
+      "name": "ĐỖ MINH THƯ",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610926117",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:34:57.189Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
+        }
+      }
     },
     "2610424805": {
       "pid": "2610424805",
