@@ -1,7 +1,7 @@
 {
-  "name": "ThalTrack - Quản lý Thalassemia",
+  "name": "ThalTrack - Quản lý Thalassemia & Sau ghép",
   "short_name": "ThalTrack",
-  "description": "Tra cứu và theo dõi thông số bệnh nhân Thalassemia",
+  "description": "Tra cứu và theo dõi thông số bệnh nhân Thalassemia và bệnh nhân Sau ghép tế bào gốc",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
