@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:34:57.189Z",
+  "updatedAt": "2026-12-08T13:35:30.865Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -228,7 +228,7 @@
       "dob": "",
       "address": "",
       "lastVisitId": "VS2610926117",
-      "weight": "",
+      "weight": "22",
       "height": "",
       "anthroDate": "",
       "iron": "",
@@ -242,10 +242,10 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:34:57.189Z",
+      "updatedAt": "2026-12-08T13:35:30.865Z",
       "postTransplant": {
         "enabled": true,
-        "transplantDate": "",
+        "transplantDate": "2026-06-30",
         "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
