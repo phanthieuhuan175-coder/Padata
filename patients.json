@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:35:37.727Z",
+  "updatedAt": "2026-12-08T13:36:15.202Z",
   "patients": {
     "2610015444": {
       "pid": "2610015444",
@@ -1132,6 +1132,40 @@
               "ts": 1796706427000
             }
           }
+        }
+      }
+    },
+    "2610524079": {
+      "pid": "2610524079",
+      "name": "HOÀNG TRÀ MY",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610926146",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "updatedAt": "2026-12-08T13:36:15.202Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
