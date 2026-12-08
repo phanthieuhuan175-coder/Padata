@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T13:47:35.099Z",
+  "updatedAt": "2026-12-08T13:47:52.475Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -24,14 +24,14 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:47:35.099Z",
+      "updatedAt": "2026-12-08T13:47:52.475Z",
       "postTransplant": {
         "enabled": true,
-        "transplantDate": "",
+        "transplantDate": "2024-11-27",
         "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
-          "updatedAt": "2026-12-08T13:47:35.099Z",
+          "updatedAt": "2026-12-08T13:47:52.475Z",
           "items": {
             "WBC": {
               "name": "WBC",
