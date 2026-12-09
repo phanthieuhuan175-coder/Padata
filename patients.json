@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T14:01:43.339Z",
+  "updatedAt": "2026-12-09T08:18:19.387Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -2525,7 +2525,8 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h ,. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-08T13:23:35.464Z"
+      "updatedAt": "2026-12-09T08:18:19.387Z",
+      "thalNotes": []
     },
     "2610567185": {
       "pid": "2610567185",
