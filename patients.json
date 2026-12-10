@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:18:19.387Z",
+  "updatedAt": "2026-12-10T01:48:08.564Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -1235,6 +1235,38 @@
           }
         }
       }
+    },
+    "2610452811": {
+      "pid": "2610452811",
+      "name": "NGUYỄN PHẠM KHÁNH MI",
+      "gender": "",
+      "age": "",
+      "dob": "24/06/2015",
+      "address": "Phường Đông Ninh Hòa, Tỉnh Khánh Hòa",
+      "lastVisitId": "VS2610916716",
+      "weight": "38.5",
+      "height": "150",
+      "anthroDate": "09/11/26",
+      "iron": "50.13",
+      "ironDate": "09/11/26",
+      "ferritin": "3832",
+      "ferritinDate": "09/11/26",
+      "hgbHistory": [
+        {
+          "val": "11.0",
+          "date": "09/11/26",
+          "fullTime": "09/11/2026 12:15:35",
+          "ts": 1794201335000
+        }
+      ],
+      "bloodGroup": "A Rh(D)+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-10T01:48:08.564Z"
     },
     "2610473573": {
       "pid": "2610473573",
