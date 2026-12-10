@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:48:20.638Z",
+  "updatedAt": "2026-12-10T09:48:29.803Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -2688,7 +2688,14 @@
       "ironDate": "",
       "ferritin": "",
       "ferritinDate": "",
-      "hgbHistory": [],
+      "hgbHistory": [
+        {
+          "val": "11.2",
+          "date": "09/12/26",
+          "fullTime": "09/12/2026 11:04:43",
+          "ts": 1796789083000
+        }
+      ],
       "bloodGroup": "",
       "genetics": "",
       "electrophoresis": "",
@@ -2696,7 +2703,7 @@
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-10T09:48:20.638Z"
+      "updatedAt": "2026-12-10T09:48:29.803Z"
     },
     "2610581103": {
       "pid": "2610581103",
