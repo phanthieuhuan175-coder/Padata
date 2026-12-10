@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:48:03.938Z",
+  "updatedAt": "2026-12-10T09:48:20.638Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -2672,6 +2672,31 @@
       },
       "note": "",
       "updatedAt": "2026-12-02T12:31:24.656Z"
+    },
+    "2610579453": {
+      "pid": "2610579453",
+      "name": "ĐẬU THỊ DIỆU NHI",
+      "gender": "",
+      "age": "",
+      "dob": "10/02/2026",
+      "address": "Xã Đồng Tiến, Tỉnh Hà Tĩnh",
+      "lastVisitId": "VS2610937947",
+      "weight": "7",
+      "height": "64",
+      "anthroDate": "18/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-10T09:48:20.638Z"
     },
     "2610581103": {
       "pid": "2610581103",
