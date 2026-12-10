@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:50:14.362Z",
+  "updatedAt": "2026-12-10T10:13:17.545Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -1180,13 +1180,11 @@
       "drugs": [],
       "transfusion": null,
       "note": "",
-      "updatedAt": "2026-12-08T13:30:59.926Z",
+      "updatedAt": "2026-12-10T10:13:17.544Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "2026-09-25",
-        "chimerismDates": [
-          "2026-12-08"
-        ],
+        "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
           "updatedAt": "2026-12-08T13:30:59.926Z",
