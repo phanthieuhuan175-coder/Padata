@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T01:23:28.393Z",
+  "updatedAt": "2026-12-11T01:23:47.149Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -1320,11 +1320,11 @@
     "2610458516": {
       "pid": "2610458516",
       "name": "TĂNG NGUYỄN THANH THƯ",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "9 Tuổi",
       "dob": "10/11/2017",
       "address": "Phường Trấn Biên, Tỉnh Đồng Nai",
-      "lastVisitId": "VS2610920030_10",
+      "lastVisitId": "VS2610920030",
       "weight": "27",
       "height": "131",
       "anthroDate": "10/11/26",
@@ -1333,14 +1333,24 @@
       "ferritin": "2713",
       "ferritinDate": "10/11/26",
       "hgbHistory": [],
-      "bloodGroup": "O Rh(D)+",
+      "bloodGroup": "O Rh+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
-      "transfusion": null,
+      "transfusion": {
+        "bloodGroup": "O Rh+",
+        "volumeTotal": 350,
+        "volumeDetail": "350",
+        "irradiated": true,
+        "filtered": false,
+        "washed": false,
+        "date": "10/12/26",
+        "ts": 1796876340000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch chậm trong 4 tiếng  chiếu xạ. Chiều 1 Túi/ Bịch"
+      },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-11T01:23:28.393Z"
+      "updatedAt": "2026-12-11T01:23:47.149Z"
     },
     "2610473573": {
       "pid": "2610473573",
