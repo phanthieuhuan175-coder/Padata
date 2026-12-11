@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T10:13:35.834Z",
+  "updatedAt": "2026-12-11T01:22:16.273Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -1001,6 +1001,38 @@
           }
         }
       }
+    },
+    "2610424121": {
+      "pid": "2610424121",
+      "name": "NGUYỄN THÁI HÀ",
+      "gender": "",
+      "age": "",
+      "dob": "09/01/2018",
+      "address": "Xã Quỳnh An, Tỉnh Hưng Yên",
+      "lastVisitId": "VS2610930061",
+      "weight": "25",
+      "height": "118",
+      "anthroDate": "16/11/26",
+      "iron": "23.72",
+      "ironDate": "16/11/26",
+      "ferritin": "1032.3",
+      "ferritinDate": "16/11/26",
+      "hgbHistory": [
+        {
+          "val": "8.5",
+          "date": "16/11/26",
+          "fullTime": "16/11/2026 13:48:10",
+          "ts": 1794811690000
+        }
+      ],
+      "bloodGroup": "A Rh(D)+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-11T01:22:16.273Z"
     },
     "2610424805": {
       "pid": "2610424805",
