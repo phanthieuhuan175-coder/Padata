@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T01:22:49.094Z",
+  "updatedAt": "2026-12-11T01:23:28.393Z",
   "patients": {
     "2510060174": {
       "pid": "2510060174",
@@ -1316,6 +1316,31 @@
       "note": "",
       "thalNotes": [],
       "updatedAt": "2026-12-10T01:48:08.564Z"
+    },
+    "2610458516": {
+      "pid": "2610458516",
+      "name": "TĂNG NGUYỄN THANH THƯ",
+      "gender": "",
+      "age": "",
+      "dob": "10/11/2017",
+      "address": "Phường Trấn Biên, Tỉnh Đồng Nai",
+      "lastVisitId": "VS2610920030_10",
+      "weight": "27",
+      "height": "131",
+      "anthroDate": "10/11/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "2713",
+      "ferritinDate": "10/11/26",
+      "hgbHistory": [],
+      "bloodGroup": "O Rh(D)+",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-11T01:23:28.393Z"
     },
     "2610473573": {
       "pid": "2610473573",
