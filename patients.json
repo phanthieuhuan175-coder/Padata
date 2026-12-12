@@ -1,7 +1,155 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T07:28:09.875Z",
+  "updatedAt": "2026-12-12T03:25:22.868Z",
   "patients": {
+    "2510043109": {
+      "pid": "2510043109",
+      "name": "Nguyễn Chánh Gia Bảo",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610953612",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-12T03:25:22.868Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "2026-12-12T03:25:22.868Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "6.6",
+              "unit": "K/µL",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 07:41:16",
+              "ts": 1795653676000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "54.2",
+              "unit": "%",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 07:41:16",
+              "ts": 1795653676000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "3.6",
+              "unit": "K/µL",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 07:41:16",
+              "ts": 1795653676000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "11.2",
+              "unit": "g/dL",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 07:41:16",
+              "ts": 1795653676000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "187",
+              "unit": "K/µL",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 07:41:16",
+              "ts": 1795653676000
+            },
+            "Định lượng Creatinine": {
+              "name": "Định lượng Creatinine",
+              "val": "42.7",
+              "unit": "µmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Bilirubin T.P": {
+              "name": "Bilirubin T.P",
+              "val": "12.9",
+              "unit": "µmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Bilirubin TT": {
+              "name": "Bilirubin TT",
+              "val": "5.36",
+              "unit": "µmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Đo hoạt độ AST (GOT)": {
+              "name": "Đo hoạt độ AST (GOT)",
+              "val": "54.7",
+              "unit": "U/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Đo hoạt độ ALT (GPT)": {
+              "name": "Đo hoạt độ ALT (GPT)",
+              "val": "100",
+              "unit": "U/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Na+": {
+              "name": "Na+",
+              "val": "135.8",
+              "unit": "mmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "K+": {
+              "name": "K+",
+              "val": "3.95",
+              "unit": "mmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "CL-": {
+              "name": "CL-",
+              "val": "100.6",
+              "unit": "mmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            },
+            "Định lượng Mg": {
+              "name": "Định lượng Mg",
+              "val": "0.897",
+              "unit": "mmol/L",
+              "date": "26/11/26",
+              "fullTime": "26/11/2026 08:16:51",
+              "ts": 1795655811000
+            }
+          }
+        }
+      }
+    },
     "2510060174": {
       "pid": "2510060174",
       "name": "ĐẶNG THANH MAI THƯ",
