@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T03:26:26.116Z",
+  "updatedAt": "2026-12-12T03:32:55.768Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -1259,6 +1259,106 @@
       },
       "note": "",
       "updatedAt": "2026-12-03T09:24:28.417Z"
+    },
+    "2610428857": {
+      "pid": "2610428857",
+      "name": "HOÀNG ANH QUÂN",
+      "gender": "",
+      "age": "",
+      "dob": "",
+      "address": "",
+      "lastVisitId": "VS2610823628",
+      "weight": "",
+      "height": "",
+      "anthroDate": "",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-12T03:32:55.768Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "2026-12-12T03:32:55.768Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "3.4",
+              "unit": "K/µL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:00:36",
+              "ts": 1791421236000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "65.0",
+              "unit": "%",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:00:36",
+              "ts": 1791421236000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "2.2",
+              "unit": "K/µL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:00:36",
+              "ts": 1791421236000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "9.0",
+              "unit": "g/dL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:00:36",
+              "ts": 1791421236000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "218",
+              "unit": "K/µL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:00:36",
+              "ts": 1791421236000
+            },
+            "Định lượng Mg": {
+              "name": "Định lượng Mg",
+              "val": "0.60",
+              "unit": "mmol/L",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:54:57",
+              "ts": 1791424497000
+            },
+            "Định lượng Cyclosporine": {
+              "name": "Định lượng Cyclosporine",
+              "val": "153.4",
+              "unit": "ng/mL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 09:52:11",
+              "ts": 1791427931000
+            },
+            "Ferritin": {
+              "name": "Ferritin",
+              "val": "4518",
+              "unit": "ng/mL",
+              "date": "08/10/26",
+              "fullTime": "08/10/2026 08:54:57",
+              "ts": 1791424497000
+            }
+          }
+        }
+      }
     },
     "2610432555": {
       "pid": "2610432555",
