@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T03:25:44.474Z",
+  "updatedAt": "2026-12-12T03:26:26.116Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -10,7 +10,7 @@
       "dob": "",
       "address": "",
       "lastVisitId": "VS2610953612",
-      "weight": "",
+      "weight": "36",
       "height": "",
       "anthroDate": "",
       "iron": "",
@@ -25,7 +25,7 @@
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-12T03:25:44.474Z",
+      "updatedAt": "2026-12-12T03:26:26.116Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "",
