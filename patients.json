@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T03:25:22.868Z",
+  "updatedAt": "2026-12-12T03:25:44.474Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
-      "name": "Nguyễn Chánh Gia Bảo",
+      "name": "NGUYỄN CHÁNH GIA BẢO",
       "gender": "",
       "age": "",
       "dob": "",
@@ -25,7 +25,7 @@
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-12T03:25:22.868Z",
+      "updatedAt": "2026-12-12T03:25:44.474Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "",
