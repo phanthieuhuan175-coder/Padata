@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:07:56.867Z",
+  "updatedAt": "2026-12-15T17:08:08.850Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -3650,8 +3650,8 @@
     "2610638734": {
       "pid": "2610638734",
       "name": "NGUYỄN HOÀNG ÂN",
-      "gender": "",
-      "age": "",
+      "gender": "Nam",
+      "age": "10 Tuổi",
       "dob": "22/02/2016",
       "address": "Phường Xuân Hòa, Thành phố Hồ Chí Minh",
       "lastVisitId": "VS2610997437",
@@ -3670,14 +3670,24 @@
           "ts": 1797311835000
         }
       ],
-      "bloodGroup": "B Rh(D)+",
+      "bloodGroup": "B Rh+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
-      "transfusion": null,
+      "transfusion": {
+        "bloodGroup": "B Rh+",
+        "volumeTotal": 600,
+        "volumeDetail": "600 (250+350)",
+        "irradiated": true,
+        "filtered": true,
+        "washed": false,
+        "date": "15/12/26",
+        "ts": 1797321420000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (B Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch truyền tĩnh mạch 4 giờ. Chiều 1 Túi/ Bịch \n- Khối hồng cầu từ 350 ml máu toàn phần (B Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4 giờ,. Chiều 1 Túi/ Bịch"
+      },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-15T17:07:56.867Z"
+      "updatedAt": "2026-12-15T17:08:08.850Z"
     },
     "0014022": {
       "pid": "0014022",
