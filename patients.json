@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:31:58.490Z",
+  "updatedAt": "2026-12-15T17:32:08.939Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -1806,23 +1806,240 @@
       "ferritin": "",
       "ferritinDate": "",
       "hgbHistory": [],
-      "bloodGroup": "",
-      "bloodGroupDate": "",
+      "bloodGroup": "AB Rh(D)+",
+      "bloodGroupDate": "05/10/26",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-15T17:31:58.490Z",
+      "updatedAt": "2026-12-15T17:32:08.938Z",
       "postTransplant": {
         "enabled": true,
         "transplantDate": "",
         "chimerismDates": [],
         "problemNotes": [],
         "latestLabs": {
-          "updatedAt": "",
-          "items": {}
+          "updatedAt": "2026-12-15T17:32:08.938Z",
+          "items": {
+            "WBC": {
+              "name": "WBC",
+              "val": "2.93",
+              "unit": "K/µL",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "NEU%": {
+              "name": "NEU%",
+              "val": "59.1",
+              "unit": "%",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "NEU#": {
+              "name": "NEU#",
+              "val": "1.73",
+              "unit": "K/µL",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "HGB": {
+              "name": "HGB",
+              "val": "9.7",
+              "unit": "g/dL",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "PLT": {
+              "name": "PLT",
+              "val": "318",
+              "unit": "K/µL",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Định lượng Fibrinogen (Tên khác: Định lượng yếu tố I), phương pháp Clauss- phương pháp trực tiếp, bằng máy tự động": {
+              "name": "Định lượng Fibrinogen (Tên khác: Định lượng yếu tố I), phương pháp Clauss- phương pháp trực tiếp, bằng máy tự động",
+              "val": "2.47",
+              "unit": "g/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Co cục máu": {
+              "name": "Co cục máu",
+              "val": "CO HOÀN TOÀN",
+              "unit": "",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Thời gian thromboplastin hoạt hóa từng phần APTT(TCK hoặc TCA)": {
+              "name": "Thời gian thromboplastin hoạt hóa từng phần APTT(TCK hoặc TCA)",
+              "val": "39.7",
+              "unit": "Giây",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Tỷ APTT Bệnh/Chứng": {
+              "name": "Tỷ APTT Bệnh/Chứng",
+              "val": "1.35",
+              "unit": "",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Thời gian Prothrombin (PT,TQ) bằng máy tự động": {
+              "name": "Thời gian Prothrombin (PT,TQ) bằng máy tự động",
+              "val": "12.7",
+              "unit": "Giây",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Tỷ Prothrombin %": {
+              "name": "Tỷ Prothrombin %",
+              "val": "80",
+              "unit": "%",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "INR": {
+              "name": "INR",
+              "val": "1.15",
+              "unit": "",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Số lượng tiểu cầu": {
+              "name": "Số lượng tiểu cầu",
+              "val": "310",
+              "unit": "M/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Độ tập trung tiểu cầu": {
+              "name": "Độ tập trung tiểu cầu",
+              "val": "BÌNH THƯỜNG",
+              "unit": "",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 13:11:33",
+              "ts": 1791180693000
+            },
+            "Định nhóm máu hệ ABO, Rh(D) (Kỹ thuật Scangel/Gelcard trên máy bán tự động)": {
+              "name": "Định nhóm máu hệ ABO, Rh(D) (Kỹ thuật Scangel/Gelcard trên máy bán tự động)",
+              "val": "AB Rh(D)+",
+              "unit": "",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 12:41:18",
+              "ts": 1791178878000
+            },
+            "Định lượng Glucose": {
+              "name": "Định lượng Glucose",
+              "val": "5.41",
+              "unit": "mmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Định lượng Creatinine": {
+              "name": "Định lượng Creatinine",
+              "val": "28.0",
+              "unit": "µmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Đo hoạt độ AST (GOT)": {
+              "name": "Đo hoạt độ AST (GOT)",
+              "val": "37.6",
+              "unit": "U/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Đo hoạt độ ALT (GPT)": {
+              "name": "Đo hoạt độ ALT (GPT)",
+              "val": "14.7",
+              "unit": "U/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Định lượng Sắt": {
+              "name": "Định lượng Sắt",
+              "val": "18.26",
+              "unit": "µmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Định lượng Protein": {
+              "name": "Định lượng Protein",
+              "val": "65.6",
+              "unit": "g/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Na+": {
+              "name": "Na+",
+              "val": "135.7",
+              "unit": "mmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "K+": {
+              "name": "K+",
+              "val": "3.64",
+              "unit": "mmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "CL-": {
+              "name": "CL-",
+              "val": "103.7",
+              "unit": "mmol/L",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "HBsAg": {
+              "name": "HBsAg",
+              "val": "0.16 Non-React.",
+              "unit": "S/CO",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "HCV Ab": {
+              "name": "HCV Ab",
+              "val": "0.04 Non-React.",
+              "unit": "S/CO",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            },
+            "Ferritin": {
+              "name": "Ferritin",
+              "val": "1368.2",
+              "unit": "ng/mL",
+              "date": "05/10/26",
+              "fullTime": "05/10/2026 15:35:27",
+              "ts": 1791189327000
+            }
+          }
         }
       }
     },
