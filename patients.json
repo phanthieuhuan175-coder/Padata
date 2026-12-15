@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:04:37.772Z",
+  "updatedAt": "2026-12-15T17:07:50.574Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -3646,6 +3646,31 @@
       "transfusion": null,
       "note": "",
       "updatedAt": "2026-12-03T04:40:39.762Z"
+    },
+    "2610638734": {
+      "pid": "2610638734",
+      "name": "NGUYỄN HOÀNG ÂN",
+      "gender": "",
+      "age": "",
+      "dob": "22/02/2016",
+      "address": "Phường Xuân Hòa, Thành phố Hồ Chí Minh",
+      "lastVisitId": "VS2610997437",
+      "weight": "34",
+      "height": "140",
+      "anthroDate": "15/12/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-15T17:07:50.574Z"
     },
     "0014022": {
       "pid": "0014022",
