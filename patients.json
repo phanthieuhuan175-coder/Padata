@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T08:52:49.210Z",
+  "updatedAt": "2026-12-15T17:03:36.989Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -622,15 +622,21 @@
       "age": "15 Tuổi",
       "dob": "18/01/2011",
       "address": "Phường Bình Tân, Thành phố Hồ Chí Minh",
-      "lastVisitId": "VS2610904387",
-      "weight": "42",
-      "height": "167",
-      "anthroDate": "03/11/26",
-      "iron": "21.92",
-      "ironDate": "03/11/26",
-      "ferritin": "4945.95",
-      "ferritinDate": "03/11/26",
+      "lastVisitId": "VS2610997713",
+      "weight": "44",
+      "height": "168",
+      "anthroDate": "15/12/26",
+      "iron": "13.98",
+      "ironDate": "15/12/26",
+      "ferritin": "7307",
+      "ferritinDate": "15/12/26",
       "hgbHistory": [
+        {
+          "val": "10.1",
+          "date": "15/12/26",
+          "fullTime": "15/12/2026 11:11:03",
+          "ts": 1797307863000
+        },
         {
           "val": "10.8",
           "date": "27/11/26",
@@ -681,7 +687,8 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , XẠ. Chiều 1 Túi/ Bịch \n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền TM 4H, XẠ. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-04T15:15:46.977Z"
+      "updatedAt": "2026-12-15T17:03:36.989Z",
+      "thalNotes": []
     },
     "2610109435": {
       "pid": "2610109435",
