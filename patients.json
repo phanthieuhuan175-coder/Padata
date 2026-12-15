@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:10:50.664Z",
+  "updatedAt": "2026-12-15T17:11:09.416Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -3624,7 +3624,7 @@
       "age": "4 Tuổi",
       "dob": "28/12/2022",
       "address": "Phường Điện Bàn, Thành phố Đà Nẵng",
-      "lastVisitId": "VS2610994280_14",
+      "lastVisitId": "VS2610994280",
       "weight": "17",
       "height": "95",
       "anthroDate": "14/12/26",
@@ -3646,7 +3646,7 @@
           "ts": 1796222419000
         }
       ],
-      "bloodGroup": "O Rh(D)+",
+      "bloodGroup": "O Rh+",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [
@@ -3661,9 +3661,19 @@
           "ts": 1796520060000
         }
       ],
-      "transfusion": null,
+      "transfusion": {
+        "bloodGroup": "O Rh+",
+        "volumeTotal": 350,
+        "volumeDetail": "350",
+        "irradiated": true,
+        "filtered": true,
+        "washed": false,
+        "date": "14/12/26",
+        "ts": 1797234180000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4 giờ, xạ. Chiều 1 túi"
+      },
       "note": "",
-      "updatedAt": "2026-12-15T17:10:50.664Z",
+      "updatedAt": "2026-12-15T17:11:09.416Z",
       "thalNotes": []
     },
     "2610638734": {
