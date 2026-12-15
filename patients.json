@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:18:54.322Z",
+  "updatedAt": "2026-12-15T17:31:58.490Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -1787,6 +1787,42 @@
               "ts": 1794795589000
             }
           }
+        }
+      }
+    },
+    "2610480428": {
+      "pid": "2610480428",
+      "name": "VÕ TRỌNG NHÂN",
+      "gender": "",
+      "age": "",
+      "dob": "23/09/2019",
+      "address": "Xã Long Thành, Tỉnh Đồng Nai",
+      "lastVisitId": "VS2610832728",
+      "weight": "19.3",
+      "height": "113",
+      "anthroDate": "10/10/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "bloodGroup": "",
+      "bloodGroupDate": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-15T17:31:58.490Z",
+      "postTransplant": {
+        "enabled": true,
+        "transplantDate": "",
+        "chimerismDates": [],
+        "problemNotes": [],
+        "latestLabs": {
+          "updatedAt": "",
+          "items": {}
         }
       }
     },
