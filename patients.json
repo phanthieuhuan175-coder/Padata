@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T17:40:07.178Z",
+  "updatedAt": "2026-12-17T07:08:01.863Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -2373,6 +2373,12 @@
       "ferritinDate": "09/12/26",
       "hgbHistory": [
         {
+          "val": "12.8",
+          "date": "17/12/26",
+          "fullTime": "17/12/2026 10:50:16",
+          "ts": 1797479416000
+        },
+        {
           "val": "12.0",
           "date": "15/12/26",
           "fullTime": "15/12/2026 00:42:34",
@@ -2440,7 +2446,7 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , XẠ. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-15T17:09:46.111Z",
+      "updatedAt": "2026-12-17T07:08:01.863Z",
       "thalNotes": []
     },
     "2610499488": {
