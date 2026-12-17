@@ -97,7 +97,7 @@
             background: var(--card); border-radius: 10px; overflow: auto;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08);
         }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1020px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1120px; }
         th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
         th { background: #f8fafc; font-size: 12px; color: #475569; position: sticky; top: 0; z-index: 1; }
         tr:hover td { background: #f8fafc; }
@@ -121,6 +121,8 @@
             font-size: 11px; font-weight: 700; margin: 1px 2px 1px 0;
         }
         .tag-red { background: #fee2e2; color: #b91c1c; }
+        .tag-allergy { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .tag-bg { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
         .tag-blue { background: #e0f2fe; color: #0369a1; }
         .tag-amber { background: #fef3c7; color: #92400e; }
         .tag-green { background: #dcfce7; color: #15803d; }
@@ -153,6 +155,8 @@
         }
         .note-item { margin-bottom: 4px; line-height: 1.4; }
         .note-date { color: var(--indigo); font-weight: 700; font-size: 12px; margin-right: 4px; }
+        .note-date.thal { color: var(--primary); }
+        .tf-sticky-hint { font-size: 11px; color: #9a3412; font-weight: normal; }
 
         /* Modal */
         .backdrop {
@@ -161,7 +165,7 @@
         }
         .backdrop.open { display: flex; }
         .modal {
-            background: #fff; width: min(760px, 100%); max-height: 92vh;
+            background: #fff; width: min(860px, 100%); max-height: 92vh;
             border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
         }
         .modal-hd {
@@ -171,7 +175,7 @@
         .modal-hd.mode-pt { background: var(--indigo); }
         .modal-bd { padding: 14px 16px; overflow-y: auto; flex: 1; }
         .modal-ft { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
         .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
         .field label { font-size: 12px; font-weight: 600; color: #475569; }
         .field input, .field textarea, .field select {
@@ -183,7 +187,9 @@
             border: 1px solid #e2e8f0; background: #f8fafc;
         }
         .edit-box.highlight { border-color: #c7d2fe; background: #f5f3ff; }
-        .edit-box-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .edit-box.highlight-thal { border-color: #99f6e4; background: #f0fdfa; }
+        .edit-box.highlight-tf { border-color: #fecaca; background: #fef2f2; }
+        .edit-box-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
         .edit-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
         .edit-row input {
             padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff;
@@ -222,7 +228,7 @@
     <div class="container">
         <div class="toolbar">
             <div class="search-row">
-                <input id="search-input" type="search" placeholder="🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc...">
+                <input id="search-input" type="search" placeholder="🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc, dị ứng, ghi chú...">
                 <button class="btn-primary" id="btn-add">+ Thêm BN</button>
             </div>
             <div class="chips" id="filter-chips"></div>
@@ -237,7 +243,7 @@
 
     <!-- Modal Cài đặt GitHub -->
     <div class="backdrop" id="modal-settings">
-        <div class="modal">
+        <div class="modal" style="width:min(680px, 100%);">
             <div class="modal-hd">
                 <b>⚙️ Cấu hình GitHub Private Repo</b>
                 <button class="btn-light" onclick="closeModal('modal-settings')">✕</button>
@@ -261,7 +267,7 @@
         </div>
     </div>
 
-    <!-- Modal Thêm / Sửa BN Thalassemia -->
+    <!-- Modal Thêm / Sửa BN Thalassemia (đồng bộ schema v2.2.1) -->
     <div class="backdrop" id="modal-edit">
         <div class="modal">
             <div class="modal-hd">
@@ -272,17 +278,79 @@
                 <div class="form-grid">
                     <div class="field"><label>Mã bệnh nhân (PID) *</label><input id="e-pid"></div>
                     <div class="field"><label>Họ và tên</label><input id="e-name"></div>
-                    <div class="field"><label>Tuổi</label><input id="e-age"></div>
-                    <div class="field"><label>Ngày sinh (DD/MM/YYYY)</label><input id="e-dob"></div>
-                    <div class="field"><label>Cân nặng (kg)</label><input id="e-weight"></div>
-                    <div class="field"><label>Nhóm máu</label><input id="e-bg"></div>
-                    <div class="field"><label>Sắt (µmol/L)</label><input id="e-iron"></div>
-                    <div class="field"><label>Ferritin (ng/mL)</label><input id="e-ferritin"></div>
+                    <div class="field"><label>Giới tính</label><input id="e-gender" placeholder="Nam / Nữ"></div>
+                    <div class="field"><label>Tuổi</label><input id="e-age" placeholder="VD: 8 Tuổi"></div>
+                    <div class="field"><label>Ngày sinh (DD/MM/YYYY)</label><input id="e-dob" placeholder="DD/MM/YYYY"></div>
+                    <div class="field"><label>Địa chỉ (Xã/Tỉnh)</label><input id="e-address"></div>
+                    <div class="field"><label>Cân nặng (kg)</label><input id="e-weight" placeholder="VD: 17"></div>
+                    <div class="field"><label>Chiều cao (cm)</label><input id="e-height"></div>
+                    <div class="field"><label>Ngày đo CN/CC (DD/MM/YY)</label><input id="e-anthro-date" placeholder="DD/MM/YY"></div>
                 </div>
-                <div class="field"><label>Địa chỉ (Xã/Tỉnh)</label><input id="e-address"></div>
-                <div class="field"><label>Gen Thalassemia</label><input id="e-gen"></div>
-                <div class="field"><label>Điện di huyết sắc tố</label><input id="e-elec"></div>
-                <div class="field"><label>Ghi chú</label><textarea id="e-note" rows="2"></textarea></div>
+
+                <!-- Note theo mốc ngày -->
+                <div class="edit-box highlight-thal">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">📝 Note theo dõi bệnh nhân theo mốc ngày</b>
+                        <button type="button" class="btn-primary btn-sm" id="et-add-note">+ Thêm dòng note</button>
+                    </div>
+                    <div id="et-note-list"></div>
+                </div>
+
+                <!-- Sinh hóa, Nhóm máu BN cố định & Di truyền -->
+                <div class="edit-box">
+                    <b style="font-size:13px;display:block;margin-bottom:8px;">🧪 Sắt, Ferritin, Nhóm máu BN & Di truyền</b>
+                    <div class="form-grid">
+                        <div class="field"><label>Sắt (µmol/L)</label><input id="e-iron"></div>
+                        <div class="field"><label>Ngày XN Sắt (DD/MM/YY)</label><input id="e-iron-date" placeholder="DD/MM/YY"></div>
+                        <div class="field"><label>🩸 Nhóm máu BN cố định (ABO, Rh)</label><input id="e-bg" placeholder="VD: B Rh(D)+"></div>
+                        <div class="field"><label>Ferritin (ng/mL)</label><input id="e-ferritin"></div>
+                        <div class="field"><label>Ngày XN Ferritin (DD/MM/YY)</label><input id="e-ferritin-date" placeholder="DD/MM/YY"></div>
+                        <div class="field"><label>Gen Thalassemia</label><input id="e-gen"></div>
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                        <label>Điện di huyết sắc tố</label>
+                        <input id="e-elec">
+                    </div>
+                </div>
+
+                <!-- Lịch sử HGB -->
+                <div class="edit-box">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">🩸 Lịch sử HGB</b>
+                        <button type="button" class="btn-primary btn-sm" id="et-add-hgb">+ Thêm mốc HGB</button>
+                    </div>
+                    <div id="et-hgb-list" style="max-height:170px;overflow-y:auto;"></div>
+                </div>
+
+                <!-- Thuốc thải sắt / Hytinon -->
+                <div class="edit-box">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">💊 Thuốc thải sắt / Hytinon</b>
+                        <button type="button" class="btn-primary btn-sm" id="et-add-drug">+ Thêm thuốc</button>
+                    </div>
+                    <div id="et-drug-list" style="max-height:190px;overflow-y:auto;"></div>
+                </div>
+
+                <!-- Truyền máu gần nhất -->
+                <div class="edit-box highlight-tf">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">💉 Truyền máu gần nhất</b>
+                        <button type="button" class="btn-secondary btn-sm" id="et-clear-tf">Xóa TT truyền máu</button>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field"><label>Nhóm máu bịch (chế phẩm)</label><input id="e-tf-bg" placeholder="VD: O Rh+"></div>
+                        <div class="field"><label>Tổng thể tích (ml)</label><input id="e-tf-vol" placeholder="VD: 250"></div>
+                        <div class="field"><label>Chi tiết bịch (tùy chọn)</label><input id="e-tf-detail" placeholder="VD: 350 (200+150)"></div>
+                        <div class="field"><label>Ngày truyền (DD/MM/YY)</label><input id="e-tf-date" placeholder="DD/MM/YY"></div>
+                    </div>
+                    <div style="margin-top:6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;">
+                        <label><input type="checkbox" id="e-tf-xa"> Có Xạ</label>
+                        <label><input type="checkbox" id="e-tf-loc"> Có Bộ lọc</label>
+                        <label><input type="checkbox" id="e-tf-rua"> Có Rửa</label>
+                        <label style="color:#991b1b;font-weight:700;"><input type="checkbox" id="e-tf-allergy"> ⚠️ Dị ứng</label>
+                        <span class="tf-sticky-hint">(Cờ đã tích sẽ tự áp dụng cho các lần truyền sau)</span>
+                    </div>
+                </div>
             </div>
             <div class="modal-ft">
                 <button class="btn-danger" id="btn-delete-patient" style="margin-right:auto;display:none;">🗑️ Xóa BN</button>
@@ -292,7 +360,7 @@
         </div>
     </div>
 
-    <!-- Modal Thêm / Sửa BN Sau ghép (không có phần lưu XN theo yêu cầu 2f) -->
+    <!-- Modal Thêm / Sửa BN Sau ghép (giữ nguyên XN từ Tampermonkey) -->
     <div class="backdrop" id="modal-edit-pt">
         <div class="modal">
             <div class="modal-hd mode-pt">
@@ -308,6 +376,7 @@
                 <div class="form-grid">
                     <div class="field"><label>Mã bệnh nhân (PID) *</label><input id="ept-pid"></div>
                     <div class="field"><label>Họ và tên</label><input id="ept-name"></div>
+                    <div class="field"><label>🩸 Nhóm máu BN cố định</label><input id="ept-bg" placeholder="VD: B Rh(D)+"></div>
                     <div class="field"><label>Tuổi</label><input id="ept-age"></div>
                     <div class="field"><label>Cân nặng (kg)</label><input id="ept-weight"></div>
                 </div>
@@ -350,10 +419,10 @@
         </div>
     </div>
 
-    <!-- Modal Thêm nhanh Note theo mốc ngày -->
+    <!-- Modal Thêm nhanh Note theo mốc ngày (dùng chung cho Thal & Sau ghép) -->
     <div class="backdrop" id="modal-quick-note">
         <div class="modal" style="width:min(480px, 100%);">
-            <div class="modal-hd mode-pt">
+            <div class="modal-hd mode-pt" id="qn-modal-hd">
                 <b id="qn-title">📝 Thêm Note vấn đề</b>
                 <button class="btn-light" onclick="closeModal('modal-quick-note')">✕</button>
             </div>
@@ -363,8 +432,8 @@
                     <input type="date" id="qn-date">
                 </div>
                 <div class="field">
-                    <label>Vấn đề hiện tại của bệnh nhân</label>
-                    <textarea id="qn-text" rows="3" placeholder="VD: Sốt 38.5°C, ban da độ 1, tiêu chảy, chỉnh liều Cyclosporin..."></textarea>
+                    <label id="qn-label">Nội dung theo dõi</label>
+                    <textarea id="qn-text" rows="3" placeholder="Nhập ghi chú theo mốc ngày..."></textarea>
                 </div>
             </div>
             <div class="modal-ft">
@@ -403,9 +472,10 @@ let currentFilter = 'all';
 let viewMode = window.innerWidth < 820 ? 'card' : 'table';
 const LOGS = [];
 
-// State tạm cho Modal Sửa BN Sau ghép
+// State tạm cho Modal Sửa
+let thalEditState = { pid: null, isCreate: false, thalNotes: [], hgbRows: [], drugRows: [], prevTf: null };
 let ptEditState = { pid: null, isCreate: false, chimDates: [], problemNotes: [], existingLabs: null };
-let quickNotePid = null;
+let quickNoteState = { pid: null, mode: 'post_tx' };
 
 const THAL_FILTERS = [
     { key: 'all', label: 'Tất cả' },
@@ -415,6 +485,7 @@ const THAL_FILTERS = [
     { key: 'xa', label: 'Truyền Xạ' },
     { key: 'loc', label: 'Có Bộ lọc' },
     { key: 'rua', label: 'Có Rửa' },
+    { key: 'allergy', label: '⚠️ Dị ứng' },
     { key: 'highfer', label: 'Ferritin ≥ 2500' }
 ];
 
@@ -460,15 +531,15 @@ function toast(msg) {
 
 function esc(s) {
     return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
 }
 
 function normVN(s) {
-    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 function utf8ToB64(str) {
@@ -485,6 +556,25 @@ function b64ToUtf8(b64) {
     return new TextDecoder().decode(bytes);
 }
 
+function parseVNDate(str) {
+    if (!str) return 0;
+    const m = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+    if (!m) return 0;
+    let [, d, mo, y, h = '0', mi = '0', s = '0'] = m;
+    if (y.length === 2) y = '20' + y;
+    return new Date(+y, +mo - 1, +d, +h, +mi, +s).getTime();
+}
+
+function toShortDate(str) {
+    if (!str) return '';
+    const m = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (!m) return str;
+    const d = m[1].padStart(2, '0');
+    const mo = m[2].padStart(2, '0');
+    const y = m[3].slice(-2);
+    return `${d}/${mo}/${y}`;
+}
+
 function daysSince(shortDate) {
     if (!shortDate) return null;
     const m = shortDate.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
@@ -493,6 +583,148 @@ function daysSince(shortDate) {
     if (y.length === 2) y = '20' + y;
     const diff = Math.floor((Date.now() - new Date(+y, +mo - 1, +d).getTime()) / 86400000);
     return diff >= 0 ? diff : null;
+}
+
+// ===== HELPERS CHUẨN HÓA NHÓM MÁU, NOTE THAL & THUỐC (ĐỒNG BỘ v2.2.1) =====
+function normalizeBloodGroup(raw) {
+    if (!raw) return '';
+    const cleaned = String(raw).replace(/\s+/g, ' ').trim();
+    if (!cleaned || cleaned === '-') return '';
+    const m = cleaned.match(/\b(AB|A|B|O)\s*Rh\s*(\(D\))?\s*([+-]|dương|duong|âm|am)\b/i);
+    if (m) {
+        const abo = m[1].toUpperCase();
+        const dPart = m[2] ? '(D)' : '';
+        const sign = /am|âm|-/i.test(m[3]) ? '-' : '+';
+        return `${abo} Rh${dPart}${sign}`;
+    }
+    const mSimple = cleaned.match(/\b(AB|A|B|O)\s*([+-])\b/i);
+    if (mSimple) return `${mSimple[1].toUpperCase()} Rh${mSimple[2]}`;
+    return cleaned;
+}
+
+function canonicalBloodGroup(raw) {
+    return normalizeBloodGroup(raw).toUpperCase().replace(/\(D\)/g, '').replace(/\s+/g, '');
+}
+
+function isDifferentBloodGroup(bg1, bg2) {
+    const c1 = canonicalBloodGroup(bg1);
+    const c2 = canonicalBloodGroup(bg2);
+    return Boolean(c1 && c2 && c1 !== c2);
+}
+
+function parseTargetDrug(rawDrugName) {
+    const raw = (rawDrugName || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return null;
+    const norm = normVN(raw);
+
+    if (/deferasirox|jaferox|jasirox|exjade|jadenu|desirox|asunra/i.test(norm)) {
+        let strengthMg = 0;
+        const mgMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*mg\b/i);
+        if (mgMatch) {
+            strengthMg = parseFloat(mgMatch[1].replace(',', '.'));
+        } else {
+            const tabMatch = raw.match(/\b(?:tab|vien|viên)\s*(\d{2,4})\b/i);
+            if (tabMatch) strengthMg = parseFloat(tabMatch[1]);
+            else {
+                const knownMatch = raw.match(/\b(90|125|180|250|360|400|500)\b/);
+                if (knownMatch) strengthMg = parseFloat(knownMatch[1]);
+            }
+        }
+        let formulation = '';
+        if ([90, 180, 360].includes(strengthMg)) formulation = 'FCT';
+        else if ([125, 250, 500].includes(strengthMg)) formulation = 'DT';
+
+        let cleaned = raw
+            .replace(/^[A-Z0-9]{4,}\s*-\s*/i, '')
+            .replace(/\s*-\s*(?:Viên|Lọ|Ống|Gói|Chai|Hộp).*$/i, '')
+            .trim();
+        let brandPart = cleaned.split('(')[0].trim();
+        brandPart = brandPart
+            .replace(/\b(?:tab|vien|viên)\b/gi, '')
+            .replace(/\b\d+(?:[.,]\d+)?\s*(?:mg)?\b/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!brandPart || /^deferasirox$/i.test(brandPart)) brandPart = '';
+
+        const strengthLabel = strengthMg ? `${strengthMg}mg` : '?mg';
+        const displayName = brandPart ? `Deferasirox ${strengthLabel} (${brandPart})` : `Deferasirox ${strengthLabel}`;
+
+        return {
+            activeIngredient: 'Deferasirox',
+            key: strengthMg ? `deferasirox_${strengthMg}mg` : 'deferasirox',
+            brandName: brandPart,
+            strengthMg,
+            formulation,
+            label: displayName,
+            rawName: raw
+        };
+    }
+
+    if (/hytinon|hydroxyurea|hydrea/i.test(norm)) {
+        const mgMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*mg\b/i);
+        const strengthMg = mgMatch ? parseFloat(mgMatch[1].replace(',', '.')) : 500;
+        return {
+            activeIngredient: 'Hydroxyurea',
+            key: `hydroxyurea_${strengthMg}mg`,
+            brandName: /hytinon/i.test(norm) ? 'Hytinon' : 'Hydroxyurea',
+            strengthMg,
+            formulation: '',
+            label: `Hytinon ${strengthMg}mg`,
+            rawName: raw
+        };
+    }
+
+    if (/deferoxamin|desferal/i.test(norm)) {
+        const mgMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*mg\b/i);
+        const strengthMg = mgMatch ? parseFloat(mgMatch[1].replace(',', '.')) : 500;
+        return {
+            activeIngredient: 'Deferoxamin',
+            key: `deferoxamin_${strengthMg}mg`,
+            brandName: 'Deferoxamin',
+            strengthMg,
+            formulation: 'IV/SC',
+            label: `Deferoxamin ${strengthMg}mg`,
+            rawName: raw
+        };
+    }
+
+    return null;
+}
+
+function normalizeStoredDrug(d) {
+    if (!d) return null;
+    const parsed = parseTargetDrug(d.rawName || d.name || '');
+    const strengthMg = Number(d.strengthMg) || parsed?.strengthMg || 0;
+    const activeIngredient = d.activeIngredient || parsed?.activeIngredient || '';
+    const formulation = d.formulation || parsed?.formulation || '';
+    let mgPerDay = Number(d.mgPerDay) || 0;
+    let pillsPerDay = Number(d.pillsPerDay) || 0;
+
+    if (!pillsPerDay && d.dose) {
+        const matches = [...String(d.dose).matchAll(/(?:S|Tr|C|T)\s*:\s*(\d+(?:[.,]\d+)?)/gi)];
+        if (matches.length) {
+            pillsPerDay = matches.reduce((sum, m) => sum + parseFloat(m[1].replace(',', '.')), 0);
+        }
+    }
+    if (!mgPerDay && pillsPerDay > 0 && strengthMg > 0) {
+        mgPerDay = Math.round(pillsPerDay * strengthMg * 100) / 100;
+    }
+
+    return { ...d, activeIngredient, strengthMg, formulation, pillsPerDay, mgPerDay };
+}
+
+function getThalNotes(p) {
+    if (!p) return [];
+    const notes = Array.isArray(p.thalNotes)
+        ? p.thalNotes.filter(n => n && (n.text || '').trim()).map(n => ({ ...n }))
+        : [];
+    if (!notes.length && typeof p.note === 'string' && p.note.trim()) {
+        const fallbackDate = (p.updatedAt && /^\d{4}-\d{2}-\d{2}/.test(p.updatedAt))
+            ? p.updatedAt.slice(0, 10)
+            : getTodayISO();
+        notes.push({ id: 'legacy_note', date: fallbackDate, text: p.note.trim() });
+    }
+    return notes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
 // ===== HELPERS CHO BỆNH SAU GHÉP =====
@@ -645,7 +877,6 @@ async function syncFromGitHub() {
     }
 }
 
-// Áp dụng mutation an toàn trên bản mới nhất từ GitHub để không ghi đè XN mới từ Tampermonkey
 async function mutateAndPushToGitHub(mutatorFn, commitMsg, attempt = 1) {
     const cfg = getCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) {
@@ -723,8 +954,8 @@ function switchTab(tab) {
     addBtn.className = isPt ? 'btn-indigo' : 'btn-primary';
 
     document.getElementById('search-input').placeholder = isPt
-        ? '🔍 Tìm BN sau ghép theo tên, Mã BN, vấn đề, xét nghiệm...'
-        : '🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc...';
+        ? '🔍 Tìm BN sau ghép theo tên, Mã BN, nhóm máu, vấn đề, xét nghiệm...'
+        : '🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc, dị ứng, ghi chú...';
 
     renderFilterChips();
     render();
@@ -750,13 +981,15 @@ function getFilteredThalList() {
     return Object.values(db.patients || {})
         .filter(p => {
             if (q && !normVN(JSON.stringify(p)).includes(q)) return false;
-            const drugsNorm = normVN((p.drugs || []).map(d => d.name).join(' '));
-            if (currentFilter === 'deferasirox') return drugsNorm.includes('deferasirox');
-            if (currentFilter === 'deferoxamin') return drugsNorm.includes('deferoxamin');
-            if (currentFilter === 'hytinon') return drugsNorm.includes('hytinon');
-            if (currentFilter === 'xa') return p.transfusion?.irradiated;
-            if (currentFilter === 'loc') return p.transfusion?.filtered;
-            if (currentFilter === 'rua') return p.transfusion?.washed;
+            const normDrugs = (p.drugs || []).map(normalizeStoredDrug).filter(Boolean);
+            const drugsText = normVN(normDrugs.map(d => `${d.activeIngredient} ${d.name} ${d.rawName || ''}`).join(' '));
+            if (currentFilter === 'deferasirox') return normDrugs.some(d => d.activeIngredient === 'Deferasirox') || /deferasirox|jaferox|jasirox|exjade|jadenu|desirox|asunra/.test(drugsText);
+            if (currentFilter === 'deferoxamin') return normDrugs.some(d => d.activeIngredient === 'Deferoxamin') || /deferoxamin|desferal/.test(drugsText);
+            if (currentFilter === 'hytinon') return normDrugs.some(d => d.activeIngredient === 'Hydroxyurea') || /hytinon|hydroxyurea|hydrea/.test(drugsText);
+            if (currentFilter === 'xa') return Boolean(p.transfusion?.irradiated);
+            if (currentFilter === 'loc') return Boolean(p.transfusion?.filtered);
+            if (currentFilter === 'rua') return Boolean(p.transfusion?.washed);
+            if (currentFilter === 'allergy') return Boolean(p.transfusion?.allergy);
             if (currentFilter === 'highfer') return parseFloat(p.ferritin) >= 2500;
             return true;
         })
@@ -788,20 +1021,46 @@ function getFilteredPostTxList() {
         });
 }
 
-function formatClinicalHelpers(p) {
-    const w = parseFloat(p.weight);
+function buildThalDrugsAndHelpers(p) {
+    const w = parseFloat(String(p.weight || '').replace(',', '.')) || 0;
+    const normDrugs = (p.drugs || []).map(normalizeStoredDrug).filter(Boolean);
+    const deferaList = normDrugs.filter(d => d.activeIngredient === 'Deferasirox');
+    const deferaTotalMg = Math.round(deferaList.reduce((s, d) => s + (d.mgPerDay || 0), 0) * 100) / 100;
+
+    let drugsHtml = normDrugs.map(d => {
+        const formBadge = d.formulation ? ` <small style="color:#64748b">[${esc(d.formulation)}]</small>` : '';
+        const mgTxt = d.mgPerDay ? ` <small style="color:#0f766e">(${d.mgPerDay}mg/ng)</small>` : '';
+        const dateTxt = d.date ? ` <small style="color:#64748b">(${esc(d.date)})</small>` : '';
+        return `<div>• <b>${esc(d.name)}</b>${formBadge}: ${esc(d.dose)}${mgTxt}${dateTxt}</div>`;
+    }).join('');
+
     const helpers = [];
-    if (w > 0 && p.drugs?.length) {
-        p.drugs.forEach(d => {
-            if (d.mgPerDay > 0) {
-                helpers.push(`${d.name.split(' ')[0]}: ${(d.mgPerDay / w).toFixed(1)} mg/kg/ng`);
-            }
+    if (deferaTotalMg > 0) {
+        const mgKg = w > 0 ? ` (~${(deferaTotalMg / w).toFixed(1)} mg/kg)` : '';
+        helpers.push(`Σ Deferasirox: ${deferaTotalMg} mg/ngày${mgKg}`);
+    }
+    if (w > 0) {
+        normDrugs.filter(d => d.activeIngredient !== 'Deferasirox' && d.mgPerDay > 0).forEach(d => {
+            helpers.push(`${d.activeIngredient || d.name.split(' ')[0]}: ${(d.mgPerDay / w).toFixed(1)} mg/kg/ng`);
         });
+        if (p.transfusion?.volumeTotal > 0) {
+            helpers.push(`HCK: ${(p.transfusion.volumeTotal / w).toFixed(1)} ml/kg`);
+        }
     }
-    if (w > 0 && p.transfusion?.volumeTotal > 0) {
-        helpers.push(`HCK: ${(p.transfusion.volumeTotal / w).toFixed(1)} ml/kg`);
-    }
-    return helpers;
+
+    return { normDrugs, deferaTotalMg, drugsHtml, helpers };
+}
+
+function buildThalNotesHtml(p) {
+    const notes = getThalNotes(p);
+    if (!notes.length) return '<span style="color:#94a3b8;font-size:12px;">Chưa có ghi chú</span>';
+    const top = notes.slice(0, 3).map(n =>
+        `<div class="note-item"><span class="note-date thal">[${formatISOToVN(n.date, true)}]</span>${esc(n.text)}</div>`
+    ).join('');
+    const more = notes.length > 3
+        ? `<details style="margin-top:3px;"><summary style="cursor:pointer;color:#0284c7;font-size:12px;">+ Xem thêm ${notes.length - 3} mốc cũ</summary><div style="margin-top:4px;">${notes.slice(3).map(n => `<div class="note-item"><span class="note-date thal">[${formatISOToVN(n.date, true)}]</span>${esc(n.text)}</div>`).join('')}</div></details>`
+        : '';
+    return top + more;
 }
 
 // ===== RENDER CHÍNH =====
@@ -838,14 +1097,15 @@ function renderThalView(totalAll) {
                 <table>
                     <thead>
                         <tr>
-                            <th>Bệnh nhân / Mã BN</th>
+                            <th style="min-width:170px;">Bệnh nhân / Nhóm máu BN</th>
                             <th>CN</th>
                             <th>HGB (2 lần gần nhất)</th>
                             <th>Sắt / Ferritin</th>
-                            <th>Thuốc & Liều/kg</th>
-                            <th>Truyền máu gần nhất</th>
+                            <th style="min-width:185px;">Thuốc & Liều/kg</th>
+                            <th style="min-width:165px;">Truyền máu gần nhất</th>
                             <th>Gen / Điện di</th>
-                            <th>Thao tác</th>
+                            <th style="min-width:190px;">Note theo dõi (theo ngày)</th>
+                            <th style="width:72px;">Sửa</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -853,16 +1113,25 @@ function renderThalView(totalAll) {
                             const hgb = (p.hgbHistory || []).slice(0, 2).map(h => `<div><b>${esc(h.val)}</b> <small>(${esc(h.date)})</small></div>`).join('') || '-';
                             const ferNum = parseFloat(p.ferritin);
                             const ferTag = ferNum >= 2500 ? 'tag-red' : (ferNum >= 1000 ? 'tag-amber' : 'tag-green');
+                            const pbg = p.patientBloodGroup || '';
                             const tf = p.transfusion;
                             const dSince = tf?.date ? daysSince(tf.date) : null;
-                            const helpers = formatClinicalHelpers(p);
-                            const ptTag = isPostTransplantPatient(p)
-                                ? ` <span class="tag tag-purple">${esc(formatPostTxDay(p.postTransplant?.transplantDate).label)}</span>`
+                            const bagDiff = Boolean(tf?.bloodGroup && pbg && isDifferentBloodGroup(pbg, tf.bloodGroup));
+                            const { drugsHtml, helpers } = buildThalDrugsAndHelpers(p);
+                            const notesHtml = buildThalNotesHtml(p);
+
+                            const bgBadge = pbg
+                                ? `<span class="tag tag-bg" title="Nhóm máu BN cố định${p.patientBloodGroupDate ? ' (XN: ' + esc(p.patientBloodGroupDate) + ')' : ''}">🩸 ${esc(pbg)}</span>`
                                 : '';
+                            const ptTag = isPostTransplantPatient(p)
+                                ? `<span class="tag tag-purple">${esc(formatPostTxDay(p.postTransplant?.transplantDate).label)}</span>`
+                                : '';
+
                             return `
                                 <tr>
                                     <td>
-                                        <b>${esc(p.name)}</b>${ptTag}<br>
+                                        <b>${esc(p.name)}</b><br>
+                                        ${bgBadge}${ptTag}${bgBadge || ptTag ? '<br>' : ''}
                                         <span class="tag tag-blue">${esc(p.pid)}</span> <small>${esc(p.age)} ${p.dob ? `(${esc(p.dob)})` : ''}</small><br>
                                         <small style="color:#64748b">${esc(p.address || '')}</small>
                                     </td>
@@ -873,26 +1142,33 @@ function renderThalView(totalAll) {
                                         Fer: ${p.ferritin ? `<span class="tag ${ferTag}">${esc(p.ferritin)}</span> <small>${p.ferritinDate ? `(${esc(p.ferritinDate)})` : ''}</small>` : '-'}
                                     </td>
                                     <td>
-                                        ${(p.drugs || []).map(d => `<div>• <b>${esc(d.name)}</b>: ${esc(d.dose)} <small>${d.date ? `(${esc(d.date)})` : ''}</small></div>`).join('') || '-'}
-                                        ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:11px;font-weight:600;">${esc(helpers.join(' | '))}</div>` : ''}
+                                        ${drugsHtml || '-'}
+                                        ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:11.5px;font-weight:700;">${esc(helpers.join(' | '))}</div>` : ''}
                                     </td>
                                     <td>
                                         ${tf ? `
-                                            <div><b>${esc(tf.bloodGroup || p.bloodGroup || '?')}</b> • <b>${esc(tf.volumeDetail || tf.volumeTotal)} ml</b></div>
+                                            <div><b>${esc(tf.bloodGroup || '?')}</b> • <b>${esc(tf.volumeDetail || tf.volumeTotal)} ml</b></div>
                                             <small>${esc(tf.date || '')} ${dSince !== null ? `(${dSince} ngày trước)` : ''}</small>
                                             <div style="margin-top:3px;">
+                                                ${bagDiff ? '<span class="tag tag-amber" title="Nhóm máu bịch khác nhóm máu bệnh nhân">Khác nhóm</span>' : ''}
                                                 ${tf.irradiated ? '<span class="tag tag-red">Xạ</span>' : ''}
                                                 ${tf.filtered ? '<span class="tag tag-blue">Bộ lọc</span>' : ''}
                                                 ${tf.washed ? '<span class="tag tag-amber">Rửa</span>' : ''}
+                                                ${tf.allergy ? '<span class="tag tag-allergy">⚠️ Dị ứng</span>' : ''}
                                             </div>
-                                        ` : (p.bloodGroup ? `<span class="tag tag-blue">${esc(p.bloodGroup)}</span>` : '-')}
+                                        ` : '-'}
                                     </td>
                                     <td>
                                         <small>${esc(p.genetics || '')}</small>
                                         ${p.electrophoresis ? `<div><small style="color:#475569">${esc(p.electrophoresis)}</small></div>` : ''}
-                                        ${p.note ? `<div style="margin-top:3px;color:#b45309;font-size:11px;">📝 ${esc(p.note)}</div>` : ''}
                                     </td>
-                                    <td><button class="btn-secondary btn-sm" onclick="openEdit('${esc(p.pid)}')">✏️</button></td>
+                                    <td>
+                                        ${notesHtml}
+                                        <div style="margin-top:6px;">
+                                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}', 'thal')">+ Note</button>
+                                        </div>
+                                    </td>
+                                    <td><button class="btn-primary btn-sm" onclick="openEdit('${esc(p.pid)}')">✏️ Sửa</button></td>
                                 </tr>
                             `;
                         }).join('')}
@@ -903,23 +1179,29 @@ function renderThalView(totalAll) {
     } else {
         area.innerHTML = `<div class="card-grid">${list.map(p => {
             const hgb = (p.hgbHistory || []).slice(0, 2).map(h => `<b>${esc(h.val)}</b>(${esc(h.date)})`).join('  |  ') || '-';
+            const pbg = p.patientBloodGroup || '';
             const tf = p.transfusion;
             const dSince = tf?.date ? daysSince(tf.date) : null;
-            const helpers = formatClinicalHelpers(p);
+            const bagDiff = Boolean(tf?.bloodGroup && pbg && isDifferentBloodGroup(pbg, tf.bloodGroup));
+            const { normDrugs, drugsHtml, helpers } = buildThalDrugsAndHelpers(p);
+            const notesHtml = buildThalNotesHtml(p);
             const ferNum = parseFloat(p.ferritin);
             const ferTag = ferNum >= 2500 ? 'tag-red' : (ferNum >= 1000 ? 'tag-amber' : 'tag-green');
+            const bgBadge = pbg ? `<span class="tag tag-bg">🩸 ${esc(pbg)}</span>` : '';
             const ptTag = isPostTransplantPatient(p)
-                ? ` <span class="tag tag-purple">${esc(formatPostTxDay(p.postTransplant?.transplantDate).label)}</span>`
+                ? `<span class="tag tag-purple">${esc(formatPostTxDay(p.postTransplant?.transplantDate).label)}</span>`
                 : '';
+
             return `
                 <div class="p-card">
                     <div class="p-card-hd">
                         <div>
-                            <div class="p-name">${esc(p.name)}${ptTag}</div>
+                            <div class="p-name">${esc(p.name)}</div>
+                            ${bgBadge || ptTag ? `<div style="margin-top:3px;">${bgBadge}${ptTag}</div>` : ''}
                             <div class="p-sub"><b>${esc(p.pid)}</b> • ${esc(p.age)} ${p.weight ? `• <b>${esc(p.weight)} kg</b>` : ''}</div>
                             ${p.address ? `<div class="p-sub">${esc(p.address)}</div>` : ''}
                         </div>
-                        <button class="btn-secondary btn-sm" onclick="openEdit('${esc(p.pid)}')">✏️</button>
+                        <button class="btn-primary btn-sm" onclick="openEdit('${esc(p.pid)}')">✏️</button>
                     </div>
 
                     <div class="p-section">
@@ -929,35 +1211,44 @@ function renderThalView(totalAll) {
                         </div>
                     </div>
 
-                    ${(p.drugs && p.drugs.length) ? `
+                    ${normDrugs.length ? `
                         <div class="p-section">
-                            <div class="p-label" style="margin-bottom:3px;">Thuốc:</div>
-                            ${p.drugs.map(d => `<div>• <b>${esc(d.name)}</b>: ${esc(d.dose)}</div>`).join('')}
-                            ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:12px;font-weight:600;">⚡ ${esc(helpers.join(' | '))}</div>` : ''}
+                            <div class="p-label" style="margin-bottom:3px;">💊 Thuốc thải sắt / Hytinon:</div>
+                            ${drugsHtml}
+                            ${helpers.length ? `<div style="margin-top:4px;color:#0f766e;font-size:12px;font-weight:700;">⚡ ${esc(helpers.join(' | '))}</div>` : ''}
                         </div>
                     ` : ''}
 
                     ${tf ? `
                         <div class="p-section">
                             <div class="p-kv">
-                                <span class="p-label">🩸 Truyền máu (${esc(tf.date || '?')}${dSince !== null ? ` • ${dSince}ng` : ''})</span>
-                                <b>${esc(tf.bloodGroup || p.bloodGroup || '?')} • ${esc(tf.volumeDetail || tf.volumeTotal)}ml</b>
+                                <span class="p-label">💉 Truyền máu (${esc(tf.date || '?')}${dSince !== null ? ` • ${dSince}ng` : ''})</span>
+                                <b>${esc(tf.bloodGroup || '?')} • ${esc(tf.volumeDetail || tf.volumeTotal)}ml</b>
                             </div>
                             <div>
+                                ${bagDiff ? '<span class="tag tag-amber">Khác nhóm</span>' : ''}
                                 ${tf.irradiated ? '<span class="tag tag-red">Có Xạ</span>' : ''}
                                 ${tf.filtered ? '<span class="tag tag-blue">Có Bộ lọc</span>' : ''}
                                 ${tf.washed ? '<span class="tag tag-amber">Có Rửa</span>' : ''}
+                                ${tf.allergy ? '<span class="tag tag-allergy">⚠️ Dị ứng</span>' : ''}
                             </div>
                         </div>
                     ` : ''}
 
-                    ${(p.genetics || p.electrophoresis || p.note) ? `
+                    ${(p.genetics || p.electrophoresis) ? `
                         <div class="p-section" style="font-size:12px;color:#475569;">
                             ${p.genetics ? `<div><b>Gen:</b> ${esc(p.genetics)}</div>` : ''}
                             ${p.electrophoresis ? `<div><b>Điện di:</b> ${esc(p.electrophoresis)}</div>` : ''}
-                            ${p.note ? `<div style="color:#b45309;margin-top:2px;">📝 ${esc(p.note)}</div>` : ''}
                         </div>
                     ` : ''}
+
+                    <div class="p-section">
+                        <div class="p-kv" style="margin-bottom:4px;">
+                            <span class="p-label">📝 Note theo dõi</span>
+                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}', 'thal')">+ Note</button>
+                        </div>
+                        ${notesHtml}
+                    </div>
                 </div>
             `;
         }).join('')}</div>`;
@@ -979,7 +1270,6 @@ function buildPostTxHelpersHtml(p) {
         chimStatusHtml = `${badge} <small style="color:#475569;">Gần nhất: <b>${formatISOToVN(chim.latestDate, true)}</b> (${chim.total} lần)</small>`;
     }
 
-    // Notes theo mốc ngày
     const notes = Array.isArray(pt.problemNotes) ? [...pt.problemNotes].sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
     let notesHtml = '<span style="color:#94a3b8;font-size:12px;">Chưa có ghi chú vấn đề</span>';
     if (notes.length) {
@@ -992,7 +1282,6 @@ function buildPostTxHelpersHtml(p) {
         notesHtml = top + more;
     }
 
-    // Xét nghiệm gần nhất (chỉ hiển thị — đồng bộ từ Tampermonkey)
     const allLabs = sortPostTxLabList(pt.latestLabs?.items);
     const priLabs = allLabs.filter(l => getLabPriorityRank(l.name) < 99);
     const otherLabs = allLabs.filter(l => getLabPriorityRank(l.name) >= 99);
@@ -1043,10 +1332,14 @@ function renderPostTxView(totalPt) {
                         ${list.map(p => {
                             const h = buildPostTxHelpersHtml(p);
                             const checked = Boolean(h.chim && h.chim.hasToday);
+                            const bgBadge = p.patientBloodGroup
+                                ? `<span class="tag tag-bg" title="Nhóm máu BN cố định">🩸 ${esc(p.patientBloodGroup)}</span><br>`
+                                : '';
                             return `
                                 <tr>
                                     <td>
                                         <b>${esc(p.name || '(Chưa tên)')}</b><br>
+                                        ${bgBadge}
                                         <span class="tag tag-blue">${esc(p.pid)}</span> <small>${esc(p.age || '')}</small><br>
                                         ${p.weight ? `<small style="color:#475569;">CN: <b>${esc(p.weight)} kg</b></small>` : ''}
                                     </td>
@@ -1066,7 +1359,7 @@ function renderPostTxView(totalPt) {
                                     <td>
                                         ${h.notesHtml}
                                         <div style="margin-top:6px;">
-                                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}')">+ Note hôm nay</button>
+                                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}', 'post_tx')">+ Note hôm nay</button>
                                         </div>
                                     </td>
                                     <td>${h.labsHtml}</td>
@@ -1084,11 +1377,13 @@ function renderPostTxView(totalPt) {
         area.innerHTML = `<div class="card-grid">${list.map(p => {
             const h = buildPostTxHelpersHtml(p);
             const checked = Boolean(h.chim && h.chim.hasToday);
+            const bgBadge = p.patientBloodGroup ? `<span class="tag tag-bg">🩸 ${esc(p.patientBloodGroup)}</span>` : '';
             return `
                 <div class="p-card pt-card">
                     <div class="p-card-hd">
                         <div>
                             <div class="p-name">${esc(p.name || '(Chưa tên)')}</div>
+                            ${bgBadge ? `<div style="margin-top:3px;">${bgBadge}</div>` : ''}
                             <div class="p-sub"><b>${esc(p.pid)}</b> ${p.age ? `• ${esc(p.age)}` : ''} ${p.weight ? `• <b>${esc(p.weight)} kg</b>` : ''}</div>
                         </div>
                         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
@@ -1111,7 +1406,7 @@ function renderPostTxView(totalPt) {
                     <div class="p-section">
                         <div class="p-kv" style="margin-bottom:5px;">
                             <span class="p-label">📝 Vấn đề theo mốc ngày</span>
-                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}')">+ Note</button>
+                            <button class="btn-secondary btn-sm" onclick="openQuickNote('${esc(p.pid)}', 'post_tx')">+ Note</button>
                         </div>
                         ${h.notesHtml}
                     </div>
@@ -1130,7 +1425,7 @@ function renderPostTxView(totalPt) {
     }
 }
 
-// ===== THAO TÁC NHANH: CHIMERISM HÔM NAY & NOTE NHANH =====
+// ===== THAO TÁC NHANH: CHIMERISM HÔM NAY & NOTE NHANH (THAL + SAU GHÉP) =====
 window.toggleChimerismToday = async function(pid, checked, inputEl) {
     const todayIso = getTodayISO();
     if (inputEl) inputEl.disabled = true;
@@ -1155,11 +1450,24 @@ window.toggleChimerismToday = async function(pid, checked, inputEl) {
     if (!ok) render();
 };
 
-window.openQuickNote = function(pid) {
+window.openQuickNote = function(pid, mode = 'post_tx') {
     const p = db.patients[pid];
     if (!p) return;
-    quickNotePid = pid;
-    document.getElementById('qn-title').textContent = `📝 Note vấn đề: ${p.name || pid}`;
+    quickNoteState = { pid, mode: mode === 'thal' ? 'thal' : 'post_tx' };
+    const isPt = quickNoteState.mode === 'post_tx';
+
+    document.getElementById('qn-modal-hd').classList.toggle('mode-pt', isPt);
+    document.getElementById('btn-save-qn').className = isPt ? 'btn-indigo' : 'btn-primary';
+    document.getElementById('qn-title').textContent = isPt
+        ? `📝 Note Sau ghép: ${p.name || pid}`
+        : `📝 Note Thalassemia: ${p.name || pid}`;
+    document.getElementById('qn-label').textContent = isPt
+        ? 'Vấn đề hiện tại của bệnh nhân'
+        : 'Ghi chú theo dõi lâm sàng';
+    document.getElementById('qn-text').placeholder = isPt
+        ? 'VD: Sốt 38.5°C, ban da độ 1, tiêu chảy, chỉnh liều Cyclosporin...'
+        : 'VD: Lách lớn, dị ứng truyền máu, tăng liều thải sắt, hẹn tái khám...';
+
     document.getElementById('qn-date').value = getTodayISO();
     document.getElementById('qn-text').value = '';
     openModal('modal-quick-note');
@@ -1167,48 +1475,164 @@ window.openQuickNote = function(pid) {
 };
 
 document.getElementById('btn-save-qn').onclick = async () => {
-    const pid = quickNotePid;
+    const { pid, mode } = quickNoteState;
     const date = document.getElementById('qn-date').value.trim() || getTodayISO();
     const text = document.getElementById('qn-text').value.trim();
-    if (!text) return toast('Vui lòng nhập nội dung vấn đề!');
+    if (!text) return toast('Vui lòng nhập nội dung ghi chú!');
 
     const ok = await mutateAndPushToGitHub((targetDb) => {
         const rec = targetDb.patients[pid];
         if (!rec) return;
-        const pt = Object.assign(createEmptyPostTx(), rec.postTransplant || {});
-        if (!Array.isArray(pt.problemNotes)) pt.problemNotes = [];
-        pt.enabled = true;
-        pt.problemNotes.unshift({ id: `n_${Date.now()}`, date, text });
-        pt.problemNotes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        rec.postTransplant = pt;
+        if (mode === 'thal') {
+            const existingNotes = getThalNotes(rec);
+            existingNotes.unshift({ id: `tn_${Date.now()}`, date, text });
+            existingNotes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            rec.thalNotes = existingNotes;
+            rec.note = '';
+        } else {
+            const pt = Object.assign(createEmptyPostTx(), rec.postTransplant || {});
+            if (!Array.isArray(pt.problemNotes)) pt.problemNotes = [];
+            pt.enabled = true;
+            pt.problemNotes.unshift({ id: `n_${Date.now()}`, date, text });
+            pt.problemNotes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            rec.postTransplant = pt;
+        }
         rec.updatedAt = new Date().toISOString();
-    }, `Add post-tx note for BN ${pid}`);
+    }, mode === 'thal' ? `Add thal note for BN ${pid}` : `Add post-tx note for BN ${pid}`);
 
     if (ok) closeModal('modal-quick-note');
 };
 
-// ===== MODAL SỬA BN THALASSEMIA =====
+// ===== MODAL SỬA / THÊM BN THALASSEMIA (FULL v2.2.1) =====
+function renderEditThalNoteList() {
+    const box = document.getElementById('et-note-list');
+    if (!thalEditState.thalNotes.length) {
+        box.innerHTML = '<div style="color:#64748b;font-size:12px;">Chưa có ghi chú theo dõi nào.</div>';
+        return;
+    }
+    box.innerHTML = thalEditState.thalNotes.map((n, i) => `
+        <div class="edit-row">
+            <input type="date" value="${esc(n.date || getTodayISO())}" style="width:142px;" onchange="onEtNoteDate(${i}, this.value)">
+            <input type="text" value="${esc(n.text || '')}" placeholder="Nội dung ghi chú..." style="flex:1;min-width:200px;" oninput="onEtNoteText(${i}, this.value)">
+            <button type="button" class="btn-danger btn-sm" onclick="onEtNoteDel(${i})">✕</button>
+        </div>
+    `).join('');
+}
+
+function renderEditThalHgbList() {
+    const box = document.getElementById('et-hgb-list');
+    if (!thalEditState.hgbRows.length) {
+        box.innerHTML = '<div style="color:#94a3b8;font-size:12px;">Chưa có mốc HGB nào.</div>';
+        return;
+    }
+    box.innerHTML = thalEditState.hgbRows.map((h, i) => `
+        <div class="edit-row">
+            <input type="text" value="${esc(h.val || '')}" placeholder="Giá trị HGB (VD: 8.5)" style="width:130px;" oninput="onEtHgbVal(${i}, this.value)">
+            <input type="text" value="${esc(h.date || '')}" placeholder="Ngày (DD/MM/YY)" style="width:130px;" oninput="onEtHgbDate(${i}, this.value)">
+            <button type="button" class="btn-danger btn-sm" onclick="onEtHgbDel(${i})">✕</button>
+        </div>
+    `).join('');
+}
+
+function renderEditThalDrugList() {
+    const box = document.getElementById('et-drug-list');
+    if (!thalEditState.drugRows.length) {
+        box.innerHTML = '<div style="color:#94a3b8;font-size:12px;">Chưa có thuốc mục tiêu nào.</div>';
+        return;
+    }
+    box.innerHTML = thalEditState.drugRows.map((d, i) => `
+        <div class="edit-row">
+            <input type="text" value="${esc(d.name || '')}" placeholder="Tên thuốc (VD: Deferasirox 360mg (Jaferox))" style="flex:1.5;min-width:175px;" oninput="onEtDrugName(${i}, this.value)">
+            <input type="number" value="${esc(d.strengthMg || '')}" placeholder="mg/v" title="Hàm lượng mỗi viên (mg)" style="width:74px;" oninput="onEtDrugMg(${i}, this.value)">
+            <input type="text" value="${esc(d.dose || '')}" placeholder="Liều (VD: S:1)" style="width:94px;" oninput="onEtDrugDose(${i}, this.value)">
+            <input type="text" value="${esc(d.note || '')}" placeholder="Ghi chú" style="flex:1;min-width:100px;" oninput="onEtDrugNote(${i}, this.value)">
+            <input type="text" value="${esc(d.date || '')}" placeholder="DD/MM/YY" style="width:86px;" oninput="onEtDrugDate(${i}, this.value)">
+            <button type="button" class="btn-danger btn-sm" onclick="onEtDrugDel(${i})">✕</button>
+        </div>
+    `).join('');
+}
+
+window.onEtNoteDate = (i, val) => { thalEditState.thalNotes[i].date = val; };
+window.onEtNoteText = (i, val) => { thalEditState.thalNotes[i].text = val; };
+window.onEtNoteDel = (i) => { thalEditState.thalNotes.splice(i, 1); renderEditThalNoteList(); };
+
+window.onEtHgbVal = (i, val) => { thalEditState.hgbRows[i].val = val; };
+window.onEtHgbDate = (i, val) => {
+    const row = thalEditState.hgbRows[i];
+    row.date = val;
+    row.ts = parseVNDate(val) || row.ts || 0;
+};
+window.onEtHgbDel = (i) => { thalEditState.hgbRows.splice(i, 1); renderEditThalHgbList(); };
+
+window.onEtDrugName = (i, val) => {
+    const row = thalEditState.drugRows[i];
+    row.name = val;
+    const parsed = parseTargetDrug(val);
+    if (parsed && parsed.strengthMg && !row.strengthMg) {
+        row.strengthMg = parsed.strengthMg;
+    }
+};
+window.onEtDrugMg = (i, val) => { thalEditState.drugRows[i].strengthMg = parseFloat(val) || 0; };
+window.onEtDrugDose = (i, val) => {
+    const row = thalEditState.drugRows[i];
+    row.dose = val;
+    row.mgPerDay = 0;
+    row.pillsPerDay = 0;
+};
+window.onEtDrugNote = (i, val) => { thalEditState.drugRows[i].note = val; };
+window.onEtDrugDate = (i, val) => { thalEditState.drugRows[i].date = val; };
+window.onEtDrugDel = (i) => { thalEditState.drugRows.splice(i, 1); renderEditThalDrugList(); };
+
 window.openEdit = function(pid = '') {
     const p = pid ? db.patients[pid] : null;
-    document.getElementById('edit-title').textContent = p ? `Sửa BN: ${p.name}` : 'Thêm bệnh nhân mới';
+    const tf = p?.transfusion ? JSON.parse(JSON.stringify(p.transfusion)) : null;
+
+    thalEditState = {
+        pid: p?.pid || null,
+        isCreate: !p,
+        thalNotes: getThalNotes(p),
+        hgbRows: Array.isArray(p?.hgbHistory) ? p.hgbHistory.map(h => ({ ...h })) : [],
+        drugRows: Array.isArray(p?.drugs) ? p.drugs.map(d => normalizeStoredDrug({ ...d })) : [],
+        prevTf: tf
+    };
+
+    document.getElementById('edit-title').textContent = p ? `✏️ Sửa BN Thalassemia: ${p.name}` : '➕ Thêm bệnh nhân Thalassemia';
     document.getElementById('e-pid').value = p?.pid || '';
     document.getElementById('e-pid').disabled = !!p;
     document.getElementById('e-name').value = p?.name || '';
+    document.getElementById('e-gender').value = p?.gender || '';
     document.getElementById('e-age').value = p?.age || '';
     document.getElementById('e-dob').value = p?.dob || '';
-    document.getElementById('e-weight').value = p?.weight || '';
-    document.getElementById('e-bg').value = p?.bloodGroup || '';
-    document.getElementById('e-iron').value = p?.iron || '';
-    document.getElementById('e-ferritin').value = p?.ferritin || '';
     document.getElementById('e-address').value = p?.address || '';
+    document.getElementById('e-weight').value = p?.weight || '';
+    document.getElementById('e-height').value = p?.height || '';
+    document.getElementById('e-anthro-date').value = p?.anthroDate || '';
+
+    document.getElementById('e-iron').value = p?.iron || '';
+    document.getElementById('e-iron-date').value = p?.ironDate || '';
+    document.getElementById('e-bg').value = p?.patientBloodGroup || '';
+    document.getElementById('e-ferritin').value = p?.ferritin || '';
+    document.getElementById('e-ferritin-date').value = p?.ferritinDate || '';
     document.getElementById('e-gen').value = p?.genetics || '';
     document.getElementById('e-elec').value = p?.electrophoresis || '';
-    document.getElementById('e-note').value = p?.note || '';
+
+    document.getElementById('e-tf-bg').value = tf?.bloodGroup || '';
+    document.getElementById('e-tf-vol').value = tf?.volumeTotal || '';
+    document.getElementById('e-tf-detail').value = tf?.volumeDetail || '';
+    document.getElementById('e-tf-date').value = tf?.date || '';
+    document.getElementById('e-tf-xa').checked = Boolean(tf?.irradiated);
+    document.getElementById('e-tf-loc').checked = Boolean(tf?.filtered);
+    document.getElementById('e-tf-rua').checked = Boolean(tf?.washed);
+    document.getElementById('e-tf-allergy').checked = Boolean(tf?.allergy);
+
+    renderEditThalNoteList();
+    renderEditThalHgbList();
+    renderEditThalDrugList();
 
     const delBtn = document.getElementById('btn-delete-patient');
     delBtn.style.display = p ? 'inline-flex' : 'none';
     delBtn.onclick = async () => {
-        if (!confirm(`Xóa bệnh nhân ${p.name} (${p.pid})?`)) return;
+        if (!confirm(`Xóa vĩnh viễn bệnh nhân ${p.name} (${p.pid})?`)) return;
         const ok = await mutateAndPushToGitHub((targetDb) => {
             delete targetDb.patients[p.pid];
         }, `Delete BN ${p.pid}`);
@@ -1217,27 +1641,134 @@ window.openEdit = function(pid = '') {
     openModal('modal-edit');
 };
 
+document.getElementById('et-add-note').onclick = () => {
+    thalEditState.thalNotes.unshift({ id: `tn_${Date.now()}`, date: getTodayISO(), text: '' });
+    renderEditThalNoteList();
+};
+document.getElementById('et-add-hgb').onclick = () => {
+    thalEditState.hgbRows.unshift({ val: '', date: toShortDate(new Date().toLocaleDateString('vi-VN')), fullTime: '', ts: Date.now() });
+    renderEditThalHgbList();
+};
+document.getElementById('et-add-drug').onclick = () => {
+    thalEditState.drugRows.unshift({
+        key: '', activeIngredient: '', strengthMg: 0, formulation: '',
+        name: '', dose: '', slg: '', pillsPerDay: 0, mgPerDay: 0,
+        note: '', date: toShortDate(new Date().toLocaleDateString('vi-VN')), ts: Date.now()
+    });
+    renderEditThalDrugList();
+};
+document.getElementById('et-clear-tf').onclick = () => {
+    document.getElementById('e-tf-bg').value = '';
+    document.getElementById('e-tf-vol').value = '';
+    document.getElementById('e-tf-detail').value = '';
+    document.getElementById('e-tf-date').value = '';
+    document.getElementById('e-tf-xa').checked = false;
+    document.getElementById('e-tf-loc').checked = false;
+    document.getElementById('e-tf-rua').checked = false;
+    document.getElementById('e-tf-allergy').checked = false;
+};
+
 document.getElementById('btn-save-patient').onclick = async () => {
     const pid = document.getElementById('e-pid').value.trim();
-    if (!pid) return toast('Cần nhập Mã bệnh nhân!');
-    const updatedFields = {
-        pid,
-        name: document.getElementById('e-name').value.trim(),
-        age: document.getElementById('e-age').value.trim(),
-        dob: document.getElementById('e-dob').value.trim(),
-        weight: document.getElementById('e-weight').value.trim(),
-        bloodGroup: document.getElementById('e-bg').value.trim(),
-        iron: document.getElementById('e-iron').value.trim(),
-        ferritin: document.getElementById('e-ferritin').value.trim(),
-        address: document.getElementById('e-address').value.trim(),
-        genetics: document.getElementById('e-gen').value.trim(),
-        electrophoresis: document.getElementById('e-elec').value.trim(),
-        note: document.getElementById('e-note').value.trim(),
-        updatedAt: new Date().toISOString()
-    };
+    if (!pid) return toast('Cần nhập Mã bệnh nhân (PID)!');
+
+    const editedPbg = normalizeBloodGroup(document.getElementById('e-bg').value.trim());
+
+    const tfBg = normalizeBloodGroup(document.getElementById('e-tf-bg').value.trim());
+    const tfVol = parseInt(document.getElementById('e-tf-vol').value.trim(), 10) || 0;
+    const tfDetail = document.getElementById('e-tf-detail').value.trim();
+    const tfDate = document.getElementById('e-tf-date').value.trim();
+    const tfXa = document.getElementById('e-tf-xa').checked;
+    const tfLoc = document.getElementById('e-tf-loc').checked;
+    const tfRua = document.getElementById('e-tf-rua').checked;
+    const tfAllergy = document.getElementById('e-tf-allergy').checked;
+
+    const hasTf = Boolean(tfBg || tfVol > 0 || tfDetail || tfDate || tfXa || tfLoc || tfRua || tfAllergy);
+    const transfusionObj = hasTf ? {
+        bloodGroup: tfBg,
+        volumeTotal: tfVol,
+        volumeDetail: tfDetail || (tfVol ? String(tfVol) : ''),
+        irradiated: tfXa,
+        filtered: tfLoc,
+        washed: tfRua,
+        allergy: tfAllergy,
+        date: tfDate,
+        ts: parseVNDate(tfDate) || thalEditState.prevTf?.ts || 0,
+        raw: thalEditState.prevTf?.raw || ''
+    } : null;
+
+    const cleanedHgb = thalEditState.hgbRows
+        .filter(h => h && (h.val || '').trim())
+        .map(h => ({
+            val: h.val.trim(),
+            date: (h.date || '').trim(),
+            fullTime: h.fullTime || (h.date || '').trim(),
+            ts: h.ts || parseVNDate(h.date) || 0
+        }))
+        .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+    const cleanedDrugs = thalEditState.drugRows
+        .filter(d => d && (d.name || '').trim())
+        .map(d => {
+            const parsed = parseTargetDrug(d.rawName || d.name);
+            const strengthMg = Number(d.strengthMg) || parsed?.strengthMg || 0;
+            return normalizeStoredDrug({
+                ...d,
+                key: d.key || parsed?.key || normVN(d.name).replace(/\s+/g, '_'),
+                activeIngredient: d.activeIngredient || parsed?.activeIngredient || '',
+                brandName: d.brandName || parsed?.brandName || '',
+                strengthMg,
+                formulation: d.formulation || parsed?.formulation || '',
+                name: d.name.trim(),
+                dose: (d.dose || '').trim(),
+                slg: d.slg || '',
+                note: (d.note || '').trim(),
+                date: (d.date || '').trim(),
+                ts: d.ts || parseVNDate(d.date) || 0
+            });
+        });
+
+    const cleanedNotes = thalEditState.thalNotes
+        .filter(n => n && (n.text || '').trim())
+        .map(n => ({
+            id: n.id || `tn_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            date: n.date || getTodayISO(),
+            text: n.text.trim()
+        }))
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
     const ok = await mutateAndPushToGitHub((targetDb) => {
-        const old = targetDb.patients[pid] || { pid, hgbHistory: [], drugs: [] };
-        targetDb.patients[pid] = { ...old, ...updatedFields };
+        const old = targetDb.patients[pid] || { pid };
+        const pbgDate = editedPbg
+            ? (editedPbg === (old.patientBloodGroup || '') ? (old.patientBloodGroupDate || '') : '')
+            : '';
+
+        targetDb.patients[pid] = {
+            ...old, // Bảo toàn postTransplant & lastVisitId
+            pid,
+            name: document.getElementById('e-name').value.trim(),
+            gender: document.getElementById('e-gender').value.trim(),
+            age: document.getElementById('e-age').value.trim(),
+            dob: document.getElementById('e-dob').value.trim(),
+            address: document.getElementById('e-address').value.trim(),
+            weight: document.getElementById('e-weight').value.trim(),
+            height: document.getElementById('e-height').value.trim(),
+            anthroDate: document.getElementById('e-anthro-date').value.trim(),
+            iron: document.getElementById('e-iron').value.trim(),
+            ironDate: document.getElementById('e-iron-date').value.trim(),
+            ferritin: document.getElementById('e-ferritin').value.trim(),
+            ferritinDate: document.getElementById('e-ferritin-date').value.trim(),
+            patientBloodGroup: editedPbg,
+            patientBloodGroupDate: pbgDate,
+            genetics: document.getElementById('e-gen').value.trim(),
+            electrophoresis: document.getElementById('e-elec').value.trim(),
+            hgbHistory: cleanedHgb,
+            drugs: cleanedDrugs,
+            transfusion: transfusionObj,
+            thalNotes: cleanedNotes,
+            note: '',
+            updatedAt: new Date().toISOString()
+        };
     }, `Edit BN ${pid} from WebApp`);
     if (ok) closeModal('modal-edit');
 };
@@ -1319,6 +1850,7 @@ window.openEditPostTx = function(pid = '') {
             if (chosen) {
                 document.getElementById('ept-pid').value = chosen.pid || '';
                 document.getElementById('ept-name').value = chosen.name || '';
+                document.getElementById('ept-bg').value = chosen.patientBloodGroup || '';
                 document.getElementById('ept-age').value = chosen.age || '';
                 document.getElementById('ept-weight').value = chosen.weight || '';
             }
@@ -1330,6 +1862,7 @@ window.openEditPostTx = function(pid = '') {
     document.getElementById('ept-pid').value = p?.pid || '';
     document.getElementById('ept-pid').disabled = !isCreate;
     document.getElementById('ept-name').value = p?.name || '';
+    document.getElementById('ept-bg').value = p?.patientBloodGroup || '';
     document.getElementById('ept-age').value = p?.age || '';
     document.getElementById('ept-weight').value = p?.weight || '';
     document.getElementById('ept-tx-date').value = pt.transplantDate || '';
@@ -1379,17 +1912,23 @@ document.getElementById('btn-save-pt').onclick = async () => {
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     const nameVal = document.getElementById('ept-name').value.trim();
+    const editedPbg = normalizeBloodGroup(document.getElementById('ept-bg').value.trim());
     const ageVal = document.getElementById('ept-age').value.trim();
     const weightVal = document.getElementById('ept-weight').value.trim();
 
     const ok = await mutateAndPushToGitHub((targetDb) => {
         const old = targetDb.patients[pid] || { pid, hgbHistory: [], drugs: [] };
-        // Giữ nguyên latestLabs mới nhất từ GitHub (không ghi đè XN từ WebApp)
         const preservedLabs = old.postTransplant?.latestLabs || ptEditState.existingLabs || { updatedAt: '', items: {} };
+        const pbgDate = editedPbg
+            ? (editedPbg === (old.patientBloodGroup || '') ? (old.patientBloodGroupDate || '') : '')
+            : '';
+
         targetDb.patients[pid] = {
             ...old,
             pid,
             name: nameVal || old.name || '',
+            patientBloodGroup: editedPbg,
+            patientBloodGroupDate: pbgDate,
             age: ageVal || old.age || '',
             weight: weightVal || old.weight || '',
             postTransplant: {
@@ -1406,13 +1945,13 @@ document.getElementById('btn-save-pt').onclick = async () => {
     if (ok) closeModal('modal-edit-pt');
 };
 
-// ===== XUẤT CSV (THEO TAB HIỆN TẠI) =====
+// ===== XUẤT CSV (THEO TAB HIỆN TẠI, ĐỒNG BỘ v2.2.1) =====
 document.getElementById('btn-export').onclick = () => {
     const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     if (currentTab === 'post_tx') {
         const list = getFilteredPostTxList();
-        const headers = ['MaBN', 'HoTen', 'Tuoi', 'CanNang', 'NgayGhep_N0', 'NgaySauGhep', 'Chimerism_GanNhat', 'Cach_Chimerism_Ngay', 'TatCa_Moc_Chimerism', 'VanDe_TheoNgay', 'XetNghiem_GanNhat'];
+        const headers = ['MaBN', 'HoTen', 'NhomMauBN', 'Tuoi', 'CanNang', 'NgayGhep_N0', 'NgaySauGhep', 'Chimerism_GanNhat', 'Cach_Chimerism_Ngay', 'TatCa_Moc_Chimerism', 'VanDe_TheoNgay', 'XetNghiem_GanNhat'];
         const rows = list.map(p => {
             const pt = p.postTransplant || createEmptyPostTx();
             const day = formatPostTxDay(pt.transplantDate).label;
@@ -1421,7 +1960,7 @@ document.getElementById('btn-export').onclick = () => {
             const labsStr = sortPostTxLabList(pt.latestLabs?.items)
                 .map(l => `${l.name}: ${l.val}${l.date ? ` (${l.date})` : ''}`).join('; ');
             return [
-                p.pid, p.name, p.age, p.weight,
+                p.pid, p.name, p.patientBloodGroup || '', p.age, p.weight,
                 pt.transplantDate ? formatISOToVN(pt.transplantDate) : '',
                 day,
                 chim ? formatISOToVN(chim.latestDate) : '',
@@ -1441,17 +1980,27 @@ document.getElementById('btn-export').onclick = () => {
     }
 
     const list = getFilteredThalList();
-    const headers = ['MaBN', 'HoTen', 'Tuoi', 'NgaySinh', 'DiaChi', 'CanNang', 'HGB_1', 'HGB_2', 'Sat', 'Ferritin', 'Thuoc', 'NhomMau', 'TheTich_ml', 'NgayTruyen', 'Xa', 'BoLoc', 'Rua', 'Gen', 'DienDi', 'GhiChu'];
+    const headers = [
+        'MaBN', 'HoTen', 'NhomMauBN', 'Tuoi', 'NgaySinh', 'DiaChi', 'CanNang',
+        'HGB_1', 'HGB_2', 'Sat', 'Ferritin', 'Thuoc', 'TongDeferasirox_mg', 'Deferasirox_mg_kg',
+        'NhomMauBich', 'TheTich_ml', 'NgayTruyen', 'Xa', 'BoLoc', 'Rua', 'DiUng',
+        'Gen', 'DienDi', 'NoteTheoNgay'
+    ];
     const rows = list.map(p => {
         const h1 = p.hgbHistory?.[0] ? `${p.hgbHistory[0].val}(${p.hgbHistory[0].date})` : '';
         const h2 = p.hgbHistory?.[1] ? `${p.hgbHistory[1].val}(${p.hgbHistory[1].date})` : '';
-        const drugs = (p.drugs || []).map(d => `${d.name} (${d.dose})`).join('; ');
+        const { normDrugs, deferaTotalMg } = buildThalDrugsAndHelpers(p);
+        const w = parseFloat(String(p.weight || '').replace(',', '.')) || 0;
+        const deferaMgKg = (deferaTotalMg > 0 && w > 0) ? (deferaTotalMg / w).toFixed(1) : '';
+        const drugs = normDrugs.map(d => `${d.name}${d.formulation ? `[${d.formulation}]` : ''} (${d.dose}${d.mgPerDay ? `, ${d.mgPerDay}mg/ng` : ''})`).join('; ');
         const tf = p.transfusion || {};
+        const notesStr = getThalNotes(p).map(n => `[${formatISOToVN(n.date, true)}] ${n.text}`).join(' | ');
         return [
-            p.pid, p.name, p.age, p.dob, p.address, p.weight, h1, h2, p.iron, p.ferritin,
-            drugs, tf.bloodGroup || p.bloodGroup, tf.volumeDetail || tf.volumeTotal, tf.date,
-            tf.irradiated ? 'Có' : '', tf.filtered ? 'Có' : '', tf.washed ? 'Có' : '',
-            p.genetics, p.electrophoresis, p.note
+            p.pid, p.name, p.patientBloodGroup || '', p.age, p.dob, p.address, p.weight,
+            h1, h2, p.iron, p.ferritin, drugs, deferaTotalMg || '', deferaMgKg,
+            tf.bloodGroup || '', tf.volumeDetail || tf.volumeTotal || '', tf.date || '',
+            tf.irradiated ? 'Có' : '', tf.filtered ? 'Có' : '', tf.washed ? 'Có' : '', tf.allergy ? 'Có' : '',
+            p.genetics, p.electrophoresis, notesStr
         ].map(csvCell).join(',');
     });
     const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1481,6 +2030,13 @@ document.getElementById('btn-settings').onclick = () => {
     document.getElementById('s-token').value = c.token || '';
     openModal('modal-settings');
 };
+document.getElementById('s-owner').addEventListener('change', (e) => {
+    const m = e.target.value.trim().match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
+    if (m) {
+        e.target.value = m[1];
+        document.getElementById('s-repo').value = m[2].replace(/\.git$/i, '');
+    }
+});
 document.getElementById('btn-save-settings').onclick = () => {
     let owner = document.getElementById('s-owner').value.trim();
     let repo = document.getElementById('s-repo').value.trim();
@@ -1515,7 +2071,7 @@ if (getCfg().token) syncFromGitHub(); else openModal('modal-settings');
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-            .then(() => log('SUCCESS', 'PWA', 'Service Worker v2 đã kích hoạt (hỗ trợ Offline).'))
+            .then(() => log('SUCCESS', 'PWA', 'Service Worker v2.2.1 đã kích hoạt (hỗ trợ Offline).'))
             .catch(err => log('ERROR', 'PWA', 'Lỗi đăng ký Service Worker', err.message));
     });
 }
