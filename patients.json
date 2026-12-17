@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:09:23.102Z",
+  "updatedAt": "2026-12-17T07:18:34.731Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4100,6 +4100,39 @@
       "note": "",
       "thalNotes": [],
       "updatedAt": "2026-12-15T17:08:08.850Z"
+    },
+    "2610640750": {
+      "pid": "2610640750",
+      "name": "VI NGỌC HÂN",
+      "gender": "",
+      "age": "",
+      "dob": "27/09/2016",
+      "address": "Xã Tri Lễ, Tỉnh Nghệ An",
+      "lastVisitId": "VS2611001750",
+      "weight": "22",
+      "height": "125",
+      "anthroDate": "17/12/26",
+      "iron": "20.25",
+      "ironDate": "17/12/26",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [
+        {
+          "val": "9.4",
+          "date": "17/12/26",
+          "fullTime": "17/12/2026 11:21:20",
+          "ts": 1797481280000
+        }
+      ],
+      "patientBloodGroup": "",
+      "patientBloodGroupDate": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": null,
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-17T07:18:34.731Z"
     },
     "0014022": {
       "pid": "0014022",
