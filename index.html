@@ -530,12 +530,13 @@ function toast(msg) {
 }
 
 function esc(s) {
+    const amp = String.fromCharCode(38);
     return String(s ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, amp + 'amp;')
+        .replace(/</g, amp + 'lt;')
+        .replace(/>/g, amp + 'gt;')
+        .replace(/"/g, amp + 'quot;')
+        .replace(/'/g, amp + '#39;');
 }
 
 function normVN(s) {
