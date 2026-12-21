@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T09:33:57.297Z",
+  "updatedAt": "2026-12-21T09:34:36.359Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -2483,7 +2483,12 @@
           "mgPerDay": 250,
           "note": "Uống 8h",
           "date": "09/11/26",
-          "ts": 1794188640000
+          "ts": 1794188640000,
+          "activeIngredient": "Deferasirox",
+          "strengthMg": 250,
+          "formulation": "DT",
+          "pillsPerDay": 1,
+          "brandName": "pms-Deferasirox"
         },
         {
           "key": "deferoxamin",
@@ -2493,7 +2498,12 @@
           "mgPerDay": 200,
           "note": "Truyền tĩnh mạch Hoà dd NaCl 0.9% 250 mL truyền TM trong 10h lúc 8h",
           "date": "09/11/26",
-          "ts": 1794188640000
+          "ts": 1794188640000,
+          "activeIngredient": "Deferoxamin",
+          "strengthMg": 500,
+          "formulation": "IV/SC",
+          "pillsPerDay": 200,
+          "brandName": "Deferoxamin"
         }
       ],
       "transfusion": {
@@ -2501,15 +2511,18 @@
         "volumeTotal": 250,
         "volumeDetail": "250",
         "irradiated": true,
-        "filtered": false,
+        "filtered": true,
         "washed": false,
+        "allergy": false,
         "date": "23/11/26",
-        "ts": 1795424220000,
+        "ts": 1795366800000,
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , XẠ. Chiều 1 Túi/ Bịch"
       },
       "note": "",
-      "updatedAt": "2026-12-17T07:08:01.863Z",
-      "thalNotes": []
+      "updatedAt": "2026-12-21T09:34:36.359Z",
+      "thalNotes": [],
+      "patientBloodGroup": "",
+      "patientBloodGroupDate": ""
     },
     "2610499488": {
       "pid": "2610499488",
