@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T08:54:52.596Z",
+  "updatedAt": "2026-12-21T09:08:11.678Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -3376,16 +3376,19 @@
         "bloodGroup": "O Rh+",
         "volumeTotal": 100,
         "volumeDetail": "100",
-        "irradiated": false,
+        "irradiated": true,
         "filtered": false,
         "washed": false,
+        "allergy": false,
         "date": "30/11/26",
-        "ts": 1796038380000,
+        "ts": 1795971600000,
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 100 ml máu toàn phần (O Rh+) 100 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch Truyền tĩnh mạch trong 4h. Tối 1 Túi/ Bịch"
       },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-15T17:15:37.332Z"
+      "updatedAt": "2026-12-21T09:08:11.678Z",
+      "patientBloodGroup": "",
+      "patientBloodGroupDate": ""
     },
     "2610581103": {
       "pid": "2610581103",
