@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T08:48:57.410Z",
+  "updatedAt": "2026-12-23T01:52:00.412Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -3665,7 +3665,7 @@
       "electrophoresis": "",
       "drugs": [],
       "transfusion": {
-        "bloodGroup": "AB Rh+",
+        "bloodGroup": "A Rh+",
         "volumeTotal": 100,
         "volumeDetail": "100",
         "irradiated": true,
@@ -3684,7 +3684,7 @@
           "text": "Tiểu cầu khối AB Rh(+) DỊ ỨNG"
         }
       ],
-      "updatedAt": "2026-12-22T08:11:15.243Z",
+      "updatedAt": "2026-12-23T01:52:00.412Z",
       "patientBloodGroup": "AB Rh(+)",
       "patientBloodGroupDate": ""
     },
