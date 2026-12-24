@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:10:54.520Z",
+  "updatedAt": "2026-12-24T01:16:40.097Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -2341,15 +2341,21 @@
       "age": "6 Tuổi",
       "dob": "07/12/2020",
       "address": "Xã Ea Wer, Tỉnh Đắk Lắk",
-      "lastVisitId": "VS2610960297",
-      "weight": "21",
+      "lastVisitId": "VS2611008855",
+      "weight": "21.5",
       "height": "115",
-      "anthroDate": "30/11/26",
-      "iron": "51.32",
-      "ironDate": "30/11/26",
-      "ferritin": "3655",
-      "ferritinDate": "30/11/26",
+      "anthroDate": "21/12/26",
+      "iron": "51.50",
+      "ironDate": "21/12/26",
+      "ferritin": "3911",
+      "ferritinDate": "21/12/26",
       "hgbHistory": [
+        {
+          "val": "10.6",
+          "date": "21/12/26",
+          "fullTime": "21/12/2026 12:46:51",
+          "ts": 1797832011000
+        },
         {
           "val": "12.3",
           "date": "07/12/26",
@@ -2426,9 +2432,9 @@
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền TM 4H, XẠ. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-21T09:33:57.297Z",
-      "patientBloodGroup": "",
-      "patientBloodGroupDate": "",
+      "updatedAt": "2026-12-24T01:16:40.097Z",
+      "patientBloodGroup": "O Rh(D) +",
+      "patientBloodGroupDate": "21/12/26",
       "thalNotes": []
     },
     "2610498600": {
