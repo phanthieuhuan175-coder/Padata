@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T00:39:27.119Z",
+  "updatedAt": "2026-12-24T00:42:54.183Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -2572,7 +2572,12 @@
           "mgPerDay": 500,
           "note": "Uống 8h",
           "date": "26/11/26",
-          "ts": 1795653720000
+          "ts": 1795653720000,
+          "activeIngredient": "Hydroxyurea",
+          "strengthMg": 500,
+          "formulation": "",
+          "pillsPerDay": 1,
+          "brandName": "Hytinon"
         },
         {
           "key": "deferasirox125",
@@ -2582,7 +2587,12 @@
           "mgPerDay": 750,
           "note": "Uống uống 8h",
           "date": "26/11/26",
-          "ts": 1795653720000
+          "ts": 1795653720000,
+          "activeIngredient": "Deferasirox",
+          "strengthMg": 125,
+          "formulation": "DT",
+          "pillsPerDay": 6,
+          "brandName": "pms-Deferasirox"
         },
         {
           "key": "deferoxamin",
@@ -2592,22 +2602,31 @@
           "mgPerDay": 1000,
           "note": "Tiêm truyền Hoà dd Nacl 0.9% đủ 500ml Truyền tĩnh mạch··trong 10h lúc 8h",
           "date": "26/11/26",
-          "ts": 1795653720000
+          "ts": 1795653720000,
+          "activeIngredient": "Deferoxamin",
+          "strengthMg": 500,
+          "formulation": "IV/SC",
+          "pillsPerDay": 1,
+          "brandName": "Deferoxamin"
         }
       ],
       "transfusion": {
         "bloodGroup": "O Rh+",
         "volumeTotal": 350,
         "volumeDetail": "350",
-        "irradiated": false,
-        "filtered": false,
+        "irradiated": true,
+        "filtered": true,
         "washed": false,
+        "allergy": false,
         "date": "08/12/26",
-        "ts": 1796713680000,
+        "ts": 1796662800000,
         "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền TM 4H, lọc. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-08T13:24:14.586Z"
+      "updatedAt": "2026-12-24T00:42:54.183Z",
+      "patientBloodGroup": "",
+      "patientBloodGroupDate": "",
+      "thalNotes": []
     },
     "2610511287": {
       "pid": "2610511287",
