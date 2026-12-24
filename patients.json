@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:17:18.766Z",
+  "updatedAt": "2026-12-24T23:55:56.039Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4393,8 +4393,8 @@
     "2610640750": {
       "pid": "2610640750",
       "name": "VI NGỌC HÂN",
-      "gender": "",
-      "age": "",
+      "gender": "Nữ",
+      "age": "10 Tuổi",
       "dob": "27/09/2016",
       "address": "Xã Tri Lễ, Tỉnh Nghệ An",
       "lastVisitId": "VS2611001750",
@@ -4421,7 +4421,7 @@
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-17T07:18:34.731Z"
+      "updatedAt": "2026-12-24T23:55:56.039Z"
     },
     "2610647054": {
       "pid": "2610647054",
