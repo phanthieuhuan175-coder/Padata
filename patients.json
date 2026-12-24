@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:09:52.592Z",
+  "updatedAt": "2026-12-24T01:10:25.070Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4347,14 +4347,14 @@
       "age": "7 Tuổi",
       "dob": "29/11/2019",
       "address": "Xã Bắc Lý, Tỉnh Ninh Bình",
-      "lastVisitId": "VS2611001719",
+      "lastVisitId": "VS2611001719_17",
       "weight": "20",
       "height": "117",
       "anthroDate": "17/12/26",
-      "iron": "",
-      "ironDate": "",
-      "ferritin": "",
-      "ferritinDate": "",
+      "iron": "4.83",
+      "ironDate": "17/12/26",
+      "ferritin": ">1500.0",
+      "ferritinDate": "17/12/26",
       "hgbHistory": [],
       "patientBloodGroup": "",
       "patientBloodGroupDate": "",
@@ -4375,7 +4375,7 @@
       },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T01:09:52.592Z"
+      "updatedAt": "2026-12-24T01:10:25.070Z"
     },
     "2610640750": {
       "pid": "2610640750",
