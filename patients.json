@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T00:38:14.862Z",
+  "updatedAt": "2026-12-24T00:39:27.119Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -676,18 +676,19 @@
         }
       ],
       "transfusion": {
-        "bloodGroup": "",
-        "volumeTotal": 0,
-        "volumeDetail": "",
-        "irradiated": false,
+        "bloodGroup": "O Rh+",
+        "volumeTotal": 600,
+        "volumeDetail": "600 (250+350)",
+        "irradiated": true,
         "filtered": true,
         "washed": false,
+        "allergy": false,
         "date": "15/12/26",
-        "ts": 1797304920000,
-        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO, Rh(D) (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Tổng phân tích tế bào máu ngoại vi (bằng máy đếm laser)\n- Điện giải đồ (Na, K, Cl) [Máu]\n- Định lượng Bilirubin toàn phần [Máu]\n- Định lượng Bilirubin trực tiếp [Máu]\n- Định lượng Creatinin (máu)\n- Định lượng Mg [Máu]\n- Định lượng Sắt [Máu]\n- Đo hoạt độ ALT (GPT) [Máu]\n- Đo hoạt độ AST (GOT) [Máu]\n- Định lượng Ferritin [Máu]\n\n* Đơn thuốc:\n- Jaferox 360mg (Deferasirox) 360mg x 04 Viên. Uống sáng 4 viên. Sáng 4 Viên \n\n* Vật tư y tế:\n- Bộ lọc bạch cầu cho hồng cầu trong phòng điều chế (DT26-MEDCOMTECH) x 02 Cái\n- Bơm tiêm ECO sử dụng một lần 10ml x 02 Cây\n- Bơm tiêm MPV sử dụng một lần 5ml x 02 Cây\n- Dây truyền máu x 01 Cái\n- Găng tay cao su y tế có bột (DT25-LD.MANHTY.REGENTOX) x 01 Đôi\n- Khóa ba chạc x 01 Cái\n- Kim luồn tĩnh mạch an toàn có cửa có cánh x 01 Cái\n- Kim tiêm nhựa các cỡ x 02 Cái\n\nChăm sóc cấp 3"
+        "ts": 1797321600000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h ,. Chiều 1 Túi/ Bịch \n- Khối hồng cầu từ 350 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 350 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4 giờ. Chiều 1 túi"
       },
       "note": "",
-      "updatedAt": "2026-12-15T17:04:37.772Z",
+      "updatedAt": "2026-12-24T00:39:27.119Z",
       "thalNotes": []
     },
     "2610109435": {
