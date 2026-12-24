@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T01:03:48.721Z",
+  "updatedAt": "2026-12-24T01:09:52.592Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4339,6 +4339,43 @@
       "note": "",
       "thalNotes": [],
       "updatedAt": "2026-12-15T17:08:08.850Z"
+    },
+    "2610640732": {
+      "pid": "2610640732",
+      "name": "VŨ MINH NHẬT",
+      "gender": "Nam",
+      "age": "7 Tuổi",
+      "dob": "29/11/2019",
+      "address": "Xã Bắc Lý, Tỉnh Ninh Bình",
+      "lastVisitId": "VS2611001719",
+      "weight": "20",
+      "height": "117",
+      "anthroDate": "17/12/26",
+      "iron": "",
+      "ironDate": "",
+      "ferritin": "",
+      "ferritinDate": "",
+      "hgbHistory": [],
+      "patientBloodGroup": "",
+      "patientBloodGroupDate": "",
+      "genetics": "",
+      "electrophoresis": "",
+      "drugs": [],
+      "transfusion": {
+        "bloodGroup": "O Rh+",
+        "volumeTotal": 250,
+        "volumeDetail": "250",
+        "irradiated": true,
+        "filtered": false,
+        "washed": false,
+        "allergy": false,
+        "date": "17/12/26",
+        "ts": 1797493560000,
+        "raw": "* Chỉ định cận lâm sàng:\n- Định nhóm máu hệ ABO (Kỹ thuật phiến đá)\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu\n- Định nhóm máu hệ ABO bằng giấy định nhóm máu để truyền máu toàn phần, khối hồng cầu, khối bạch cầu ( tại giường )\n- Phản ứng hoà hợp có sử dụng kháng globulin người (Kỹ thuật Scangel/Gelcard trên máy bán tự động)\n- Phản ứng hòa hợp trong môi trường nước muối ở 22ºC (Kỹ thuật ống nghiệm)\n\n* Đơn thuốc:\n- Khối hồng cầu từ 250 ml máu toàn phần (O Rh+) (đã bao gồm xét nghiệm NAT và sàng lọc kháng thể bất thường) 250 x 01 Túi/ Bịch. Truyền tĩnh mạch Truyền tĩnh mạch 4h , xạ,. Chiều 1 Túi/ Bịch"
+      },
+      "note": "",
+      "thalNotes": [],
+      "updatedAt": "2026-12-24T01:09:52.592Z"
     },
     "2610640750": {
       "pid": "2610640750",
