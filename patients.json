@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:56:22.510Z",
+  "updatedAt": "2026-12-24T23:56:51.032Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4403,25 +4403,25 @@
       "anthroDate": "17/12/26",
       "iron": "20.25",
       "ironDate": "17/12/26",
-      "ferritin": "",
-      "ferritinDate": "",
+      "ferritin": "5072.56",
+      "ferritinDate": "17/12/26",
       "hgbHistory": [
         {
-          "val": "9.4",
+          "val": "9.0",
           "date": "17/12/26",
-          "fullTime": "17/12/2026 11:21:20",
-          "ts": 1797481280000
+          "fullTime": "17/12/2026 14:22:01",
+          "ts": 1797492121000
         }
       ],
-      "patientBloodGroup": "",
-      "patientBloodGroupDate": "",
+      "patientBloodGroup": "B Rh(D)+",
+      "patientBloodGroupDate": "17/12/26",
       "genetics": "",
       "electrophoresis": "",
       "drugs": [],
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T23:56:22.510Z"
+      "updatedAt": "2026-12-24T23:56:51.032Z"
     },
     "2610647054": {
       "pid": "2610647054",
