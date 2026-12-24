@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:57:43.210Z",
+  "updatedAt": "2026-12-24T23:57:47.842Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4422,12 +4422,12 @@
       "patientBloodGroup": "B Rh(D)+",
       "patientBloodGroupDate": "17/12/26",
       "genetics": "",
-      "electrophoresis": "",
+      "electrophoresis": "HbA: 55.8%, HbA2: 3.8%, HbF: 12.1%, HbE: 28.3%, HbCs: 0%, HbD: 0%, HbBart: 0%, HbH: 0% (18/12/26)",
       "drugs": [],
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T23:57:43.210Z"
+      "updatedAt": "2026-12-24T23:57:47.842Z"
     },
     "2610647054": {
       "pid": "2610647054",
