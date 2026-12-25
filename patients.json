@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:57:47.842Z",
+  "updatedAt": "2026-12-24T23:58:06.298Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4401,10 +4401,10 @@
       "weight": "22",
       "height": "125",
       "anthroDate": "17/12/26",
-      "iron": "34.50",
-      "ironDate": "24/12/26",
-      "ferritin": "3100",
-      "ferritinDate": "24/12/26",
+      "iron": "20.25",
+      "ironDate": "17/12/26",
+      "ferritin": "5072.56",
+      "ferritinDate": "17/12/26",
       "hgbHistory": [
         {
           "val": "11.0",
@@ -4427,7 +4427,7 @@
       "transfusion": null,
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T23:57:47.842Z"
+      "updatedAt": "2026-12-24T23:58:06.298Z"
     },
     "2610647054": {
       "pid": "2610647054",
