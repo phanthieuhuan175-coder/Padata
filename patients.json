@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:58:06.298Z",
+  "updatedAt": "2026-12-24T23:58:20.965Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4424,10 +4424,21 @@
       "genetics": "",
       "electrophoresis": "HbA: 55.8%, HbA2: 3.8%, HbF: 12.1%, HbE: 28.3%, HbCs: 0%, HbD: 0%, HbBart: 0%, HbH: 0% (18/12/26)",
       "drugs": [],
-      "transfusion": null,
+      "transfusion": {
+        "bloodGroup": "",
+        "volumeTotal": 0,
+        "volumeDetail": "",
+        "irradiated": true,
+        "filtered": true,
+        "washed": false,
+        "allergy": false,
+        "date": "",
+        "ts": 0,
+        "raw": ""
+      },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T23:58:06.298Z"
+      "updatedAt": "2026-12-24T23:58:20.965Z"
     },
     "2610647054": {
       "pid": "2610647054",
