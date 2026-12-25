@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T23:58:20.965Z",
+  "updatedAt": "2026-12-24T23:58:33.353Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4423,7 +4423,40 @@
       "patientBloodGroupDate": "17/12/26",
       "genetics": "",
       "electrophoresis": "HbA: 55.8%, HbA2: 3.8%, HbF: 12.1%, HbE: 28.3%, HbCs: 0%, HbD: 0%, HbBart: 0%, HbH: 0% (18/12/26)",
-      "drugs": [],
+      "drugs": [
+        {
+          "key": "deferasirox_360mg",
+          "activeIngredient": "Deferasirox",
+          "brandName": "Jaferox",
+          "strengthMg": 360,
+          "formulation": "FCT",
+          "name": "Deferasirox 360mg (Jaferox)",
+          "rawName": "Jaferox 360mg (Deferasirox) 360mg",
+          "dose": "S:2",
+          "slg": "2",
+          "pillsPerDay": 2,
+          "mgPerDay": 720,
+          "note": "Uống sáng 2 viên uống lúc 8h",
+          "date": "26/12/26",
+          "ts": 1798247640000
+        },
+        {
+          "key": "hydroxyurea_500mg",
+          "activeIngredient": "Hydroxyurea",
+          "brandName": "Hytinon",
+          "strengthMg": 500,
+          "formulation": "",
+          "name": "Hytinon 500mg",
+          "rawName": "Hytinon (Hydroxyurea (Hydroxycarbamid)) 500mg",
+          "dose": "SL:1",
+          "slg": "1",
+          "pillsPerDay": 1,
+          "mgPerDay": 500,
+          "note": "Uống uống 8h",
+          "date": "26/12/26",
+          "ts": 1798247640000
+        }
+      ],
       "transfusion": {
         "bloodGroup": "",
         "volumeTotal": 0,
@@ -4438,7 +4471,7 @@
       },
       "note": "",
       "thalNotes": [],
-      "updatedAt": "2026-12-24T23:58:20.965Z"
+      "updatedAt": "2026-12-24T23:58:33.352Z"
     },
     "2610647054": {
       "pid": "2610647054",
