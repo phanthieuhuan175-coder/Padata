@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T09:29:37.896Z",
+  "updatedAt": "2026-12-26T10:17:00.000Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -4601,563 +4601,8 @@
   },
   "chimerism": {
     "schema": "chim-webapp-v1",
-    "importedAt": "",
+    "importedAt": "2026-12-25 (Chimerism44-PhanTich)",
     "items": {
-      "4253619": {
-        "id": "4253619",
-        "code": "VNX23004",
-        "alias": "BN39",
-        "name": "Nguyễn Chánh Gia Bảo",
-        "dob": "2014-10-06",
-        "bmt": "2025-02-17",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4253676": {
-        "id": "4253676",
-        "code": "VNX23012",
-        "alias": "BN14",
-        "name": "Ma Khánh Quỳnh Như",
-        "dob": "2016-05-17",
-        "bmt": "2026-11-13",
-        "latest": null,
-        "manualPlan": "2026-12-14",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4253766": {
-        "id": "4253766",
-        "code": "VNX23017",
-        "alias": "BN41",
-        "name": "Bùi Hoàng Thiên",
-        "dob": "2020-08-11",
-        "bmt": "2025-01-07",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4335607": {
-        "id": "4335607",
-        "code": "VNX24007",
-        "alias": "BN44",
-        "name": "Viết Thiện Trần",
-        "dob": "2020-10-08",
-        "bmt": "2024-09-03",
-        "latest": null,
-        "manualPlan": "2026-12-08",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4335626": {
-        "id": "4335626",
-        "code": "VNX24009",
-        "alias": "BN34",
-        "name": "Lê Hoàng Vương Phạm",
-        "dob": "2016-09-20",
-        "bmt": "2025-09-08",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4336471": {
-        "id": "4336471",
-        "code": "VNX24017",
-        "alias": "BN42",
-        "name": "Thanh Mai Thư Đặng",
-        "dob": "2014-08-12",
-        "bmt": "2024-11-27",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4336477": {
-        "id": "4336477",
-        "code": "VNX24019",
-        "alias": "BN36",
-        "name": "Ngọc Hân Lê",
-        "dob": "2015-05-16",
-        "bmt": "2025-07-01",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4438053": {
-        "id": "4438053",
-        "code": "VNX24036",
-        "alias": "BN43",
-        "name": "Ánh Dương",
-        "dob": "2021-09-30",
-        "bmt": "2024-11-12",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4438173": {
-        "id": "4438173",
-        "code": "VNX24037",
-        "alias": "BN40",
-        "name": "Lê Đức Tâm",
-        "dob": "2017-05-20",
-        "bmt": "2025-01-09",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4783428": {
-        "id": "4783428",
-        "code": "VN324026",
-        "alias": "BN38",
-        "name": "Thuỳ Dương Bui",
-        "dob": "2016-06-29",
-        "bmt": "2025-05-19",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4833380": {
-        "id": "4833380",
-        "code": "VN324051",
-        "alias": "BN35",
-        "name": "QUỐC THỊNH DƯƠNG",
-        "dob": "2022-08-15",
-        "bmt": "2025-07-14",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4858131": {
-        "id": "4858131",
-        "code": "VN324055",
-        "alias": "BN37",
-        "name": "HUY HOÀNG NGUYỄN",
-        "dob": "2023-05-21",
-        "bmt": "2025-06-19",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4863863": {
-        "id": "4863863",
-        "code": "VN324061",
-        "alias": "BN29",
-        "name": "VŨ QUỲNH CHI",
-        "dob": "2019-06-12",
-        "bmt": "2026-02-22",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4976673": {
-        "id": "4976673",
-        "code": "VN325030",
-        "alias": "BN33",
-        "name": "TRỌNG TÚ NGUYỄN",
-        "dob": "2019-03-16",
-        "bmt": "2025-10-08",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "4988586": {
-        "id": "4988586",
-        "code": "VN325058",
-        "alias": "BN24",
-        "name": "HOÀNG MINH ANH LÊ",
-        "dob": "2018-04-02",
-        "bmt": "2026-07-13",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5010110": {
-        "id": "5010110",
-        "code": "VN325060",
-        "alias": "BN31",
-        "name": "THANH TRÚC NGUYỄN",
-        "dob": "2019-05-08",
-        "bmt": "2025-11-17",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5016119": {
-        "id": "5016119",
-        "code": "VN325061",
-        "alias": "BN32",
-        "name": "TRUNG TIẾN NGUYỄN",
-        "dob": "2023-09-23",
-        "bmt": "2025-11-13",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5016127": {
-        "id": "5016127",
-        "code": "VN325062",
-        "alias": "BN27",
-        "name": "GIA HÂN HOÀNG",
-        "dob": "2021-12-21",
-        "bmt": "2026-04-06",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5100773": {
-        "id": "5100773",
-        "code": "VN325079",
-        "alias": "BN06",
-        "name": "MINH ĐỨC PHẠM",
-        "dob": "2011-01-18",
-        "bmt": "2027-02-26",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5104075": {
-        "id": "5104075",
-        "code": "VN325104",
-        "alias": "BN19",
-        "name": "TRẦN PHƯỚC AN HỒ",
-        "dob": "2024-09-23",
-        "bmt": "2026-09-18",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5104080": {
-        "id": "5104080",
-        "code": "VN325106",
-        "alias": "BN30",
-        "name": "TRÀ MY HOÀNG",
-        "dob": "2019-06-14",
-        "bmt": "2025-12-23",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5166121": {
-        "id": "5166121",
-        "code": "VN325113",
-        "alias": "BN26",
-        "name": "MINH THƯ ĐỖ",
-        "dob": "2018-04-26",
-        "bmt": "2026-06-30",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5225773": {
-        "id": "5225773",
-        "code": "VN325119",
-        "alias": "BN28",
-        "name": "TRẦN PHÚC VINH NGUYỄN",
-        "dob": "2015-11-29",
-        "bmt": "2026-03-10",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5326619": {
-        "id": "5326619",
-        "code": "VN326008",
-        "alias": "BN25",
-        "name": "BẢO CHÂU NGUYỄN",
-        "dob": "2015-10-10",
-        "bmt": "2026-07-01",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5376021": {
-        "id": "5376021",
-        "code": "VN326012",
-        "alias": "BN23",
-        "name": "ĐĂNG KHÔI MAI",
-        "dob": "2023-03-15",
-        "bmt": "2026-08-11",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5410177": {
-        "id": "5410177",
-        "code": "VN326021",
-        "alias": "BN20",
-        "name": "THỊ MỸ DUYÊN PHAN",
-        "dob": "2022-06-10",
-        "bmt": "2026-09-07",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5444530": {
-        "id": "5444530",
-        "code": "VN326044",
-        "alias": "BN22",
-        "name": "NGUYỄN THẢO VY BÙI",
-        "dob": "2013-10-23",
-        "bmt": "2026-08-17",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5444587": {
-        "id": "5444587",
-        "code": "VN326053",
-        "alias": "BN21",
-        "name": "ANH QUÂN HOÀNG",
-        "dob": "2020-08-14",
-        "bmt": "2026-08-25",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5445853": {
-        "id": "5445853",
-        "code": "VN326064",
-        "alias": "BN13",
-        "name": "NGUYỄN THANH THƯ TĂNG",
-        "dob": "2017-11-10",
-        "bmt": "2026-11-30",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5446005": {
-        "id": "5446005",
-        "code": "VN326067",
-        "alias": "BN16",
-        "name": "TRỌNG NHÂN VÕ",
-        "dob": "2019-09-23",
-        "bmt": "2026-10-23",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5446022": {
-        "id": "5446022",
-        "code": "VN326070",
-        "alias": "BN18",
-        "name": "HOÀNG NHƯ Ý BÙI",
-        "dob": "2017-05-10",
-        "bmt": "2026-09-25",
-        "latest": null,
-        "manualPlan": "2026-12-10",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5446035": {
-        "id": "5446035",
-        "code": "VN326072",
-        "alias": "BN10",
-        "name": "GIA BẢO HỒ",
-        "dob": "2015-05-31",
-        "bmt": "2026-12-30",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5446829": {
-        "id": "5446829",
-        "code": "VN326076",
-        "alias": "BN15",
-        "name": "TRẦN THANH TUYỀN ĐOÀN",
-        "dob": "2014-10-16",
-        "bmt": "2026-10-26",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5446856": {
-        "id": "5446856",
-        "code": "VN326085",
-        "alias": "BN17",
-        "name": "THỤC TRINH TRẦN",
-        "dob": "2019-02-23",
-        "bmt": "2026-10-12",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5449889": {
-        "id": "5449889",
-        "code": "VN326094",
-        "alias": "BN09",
-        "name": "THI BAO TRAN CAM",
-        "dob": "2022-06-05",
-        "bmt": "2027-01-05",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5456543": {
-        "id": "5456543",
-        "code": "VN326124",
-        "alias": "BN11",
-        "name": "THÁI HÀ NGUYỄN",
-        "dob": "2018-01-09",
-        "bmt": "2026-12-03",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5460011": {
-        "id": "5460011",
-        "code": "VN326125",
-        "alias": "BN12",
-        "name": "PHẠM KHÁNH MY NGUYỄN",
-        "dob": "2015-06-24",
-        "bmt": "2026-12-02",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
       "5503498": {
         "id": "5503498",
         "code": "VN326131",
@@ -5171,82 +4616,7 @@
         "history": [],
         "note": "",
         "linkedPid": "",
-        "updatedAt": null
-      },
-      "5510901": {
-        "id": "5510901",
-        "code": "VN326132",
-        "alias": "BN03",
-        "name": "VĨNH THÔNG HÀ",
-        "dob": "2016-04-22",
-        "bmt": "2027-04-19",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5510913": {
-        "id": "5510913",
-        "code": "VN326135",
-        "alias": "BN07",
-        "name": "MINH CHÂU BÙI",
-        "dob": "2024-02-01",
-        "bmt": "2027-02-22",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5510965": {
-        "id": "5510965",
-        "code": "VN326138",
-        "alias": "BN04",
-        "name": "NGUYÊN KHANG LÙ",
-        "dob": "2016-11-11",
-        "bmt": "2027-04-02",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5546484": {
-        "id": "5546484",
-        "code": "VN326157",
-        "alias": "BN08",
-        "name": "DƯƠNG BẢO NGỌC TRẦN",
-        "dob": "2016-12-01",
-        "bmt": "2027-02-21",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
-      },
-      "5572674": {
-        "id": "5572674",
-        "code": "VN326182",
-        "alias": "BN05",
-        "name": "TUẤN VỸ NGÔ",
-        "dob": "2020-04-12",
-        "bmt": "2027-03-09",
-        "latest": null,
-        "manualPlan": "",
-        "pending": [],
-        "history": [],
-        "note": "",
-        "linkedPid": "",
-        "updatedAt": null
+        "updatedAt": 1766682000000
       },
       "5573630": {
         "id": "5573630",
@@ -5261,7 +4631,1755 @@
         "history": [],
         "note": "",
         "linkedPid": "",
-        "updatedAt": null
+        "updatedAt": 1766682000000
+      },
+      "5510901": {
+        "id": "5510901",
+        "code": "VN326132",
+        "alias": "BN03",
+        "name": "VĨNH THÔNG HÀ",
+        "dob": "2016-04-22",
+        "bmt": "2027-04-19",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5510965": {
+        "id": "5510965",
+        "code": "VN326138",
+        "alias": "BN04",
+        "name": "NGUYÊN KHANG LÙ",
+        "dob": "2016-11-11",
+        "bmt": "2027-04-02",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5572674": {
+        "id": "5572674",
+        "code": "VN326182",
+        "alias": "BN05",
+        "name": "TUẤN VỸ NGÔ",
+        "dob": "2020-04-12",
+        "bmt": "2027-03-09",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5100773": {
+        "id": "5100773",
+        "code": "VN325079",
+        "alias": "BN06",
+        "name": "MINH ĐỨC PHẠM",
+        "dob": "2011-01-18",
+        "bmt": "2027-02-26",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5510913": {
+        "id": "5510913",
+        "code": "VN326135",
+        "alias": "BN07",
+        "name": "MINH CHÂU BÙI",
+        "dob": "2024-02-01",
+        "bmt": "2027-02-22",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5546484": {
+        "id": "5546484",
+        "code": "VN326157",
+        "alias": "BN08",
+        "name": "DƯƠNG BẢO NGỌC TRẦN",
+        "dob": "2016-12-01",
+        "bmt": "2027-02-21",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5449889": {
+        "id": "5449889",
+        "code": "VN326094",
+        "alias": "BN09",
+        "name": "THI BAO TRAN CAM",
+        "dob": "2022-06-05",
+        "bmt": "2027-01-05",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5446035": {
+        "id": "5446035",
+        "code": "VN326072",
+        "alias": "BN10",
+        "name": "GIA BẢO HỒ",
+        "dob": "2015-05-31",
+        "bmt": "2026-12-30",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [
+          "2026-12-25"
+        ],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5456543": {
+        "id": "5456543",
+        "code": "VN326124",
+        "alias": "BN11",
+        "name": "THÁI HÀ NGUYỄN",
+        "dob": "2018-01-09",
+        "bmt": "2026-12-03",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5460011": {
+        "id": "5460011",
+        "code": "VN326125",
+        "alias": "BN12",
+        "name": "PHẠM KHÁNH MY NGUYỄN",
+        "dob": "2015-06-24",
+        "bmt": "2026-12-02",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5445853": {
+        "id": "5445853",
+        "code": "VN326064",
+        "alias": "BN13",
+        "name": "NGUYỄN THANH THƯ TĂNG",
+        "dob": "2017-11-10",
+        "bmt": "2026-11-30",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4253676": {
+        "id": "4253676",
+        "code": "VNX23012",
+        "alias": "BN14",
+        "name": "Ma Khánh Quỳnh Như",
+        "dob": "2016-05-17",
+        "bmt": "2026-11-13",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5446829": {
+        "id": "5446829",
+        "code": "VN326076",
+        "alias": "BN15",
+        "name": "TRẦN THANH TUYỀN ĐOÀN",
+        "dob": "2014-10-16",
+        "bmt": "2026-10-26",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [
+          "2026-12-25"
+        ],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5446005": {
+        "id": "5446005",
+        "code": "VN326067",
+        "alias": "BN16",
+        "name": "TRỌNG NHÂN VÕ",
+        "dob": "2019-09-23",
+        "bmt": "2026-10-23",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5446856": {
+        "id": "5446856",
+        "code": "VN326085",
+        "alias": "BN17",
+        "name": "THỤC TRINH TRẦN",
+        "dob": "2019-02-23",
+        "bmt": "2026-10-12",
+        "latest": {
+          "date": "2026-12-12",
+          "D": 61,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-12-12",
+            "D": 61,
+            "value": ""
+          },
+          {
+            "date": "2026-12-08",
+            "D": 57,
+            "value": ""
+          },
+          {
+            "date": "2026-11-12",
+            "D": 31,
+            "value": ""
+          },
+          {
+            "date": "2026-11-11",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5446022": {
+        "id": "5446022",
+        "code": "VN326070",
+        "alias": "BN18",
+        "name": "HOÀNG NHƯ Ý BÙI",
+        "dob": "2017-05-10",
+        "bmt": "2026-09-25",
+        "latest": {
+          "date": "2026-11-26",
+          "D": 62,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [
+          "2026-12-25"
+        ],
+        "history": [
+          {
+            "date": "2026-11-26",
+            "D": 62,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "2610437101",
+        "updatedAt": 1766682000000
+      },
+      "5104075": {
+        "id": "5104075",
+        "code": "VN325104",
+        "alias": "BN19",
+        "name": "TRẦN PHƯỚC AN HỒ",
+        "dob": "2024-09-23",
+        "bmt": "2026-09-18",
+        "latest": {
+          "date": "2026-10-21",
+          "D": 33,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-21",
+            "D": 33,
+            "value": ""
+          }
+        ],
+        "note": "Có 6 mẫu trước D0 (đã tách khỏi đợt ghép này).",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5410177": {
+        "id": "5410177",
+        "code": "VN326021",
+        "alias": "BN20",
+        "name": "THỊ MỸ DUYÊN PHAN",
+        "dob": "2022-06-10",
+        "bmt": "2026-09-07",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5444587": {
+        "id": "5444587",
+        "code": "VN326053",
+        "alias": "BN21",
+        "name": "ANH QUÂN HOÀNG",
+        "dob": "2020-08-14",
+        "bmt": "2026-08-25",
+        "latest": {
+          "date": "2026-10-27",
+          "D": 63,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-27",
+            "D": 63,
+            "value": ""
+          },
+          {
+            "date": "2026-10-13",
+            "D": 49,
+            "value": ""
+          },
+          {
+            "date": "2026-09-30",
+            "D": 36,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5444530": {
+        "id": "5444530",
+        "code": "VN326044",
+        "alias": "BN22",
+        "name": "NGUYỄN THẢO VY BÙI",
+        "dob": "2013-10-23",
+        "bmt": "2026-08-17",
+        "latest": {
+          "date": "2026-09-16",
+          "D": 30,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-16",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5376021": {
+        "id": "5376021",
+        "code": "VN326012",
+        "alias": "BN23",
+        "name": "ĐĂNG KHÔI MAI",
+        "dob": "2023-03-15",
+        "bmt": "2026-08-11",
+        "latest": {
+          "date": "2026-10-26",
+          "D": 76,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-26",
+            "D": 76,
+            "value": ""
+          },
+          {
+            "date": "2026-10-12",
+            "D": 62,
+            "value": ""
+          },
+          {
+            "date": "2026-09-10",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4988586": {
+        "id": "4988586",
+        "code": "VN325058",
+        "alias": "BN24",
+        "name": "HOÀNG MINH ANH LÊ",
+        "dob": "2018-04-02",
+        "bmt": "2026-07-13",
+        "latest": {
+          "date": "2026-08-12",
+          "D": 30,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-08-12",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5326619": {
+        "id": "5326619",
+        "code": "VN326008",
+        "alias": "BN25",
+        "name": "BẢO CHÂU NGUYỄN",
+        "dob": "2015-10-10",
+        "bmt": "2026-07-01",
+        "latest": {
+          "date": "2026-12-08",
+          "D": 160,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-12-08",
+            "D": 160,
+            "value": ""
+          },
+          {
+            "date": "2026-10-27",
+            "D": 118,
+            "value": ""
+          },
+          {
+            "date": "2026-10-19",
+            "D": 110,
+            "value": ""
+          },
+          {
+            "date": "2026-09-28",
+            "D": 89,
+            "value": ""
+          },
+          {
+            "date": "2026-09-09",
+            "D": 70,
+            "value": ""
+          },
+          {
+            "date": "2026-07-31",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "2610515678",
+        "updatedAt": 1766682000000
+      },
+      "5166121": {
+        "id": "5166121",
+        "code": "VN325113",
+        "alias": "BN26",
+        "name": "MINH THƯ ĐỖ",
+        "dob": "2018-04-26",
+        "bmt": "2026-06-30",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 79,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 79,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 48,
+            "value": ""
+          },
+          {
+            "date": "2026-07-30",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "2610401788",
+        "updatedAt": 1766682000000
+      },
+      "5016127": {
+        "id": "5016127",
+        "code": "VN325062",
+        "alias": "BN27",
+        "name": "GIA HÂN HOÀNG",
+        "dob": "2021-12-21",
+        "bmt": "2026-04-06",
+        "latest": {
+          "date": "2026-12-07",
+          "D": 245,
+          "value": "47"
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-12-07",
+            "D": 245,
+            "value": "47"
+          },
+          {
+            "date": "2026-11-06",
+            "D": 214,
+            "value": "54"
+          },
+          {
+            "date": "2026-09-17",
+            "D": 164,
+            "value": "67"
+          },
+          {
+            "date": "2026-08-18",
+            "D": 134,
+            "value": "69"
+          },
+          {
+            "date": "2026-08-17",
+            "D": 133,
+            "value": "70"
+          },
+          {
+            "date": "2026-06-26",
+            "D": 81,
+            "value": "81"
+          },
+          {
+            "date": "2026-06-17",
+            "D": 72,
+            "value": "81"
+          },
+          {
+            "date": "2026-06-05",
+            "D": 60,
+            "value": "77"
+          },
+          {
+            "date": "2026-05-11",
+            "D": 35,
+            "value": "80"
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5225773": {
+        "id": "5225773",
+        "code": "VN325119",
+        "alias": "BN28",
+        "name": "TRẦN PHÚC VINH NGUYỄN",
+        "dob": "2015-11-29",
+        "bmt": "2026-03-10",
+        "latest": {
+          "date": "2026-09-16",
+          "D": 190,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-16",
+            "D": 190,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 160,
+            "value": ""
+          },
+          {
+            "date": "2026-06-30",
+            "D": 112,
+            "value": ""
+          },
+          {
+            "date": "2026-05-08",
+            "D": 59,
+            "value": ""
+          },
+          {
+            "date": "2026-04-09",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4863863": {
+        "id": "4863863",
+        "code": "VN324061",
+        "alias": "BN29",
+        "name": "VŨ QUỲNH CHI",
+        "dob": "2019-06-12",
+        "bmt": "2026-02-22",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "Có 8 mẫu trước D0 (đã tách khỏi đợt ghép này).",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5104080": {
+        "id": "5104080",
+        "code": "VN325106",
+        "alias": "BN30",
+        "name": "TRÀ MY HOÀNG",
+        "dob": "2019-06-14",
+        "bmt": "2025-12-23",
+        "latest": {
+          "date": "2026-08-17",
+          "D": 237,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-08-17",
+            "D": 237,
+            "value": ""
+          },
+          {
+            "date": "2026-06-17",
+            "D": 176,
+            "value": ""
+          },
+          {
+            "date": "2026-04-24",
+            "D": 122,
+            "value": ""
+          },
+          {
+            "date": "2026-03-23",
+            "D": 90,
+            "value": ""
+          },
+          {
+            "date": "2026-02-23",
+            "D": 62,
+            "value": ""
+          },
+          {
+            "date": "2026-02-01",
+            "D": 40,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5010110": {
+        "id": "5010110",
+        "code": "VN325060",
+        "alias": "BN31",
+        "name": "THANH TRÚC NGUYỄN",
+        "dob": "2019-05-08",
+        "bmt": "2025-11-17",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 304,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 304,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 273,
+            "value": ""
+          },
+          {
+            "date": "2026-07-17",
+            "D": 242,
+            "value": ""
+          },
+          {
+            "date": "2026-06-19",
+            "D": 214,
+            "value": ""
+          },
+          {
+            "date": "2026-02-26",
+            "D": 101,
+            "value": ""
+          },
+          {
+            "date": "2026-01-19",
+            "D": 63,
+            "value": ""
+          },
+          {
+            "date": "2025-12-15",
+            "D": 28,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "5016119": {
+        "id": "5016119",
+        "code": "VN325061",
+        "alias": "BN32",
+        "name": "TRUNG TIẾN NGUYỄN",
+        "dob": "2023-09-23",
+        "bmt": "2025-11-13",
+        "latest": {
+          "date": "2026-08-17",
+          "D": 277,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-08-17",
+            "D": 277,
+            "value": ""
+          },
+          {
+            "date": "2026-06-30",
+            "D": 229,
+            "value": ""
+          },
+          {
+            "date": "2026-05-07",
+            "D": 175,
+            "value": ""
+          },
+          {
+            "date": "2026-04-06",
+            "D": 144,
+            "value": ""
+          },
+          {
+            "date": "2026-02-26",
+            "D": 105,
+            "value": ""
+          },
+          {
+            "date": "2026-01-19",
+            "D": 67,
+            "value": ""
+          },
+          {
+            "date": "2025-12-15",
+            "D": 32,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4976673": {
+        "id": "4976673",
+        "code": "VN325030",
+        "alias": "BN33",
+        "name": "TRỌNG TÚ NGUYỄN",
+        "dob": "2019-03-16",
+        "bmt": "2025-10-08",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 344,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [
+          "2026-12-25"
+        ],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 344,
+            "value": ""
+          },
+          {
+            "date": "2026-08-18",
+            "D": 314,
+            "value": ""
+          },
+          {
+            "date": "2026-06-19",
+            "D": 254,
+            "value": ""
+          },
+          {
+            "date": "2026-03-25",
+            "D": 168,
+            "value": ""
+          },
+          {
+            "date": "2026-02-09",
+            "D": 124,
+            "value": ""
+          },
+          {
+            "date": "2025-12-30",
+            "D": 83,
+            "value": ""
+          },
+          {
+            "date": "2025-12-05",
+            "D": 58,
+            "value": ""
+          },
+          {
+            "date": "2025-11-05",
+            "D": 28,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4335626": {
+        "id": "4335626",
+        "code": "VNX24009",
+        "alias": "BN34",
+        "name": "Lê Hoàng Vương Phạm",
+        "dob": "2016-09-20",
+        "bmt": "2025-09-08",
+        "latest": {
+          "date": "2026-10-15",
+          "D": 402,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-15",
+            "D": 402,
+            "value": ""
+          },
+          {
+            "date": "2026-09-17",
+            "D": 374,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 343,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 305,
+            "value": ""
+          },
+          {
+            "date": "2026-05-28",
+            "D": 262,
+            "value": ""
+          },
+          {
+            "date": "2026-05-07",
+            "D": 241,
+            "value": ""
+          },
+          {
+            "date": "2026-04-06",
+            "D": 210,
+            "value": ""
+          },
+          {
+            "date": "2026-02-09",
+            "D": 154,
+            "value": ""
+          },
+          {
+            "date": "2026-01-09",
+            "D": 123,
+            "value": ""
+          },
+          {
+            "date": "2025-10-08",
+            "D": 30,
+            "value": ""
+          }
+        ],
+        "note": "Có 12 mẫu trước D0 (đã tách khỏi đợt ghép này).",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4833380": {
+        "id": "4833380",
+        "code": "VN324051",
+        "alias": "BN35",
+        "name": "QUỐC THỊNH DƯƠNG",
+        "dob": "2022-08-15",
+        "bmt": "2025-07-14",
+        "latest": {
+          "date": "2026-10-15",
+          "D": 458,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-15",
+            "D": 458,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 399,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 361,
+            "value": ""
+          },
+          {
+            "date": "2026-05-29",
+            "D": 319,
+            "value": ""
+          },
+          {
+            "date": "2026-04-24",
+            "D": 284,
+            "value": ""
+          },
+          {
+            "date": "2026-03-11",
+            "D": 240,
+            "value": ""
+          },
+          {
+            "date": "2026-01-26",
+            "D": 196,
+            "value": ""
+          },
+          {
+            "date": "2025-12-15",
+            "D": 154,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 121,
+            "value": ""
+          },
+          {
+            "date": "2025-10-15",
+            "D": 93,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 63,
+            "value": ""
+          },
+          {
+            "date": "2025-08-18",
+            "D": 35,
+            "value": ""
+          }
+        ],
+        "note": "Có 4 mẫu trước D0 (đã tách khỏi đợt ghép này).",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4336477": {
+        "id": "4336477",
+        "code": "VNX24019",
+        "alias": "BN36",
+        "name": "Ngọc Hân Lê",
+        "dob": "2015-05-16",
+        "bmt": "2025-07-01",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 443,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 443,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 412,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 374,
+            "value": ""
+          },
+          {
+            "date": "2026-05-20",
+            "D": 323,
+            "value": ""
+          },
+          {
+            "date": "2026-05-08",
+            "D": 311,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 190,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 134,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 76,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4858131": {
+        "id": "4858131",
+        "code": "VN324055",
+        "alias": "BN37",
+        "name": "HUY HOÀNG NGUYỄN",
+        "dob": "2023-05-21",
+        "bmt": "2025-06-19",
+        "latest": {
+          "date": "2026-04-22",
+          "D": 307,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-04-22",
+            "D": 307,
+            "value": ""
+          },
+          {
+            "date": "2026-03-11",
+            "D": 265,
+            "value": ""
+          },
+          {
+            "date": "2026-01-27",
+            "D": 222,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 202,
+            "value": ""
+          },
+          {
+            "date": "2025-12-15",
+            "D": 179,
+            "value": ""
+          },
+          {
+            "date": "2025-12-03",
+            "D": 167,
+            "value": ""
+          },
+          {
+            "date": "2025-11-27",
+            "D": 161,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 146,
+            "value": ""
+          },
+          {
+            "date": "2025-10-15",
+            "D": 118,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 88,
+            "value": ""
+          },
+          {
+            "date": "2025-08-18",
+            "D": 60,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 27,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4783428": {
+        "id": "4783428",
+        "code": "VN324026",
+        "alias": "BN38",
+        "name": "Thuỳ Dương Bui",
+        "dob": "2016-06-29",
+        "bmt": "2025-05-19",
+        "latest": {
+          "date": "2026-09-16",
+          "D": 485,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-16",
+            "D": 485,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 455,
+            "value": ""
+          },
+          {
+            "date": "2026-07-17",
+            "D": 424,
+            "value": ""
+          },
+          {
+            "date": "2026-06-17",
+            "D": 394,
+            "value": ""
+          },
+          {
+            "date": "2026-04-23",
+            "D": 339,
+            "value": ""
+          },
+          {
+            "date": "2026-02-09",
+            "D": 266,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 233,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 177,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 119,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 58,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 29,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4253619": {
+        "id": "4253619",
+        "code": "VNX23004",
+        "alias": "BN39",
+        "name": "Nguyễn Chánh Gia Bảo",
+        "dob": "2014-10-06",
+        "bmt": "2025-02-17",
+        "latest": {
+          "date": "2026-09-24",
+          "D": 584,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-24",
+            "D": 584,
+            "value": ""
+          },
+          {
+            "date": "2026-08-19",
+            "D": 548,
+            "value": ""
+          },
+          {
+            "date": "2026-07-20",
+            "D": 518,
+            "value": ""
+          },
+          {
+            "date": "2026-06-18",
+            "D": 486,
+            "value": ""
+          },
+          {
+            "date": "2026-05-04",
+            "D": 441,
+            "value": ""
+          },
+          {
+            "date": "2026-03-18",
+            "D": 394,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 324,
+            "value": ""
+          },
+          {
+            "date": "2025-11-29",
+            "D": 285,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 120,
+            "value": ""
+          },
+          {
+            "date": "2025-04-23",
+            "D": 65,
+            "value": ""
+          },
+          {
+            "date": "2025-03-18",
+            "D": 29,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4438173": {
+        "id": "4438173",
+        "code": "VNX24037",
+        "alias": "BN40",
+        "name": "Lê Đức Tâm",
+        "dob": "2017-05-20",
+        "bmt": "2025-01-09",
+        "latest": null,
+        "manualPlan": "",
+        "pending": [],
+        "history": [],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4253766": {
+        "id": "4253766",
+        "code": "VNX23017",
+        "alias": "BN41",
+        "name": "Bùi Hoàng Thiên",
+        "dob": "2020-08-11",
+        "bmt": "2025-01-07",
+        "latest": {
+          "date": "2026-10-14",
+          "D": 645,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-10-14",
+            "D": 645,
+            "value": ""
+          },
+          {
+            "date": "2026-09-17",
+            "D": 618,
+            "value": ""
+          },
+          {
+            "date": "2026-07-27",
+            "D": 566,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 549,
+            "value": ""
+          },
+          {
+            "date": "2026-05-15",
+            "D": 493,
+            "value": ""
+          },
+          {
+            "date": "2026-03-23",
+            "D": 440,
+            "value": ""
+          },
+          {
+            "date": "2026-02-09",
+            "D": 398,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 365,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 309,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 251,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 190,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 161,
+            "value": ""
+          },
+          {
+            "date": "2025-05-15",
+            "D": 128,
+            "value": ""
+          },
+          {
+            "date": "2025-04-15",
+            "D": 98,
+            "value": ""
+          },
+          {
+            "date": "2025-03-04",
+            "D": 56,
+            "value": ""
+          },
+          {
+            "date": "2025-02-04",
+            "D": 28,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4336471": {
+        "id": "4336471",
+        "code": "VNX24017",
+        "alias": "BN42",
+        "name": "Thanh Mai Thư Đặng",
+        "dob": "2014-08-12",
+        "bmt": "2024-11-27",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 659,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 659,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 628,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 590,
+            "value": ""
+          },
+          {
+            "date": "2026-05-29",
+            "D": 548,
+            "value": ""
+          },
+          {
+            "date": "2026-04-24",
+            "D": 513,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 406,
+            "value": ""
+          },
+          {
+            "date": "2025-10-15",
+            "D": 322,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 292,
+            "value": ""
+          },
+          {
+            "date": "2025-08-18",
+            "D": 264,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 231,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 202,
+            "value": ""
+          },
+          {
+            "date": "2025-03-18",
+            "D": 111,
+            "value": ""
+          },
+          {
+            "date": "2025-02-04",
+            "D": 69,
+            "value": ""
+          },
+          {
+            "date": "2024-12-26",
+            "D": 29,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4438053": {
+        "id": "4438053",
+        "code": "VNX24036",
+        "alias": "BN43",
+        "name": "Ánh Dương",
+        "dob": "2021-09-30",
+        "bmt": "2024-11-12",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 674,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 674,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 643,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 605,
+            "value": ""
+          },
+          {
+            "date": "2026-06-19",
+            "D": 584,
+            "value": ""
+          },
+          {
+            "date": "2026-05-10",
+            "D": 544,
+            "value": ""
+          },
+          {
+            "date": "2026-03-11",
+            "D": 484,
+            "value": ""
+          },
+          {
+            "date": "2026-01-07",
+            "D": 421,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 365,
+            "value": ""
+          },
+          {
+            "date": "2025-10-15",
+            "D": 337,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 307,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 246,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 217,
+            "value": ""
+          },
+          {
+            "date": "2025-05-15",
+            "D": 184,
+            "value": ""
+          },
+          {
+            "date": "2025-04-15",
+            "D": 154,
+            "value": ""
+          },
+          {
+            "date": "2025-03-18",
+            "D": 126,
+            "value": ""
+          },
+          {
+            "date": "2025-02-04",
+            "D": 84,
+            "value": ""
+          },
+          {
+            "date": "2024-12-13",
+            "D": 31,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
+      },
+      "4335607": {
+        "id": "4335607",
+        "code": "VNX24007",
+        "alias": "BN44",
+        "name": "Viết Thiện Trần",
+        "dob": "2020-10-08",
+        "bmt": "2024-09-03",
+        "latest": {
+          "date": "2026-09-17",
+          "D": 744,
+          "value": ""
+        },
+        "manualPlan": "",
+        "pending": [],
+        "history": [
+          {
+            "date": "2026-09-17",
+            "D": 744,
+            "value": ""
+          },
+          {
+            "date": "2026-08-17",
+            "D": 713,
+            "value": ""
+          },
+          {
+            "date": "2026-07-10",
+            "D": 675,
+            "value": ""
+          },
+          {
+            "date": "2026-06-19",
+            "D": 654,
+            "value": ""
+          },
+          {
+            "date": "2026-05-05",
+            "D": 609,
+            "value": ""
+          },
+          {
+            "date": "2026-03-11",
+            "D": 554,
+            "value": ""
+          },
+          {
+            "date": "2025-12-05",
+            "D": 458,
+            "value": ""
+          },
+          {
+            "date": "2025-11-12",
+            "D": 435,
+            "value": ""
+          },
+          {
+            "date": "2025-09-15",
+            "D": 377,
+            "value": ""
+          },
+          {
+            "date": "2025-08-18",
+            "D": 349,
+            "value": ""
+          },
+          {
+            "date": "2025-07-16",
+            "D": 316,
+            "value": ""
+          },
+          {
+            "date": "2025-06-17",
+            "D": 287,
+            "value": ""
+          },
+          {
+            "date": "2025-05-15",
+            "D": 254,
+            "value": ""
+          },
+          {
+            "date": "2025-04-03",
+            "D": 212,
+            "value": ""
+          },
+          {
+            "date": "2025-03-04",
+            "D": 182,
+            "value": ""
+          },
+          {
+            "date": "2025-02-04",
+            "D": 154,
+            "value": ""
+          },
+          {
+            "date": "2025-01-16",
+            "D": 135,
+            "value": ""
+          },
+          {
+            "date": "2024-12-13",
+            "D": 101,
+            "value": ""
+          },
+          {
+            "date": "2024-11-12",
+            "D": 70,
+            "value": ""
+          },
+          {
+            "date": "2024-10-17",
+            "D": 44,
+            "value": ""
+          },
+          {
+            "date": "2024-10-07",
+            "D": 34,
+            "value": ""
+          }
+        ],
+        "note": "",
+        "linkedPid": "",
+        "updatedAt": 1766682000000
       }
     }
   }
