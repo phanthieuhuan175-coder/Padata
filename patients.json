@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T09:15:30.024Z",
+  "updatedAt": "2026-12-26T09:15:37.635Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -5061,7 +5061,7 @@
         "dob": "2017-05-10",
         "bmt": "2026-09-25",
         "latest": null,
-        "manualPlan": "2027-01-21",
+        "manualPlan": "2026-12-09",
         "pending": [],
         "history": [],
         "note": "",
