@@ -1,7 +1,7 @@
 {
-  "name": "ThalTrack - Quản lý Thalassemia & Sau ghép",
+  "name": "ThalTrack - Quản lý Thalassemia, Sau ghép & Chimerism",
   "short_name": "ThalTrack",
-  "description": "Tra cứu và theo dõi thông số bệnh nhân Thalassemia và bệnh nhân Sau ghép tế bào gốc",
+  "description": "Tra cứu và theo dõi thông số bệnh nhân Thalassemia, bệnh nhân Sau ghép tế bào gốc và lịch xét nghiệm Chimerism",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

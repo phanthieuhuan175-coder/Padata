@@ -8,13 +8,15 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./icon-192.png">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>ThalTrack — Quản lý Thalassemia & Bệnh sau ghép</title>
+    <title>ThalTrack — Quản lý Thalassemia, Sau ghép & Chimerism</title>
     <style>
         :root {
             --primary: #0f766e;
             --primary-dark: #115e59;
             --indigo: #4338ca;
             --indigo-dark: #3730a3;
+            --chim: #15803d;
+            --chim-dark: #166534;
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
@@ -27,7 +29,7 @@
         * { box-sizing: border-box; }
         body {
             margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: var(--bg); color: var(--text); padding-bottom: 48px;
+            background: var(--bg); color: var(--text); padding-bottom: 56px;
         }
         header {
             background: var(--primary); color: #fff; padding: 10px 14px;
@@ -36,19 +38,20 @@
             transition: background 0.2s ease;
         }
         header.mode-pt { background: var(--indigo); }
-        .hd-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        header h1 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        header.mode-chim { background: var(--chim); }
+        .hd-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        header h1 { margin: 0; font-size: 16.5px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-        /* Switch chuyển chế độ Thal <-> Sau ghép */
+        /* Switch chuyển chế độ Thal <-> Sau ghép <-> Chimerism */
         .mode-switch {
             display: inline-flex; background: rgba(255,255,255,0.2);
-            border-radius: 999px; padding: 3px; gap: 3px;
+            border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: nowrap;
         }
         .mode-switch button {
-            border: none; border-radius: 999px; padding: 5px 12px;
-            font-size: 12.5px; font-weight: 700; cursor: pointer;
-            background: transparent; color: rgba(255,255,255,0.9);
-            transition: all 0.15s;
+            border: none; border-radius: 999px; padding: 5px 10px;
+            font-size: 12px; font-weight: 700; cursor: pointer;
+            background: transparent; color: rgba(255,255,255,0.92);
+            transition: all 0.15s; white-space: nowrap;
         }
         .mode-switch button.active {
             background: #ffffff; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
@@ -60,10 +63,12 @@
             font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
         }
         .btn-sm { padding: 5px 8px; font-size: 12px; border-radius: 6px; }
+        .btn-xs { padding: 3px 7px; font-size: 11.5px; border-radius: 5px; }
         .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
         .btn-light:hover { background: rgba(255,255,255,0.28); }
         .btn-primary { background: var(--primary); color: #fff; }
         .btn-indigo { background: var(--indigo); color: #fff; }
+        .btn-chim { background: var(--chim); color: #fff; }
         .btn-secondary { background: #e2e8f0; color: #334155; }
         .btn-danger { background: var(--danger); color: #fff; }
 
@@ -81,6 +86,7 @@
         }
         .search-row input:focus { border-color: var(--primary); }
         body.mode-pt .search-row input:focus { border-color: var(--indigo); }
+        body.mode-chim .search-row input:focus { border-color: var(--chim); }
 
         .chips { display: flex; gap: 6px; flex-wrap: wrap; }
         .chip {
@@ -89,6 +95,7 @@
         }
         .chip.active { background: var(--primary); color: #fff; }
         body.mode-pt .chip.active { background: var(--indigo); color: #fff; }
+        body.mode-chim .chip.active { background: var(--chim); color: #fff; }
 
         .stats-bar { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
@@ -97,20 +104,21 @@
             background: var(--card); border-radius: 10px; overflow: auto;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08);
         }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1120px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1060px; }
         th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
         th { background: #f8fafc; font-size: 12px; color: #475569; position: sticky; top: 0; z-index: 1; }
         tr:hover td { background: #f8fafc; }
 
         /* Card view (Android Mobile) */
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(325px, 1fr)); gap: 12px; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 12px; }
         .p-card {
             background: var(--card); border-radius: 12px; padding: 13px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 4px solid var(--primary);
         }
         .p-card.pt-card { border-left-color: var(--indigo); }
+        .p-card.chim-card { border-left-color: var(--chim); padding: 14px; }
         .p-card-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-        .p-name { font-weight: 700; font-size: 15px; color: var(--text); }
+        .p-name { font-weight: 700; font-size: 15px; color: var(--text); line-height: 1.25; }
         .p-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
         .p-section { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; }
         .p-kv { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
@@ -127,6 +135,7 @@
         .tag-amber { background: #fef3c7; color: #92400e; }
         .tag-green { background: #dcfce7; color: #15803d; }
         .tag-purple { background: #ede9fe; color: #5b21b6; }
+        .tag-gray { background: #f1f5f9; color: #475569; }
 
         /* Post-Transplant badges & chips */
         .pt-day-badge {
@@ -158,10 +167,136 @@
         .note-date.thal { color: var(--primary); }
         .tf-sticky-hint { font-size: 11px; color: #9a3412; font-weight: normal; }
 
+        /* ===== CHIMERISM CARD & HORIZONTAL TIMELINE (THEO PHÁC THẢO) ===== */
+        .chim-group-hdr {
+            font-size: 13.5px; font-weight: 800; color: #14532d;
+            background: #dcfce7; border-left: 4px solid #16a34a;
+            padding: 7px 12px; border-radius: 8px; margin: 14px 0 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .chim-top {
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+            padding-bottom: 9px; border-bottom: 1px dashed #d8e5ee; margin-bottom: 9px;
+        }
+        .chim-dob { font-size: 12.5px; font-weight: 700; color: #334155; text-align: right; white-space: nowrap; }
+        .chim-kv-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px;
+        }
+        .chim-kv {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px;
+        }
+        .chim-kv-lbl { font-size: 11px; color: #64748b; margin-bottom: 2px; }
+        .chim-kv-val { font-size: 13.5px; font-weight: 750; color: #0f172a; }
+        .chim-val-good { color: #15803d; }
+        .chim-val-mid { color: #b45309; }
+        .chim-val-low { color: #dc2626; }
+
+        .chim-target-box {
+            background: #ecfdf3; border: 1.5px solid #22c55e; border-radius: 10px;
+            padding: 9px 11px; margin-bottom: 10px;
+        }
+        .chim-target-box.is-manual { background: #e3f9eb; border-color: #15803d; }
+        .chim-target-date { font-size: 14.5px; font-weight: 800; color: #14532d; }
+        .chim-target-sub { font-size: 11.5px; color: #166534; margin-top: 2px; }
+
+        .tl-wrap { margin-top: 6px; }
+        .tl-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            margin-bottom: 5px; flex-wrap: wrap;
+        }
+        .tl-month-label {
+            font-size: 14px; font-weight: 800; color: #0f172a;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .tl-month-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid #94a3b8; }
+        .tl-controls { display: flex; gap: 4px; flex-wrap: wrap; }
+
+        .tl-strip {
+            display: flex; overflow-x: auto; overflow-y: hidden;
+            border: 2px solid #cbd5e1; border-radius: 10px; background: #fff;
+            user-select: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
+            cursor: grab;
+        }
+        .tl-strip.dragging { cursor: grabbing; }
+        .tl-strip::-webkit-scrollbar { height: 7px; }
+        .tl-strip::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+
+        .tl-day {
+            flex: 0 0 54px; min-height: 74px; padding: 5px 2px 6px;
+            border-right: 1px solid #d5e2ec;
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            position: relative; cursor: pointer; transition: filter 0.1s;
+        }
+        .tl-day:hover { filter: brightness(0.95); }
+        /* Đổi màu nền thanh kéo khi qua tháng mới */
+        .tl-day.m-even { background: #eef6fb; }
+        .tl-day.m-odd { background: #fdf6e7; }
+        .tl-day.month-start { border-left: 3px solid #1e293b; }
+        /* Dự tính lấy chimerism tô xanh lá */
+        .tl-day.is-target {
+            background: #bbf7d0 !important;
+            box-shadow: inset 0 0 0 2.5px #16a34a;
+        }
+        /* Hôm nay viền xanh đậm */
+        .tl-day.is-today {
+            box-shadow: inset 0 0 0 2.5px #0f172a;
+        }
+        .tl-day.is-target.is-today {
+            box-shadow: inset 0 0 0 2.5px #15803d, inset 0 0 0 4.5px #0f172a;
+        }
+
+        .tl-top {
+            font-size: 10px; font-weight: 700; color: #64748b; line-height: 1;
+            height: 13px; display: flex; align-items: center;
+        }
+        .tl-day.is-wknd .tl-top { color: #dc2626; font-weight: 800; }
+        .tl-mbadge {
+            background: #0f172a; color: #fff; padding: 1px 4px; border-radius: 4px;
+            font-size: 9.5px; font-weight: 800;
+        }
+        .tl-num { font-size: 17px; font-weight: 700; color: #0f172a; line-height: 1.1; }
+        /* Thứ 7 CN in đỏ đậm */
+        .tl-day.is-wknd .tl-num { color: #dc2626; font-weight: 900; }
+
+        /* Mốc ngày theo BMT ví dụ +56 +57 */
+        .tl-bmt {
+            font-size: 10.5px; font-weight: 700; color: #475569;
+            padding: 1px 4px; border-radius: 4px; line-height: 1.15;
+        }
+        .tl-day.is-m30 .tl-bmt {
+            background: rgba(15, 23, 42, 0.12); color: #0f172a; font-weight: 800;
+        }
+        .tl-day.is-target .tl-bmt {
+            background: #15803d; color: #fff;
+        }
+        .tl-dots { display: flex; gap: 3px; height: 6px; align-items: center; }
+        .tl-dot { width: 6px; height: 6px; border-radius: 50%; }
+        .tl-dot-done { background: #0284c7; }
+        .tl-dot-pend { background: #d97706; }
+
+        .tl-legend {
+            display: flex; gap: 9px; flex-wrap: wrap; margin-top: 6px;
+            font-size: 11px; color: #475569;
+        }
+        .tl-lg { display: inline-flex; align-items: center; gap: 3px; }
+        .tl-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+        .tl-sw-green { background: #bbf7d0; border: 1.5px solid #16a34a; }
+        .tl-sw-m1 { background: #eef6fb; border: 1px solid #94a3b8; }
+        .tl-sw-m2 { background: #fdf6e7; border: 1px solid #d4b986; }
+
+        .chim-card-actions {
+            margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        }
+        .chim-banner {
+            background: #ecfdf5; border: 1px solid #86efac; color: #14532d;
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+            font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+
         /* Modal */
         .backdrop {
             position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200;
-            display: none; align-items: center; justify-content: center; padding: 12px;
+            display: none; align-items: center; justify-content: center; padding: 10px;
         }
         .backdrop.open { display: flex; }
         .modal {
@@ -173,9 +308,10 @@
             display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
         .modal-hd.mode-pt { background: var(--indigo); }
+        .modal-hd.mode-chim { background: var(--chim); }
         .modal-bd { padding: 14px 16px; overflow-y: auto; flex: 1; }
         .modal-ft { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
         .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
         .field label { font-size: 12px; font-weight: 600; color: #475569; }
         .field input, .field textarea, .field select {
@@ -189,11 +325,14 @@
         .edit-box.highlight { border-color: #c7d2fe; background: #f5f3ff; }
         .edit-box.highlight-thal { border-color: #99f6e4; background: #f0fdfa; }
         .edit-box.highlight-tf { border-color: #fecaca; background: #fef2f2; }
+        .edit-box.highlight-chim { border-color: #86efac; background: #f0fdf4; }
         .edit-box-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
         .edit-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
         .edit-row input {
             padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff;
         }
+        .mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 0; }
+        .mini-table th, .mini-table td { padding: 6px 5px; border-bottom: 1px solid #e2e8f0; }
 
         .log-box {
             background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px;
@@ -205,6 +344,11 @@
             font-size: 13px; font-weight: 600; z-index: 999; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
             max-width: 92vw; text-align: center;
         }
+        @media (max-width: 520px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .chim-kv-grid { grid-template-columns: 1fr 1fr; }
+            .tl-day { flex: 0 0 50px; min-height: 70px; }
+        }
     </style>
 </head>
 <body>
@@ -214,6 +358,7 @@
             <div class="mode-switch" role="tablist" aria-label="Chuyển chế độ">
                 <button type="button" id="sw-thal" class="active">🩸 Thal <span id="cnt-thal"></span></button>
                 <button type="button" id="sw-pt">🧬 Sau ghép <span id="cnt-pt"></span></button>
+                <button type="button" id="sw-chim">🧪 Chimerism <span id="cnt-chim"></span></button>
             </div>
         </div>
         <div class="hd-actions">
@@ -229,6 +374,8 @@
         <div class="toolbar">
             <div class="search-row">
                 <input id="search-input" type="search" placeholder="🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc, dị ứng, ghi chú...">
+                <input id="chim-file-input" type="file" accept=".json,.txt,application/json,text/plain" style="display:none;">
+                <button class="btn-chim" id="btn-import-chim" style="display:none;">📥 Nhập JSON BMTPlus</button>
                 <button class="btn-primary" id="btn-add">+ Thêm BN</button>
             </div>
             <div class="chips" id="filter-chips"></div>
@@ -419,6 +566,97 @@
         </div>
     </div>
 
+    <!-- Modal Chi tiết / Sửa / Nhập KQ Chimerism -->
+    <div class="backdrop" id="modal-edit-chim">
+        <div class="modal">
+            <div class="modal-hd mode-chim">
+                <b id="edit-chim-title">🧪 Chi tiết & Sửa Chimerism</b>
+                <button class="btn-light" onclick="closeModal('modal-edit-chim')">✕</button>
+            </div>
+            <div class="modal-bd">
+                <div id="chim-modal-tl-wrap" class="edit-box highlight-chim" style="margin-top:0;margin-bottom:10px;display:none;">
+                    <div class="edit-box-hd" style="margin-bottom:4px;">
+                        <b style="font-size:13px;color:#14532d;">🗓️ Thanh ngày Chimerism (chạm ô để đổi ngày xanh lá)</b>
+                        <button type="button" class="btn-secondary btn-xs" id="chim-modal-reset-auto" style="display:none;">↺ Về tự động</button>
+                    </div>
+                    <div id="chim-modal-target-info" style="font-size:12.5px;color:#166534;margin-bottom:6px;"></div>
+                    <div id="chim-modal-tl-host"></div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field"><label>Mã BMTPlus (VN/VNX) *</label><input id="ec-code" placeholder="VD: VN326072"></div>
+                    <div class="field"><label>Họ và tên *</label><input id="ec-name" placeholder="Họ tên bệnh nhân"></div>
+                    <div class="field"><label>Ngày sinh (YYYY-MM-DD)</label><input id="ec-dob" type="date"></div>
+                    <div class="field"><label>Ngày ghép tủy BMT (D0) *</label><input id="ec-bmt" type="date"></div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Ngày lấy dự tính chốt tay (để trống = tự động BMT +30k)</label>
+                        <input id="ec-plan" type="date">
+                    </div>
+                    <div class="field">
+                        <label>Liên kết thủ công với hồ sơ HIS (tùy chọn)</label>
+                        <select id="ec-linked-pid"></select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Ghi chú theo dõi Chimerism</label>
+                    <input id="ec-note" placeholder="VD: Phó khoa dặn làm lại sau 2 tuần, mẫu gửi lab tư ngày...">
+                </div>
+
+                <!-- Nhập nhanh kết quả từ lab tư nhân (1-2 ngày) -->
+                <div class="edit-box highlight-chim">
+                    <b style="font-size:13px;display:block;margin-bottom:6px;color:#14532d;">➕ Ghi nhận kết quả Chimerism mới (lab tư nhân 1–2 ngày)</b>
+                    <div class="edit-row" style="margin-bottom:0;">
+                        <input type="date" id="ec-new-res-date" style="width:148px;">
+                        <input type="text" id="ec-new-res-val" placeholder="Giá trị % (VD: 98.5)" style="width:155px;">
+                        <button type="button" class="btn-chim btn-sm" id="ec-add-res-btn">+ Thêm kết quả</button>
+                    </div>
+                    <small style="color:#475569;font-size:11.5px;display:block;margin-top:4px;">Khi thêm kết quả đúng ngày đang chờ, hệ thống tự động gỡ khỏi danh sách chờ KQ.</small>
+                </div>
+
+                <!-- Mẫu đang chờ kết quả -->
+                <div class="edit-box">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">⏳ Mẫu đã lấy đang chờ kết quả</b>
+                        <button type="button" class="btn-secondary btn-sm" id="ec-add-pend-today">+ Đánh dấu hôm nay</button>
+                    </div>
+                    <div id="ec-pend-list"></div>
+                </div>
+
+                <!-- Lịch sử kết quả Chimerism -->
+                <div class="edit-box">
+                    <div class="edit-box-hd">
+                        <b style="font-size:13px;">📋 Lịch sử Chimerism</b>
+                        <span id="ec-hist-count" style="font-size:12px;color:#64748b;"></span>
+                    </div>
+                    <div id="ec-hist-list" style="max-height:220px;overflow-y:auto;"></div>
+                </div>
+            </div>
+            <div class="modal-ft">
+                <button class="btn-danger" id="btn-delete-chim" style="margin-right:auto;display:none;">🗑️ Xóa hồ sơ</button>
+                <button class="btn-secondary" onclick="closeModal('modal-edit-chim')">Đóng</button>
+                <button class="btn-chim" id="btn-save-chim">☁️ Lưu lên GitHub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thanh ngày Chimerism cho BN Sau ghép -->
+    <div class="backdrop" id="modal-pt-timeline">
+        <div class="modal" style="width:min(680px, 100%);">
+            <div class="modal-hd mode-pt">
+                <b id="pt-tl-title">🗓️ Lịch Chimerism Sau ghép</b>
+                <button class="btn-light" onclick="closeModal('modal-pt-timeline')">✕</button>
+            </div>
+            <div class="modal-bd" id="pt-tl-body"></div>
+            <div class="modal-ft">
+                <button class="btn-secondary" onclick="closeModal('modal-pt-timeline')">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Thêm nhanh Note theo mốc ngày (dùng chung cho Thal & Sau ghép) -->
     <div class="backdrop" id="modal-quick-note">
         <div class="modal" style="width:min(480px, 100%);">
@@ -465,9 +703,76 @@ const CFG_KEY = 'thal_webapp_cfg_v1';
 const CACHE_KEY = 'thal_webapp_cache_v1';
 const TAB_KEY = 'thal_webapp_tab_v2';
 
-let db = { version: 1, updatedAt: '', patients: {} };
+// Danh sách nền 44 bệnh nhân BMTPlus (chỉ nạp khi patients.json chưa có mục chimerism)
+const SEED_CHIM_ROSTER = [
+    { id: '5503498', code: 'VN326131', alias: 'BN01', name: 'LƯƠNG HOÀI AN HÀ', dob: '2017-10-09', bmt: '2027-04-23' },
+    { id: '5573630', code: 'VN326186', alias: 'BN02', name: 'NHẬT MINH VƯƠNG', dob: '2023-08-08', bmt: '2027-04-21' },
+    { id: '5510901', code: 'VN326132', alias: 'BN03', name: 'VĨNH THÔNG HÀ', dob: '2016-04-22', bmt: '2027-04-19' },
+    { id: '5510965', code: 'VN326138', alias: 'BN04', name: 'NGUYÊN KHANG LÙ', dob: '2016-11-11', bmt: '2027-04-02' },
+    { id: '5572674', code: 'VN326182', alias: 'BN05', name: 'TUẤN VỸ NGÔ', dob: '2020-04-12', bmt: '2027-03-09' },
+    { id: '5100773', code: 'VN325079', alias: 'BN06', name: 'MINH ĐỨC PHẠM', dob: '2011-01-18', bmt: '2027-02-26' },
+    { id: '5510913', code: 'VN326135', alias: 'BN07', name: 'MINH CHÂU BÙI', dob: '2024-02-01', bmt: '2027-02-22' },
+    { id: '5546484', code: 'VN326157', alias: 'BN08', name: 'DƯƠNG BẢO NGỌC TRẦN', dob: '2016-12-01', bmt: '2027-02-21' },
+    { id: '5449889', code: 'VN326094', alias: 'BN09', name: 'THI BAO TRAN CAM', dob: '2022-06-05', bmt: '2027-01-05' },
+    { id: '5446035', code: 'VN326072', alias: 'BN10', name: 'GIA BẢO HỒ', dob: '2015-05-31', bmt: '2026-12-30' },
+    { id: '5456543', code: 'VN326124', alias: 'BN11', name: 'THÁI HÀ NGUYỄN', dob: '2018-01-09', bmt: '2026-12-03' },
+    { id: '5460011', code: 'VN326125', alias: 'BN12', name: 'PHẠM KHÁNH MY NGUYỄN', dob: '2015-06-24', bmt: '2026-12-02' },
+    { id: '5445853', code: 'VN326064', alias: 'BN13', name: 'NGUYỄN THANH THƯ TĂNG', dob: '2017-11-10', bmt: '2026-11-30' },
+    { id: '4253676', code: 'VNX23012', alias: 'BN14', name: 'Ma Khánh Quỳnh Như', dob: '2016-05-17', bmt: '2026-11-13' },
+    { id: '5446829', code: 'VN326076', alias: 'BN15', name: 'TRẦN THANH TUYỀN ĐOÀN', dob: '2014-10-16', bmt: '2026-10-26' },
+    { id: '5446005', code: 'VN326067', alias: 'BN16', name: 'TRỌNG NHÂN VÕ', dob: '2019-09-23', bmt: '2026-10-23' },
+    { id: '5446856', code: 'VN326085', alias: 'BN17', name: 'THỤC TRINH TRẦN', dob: '2019-02-23', bmt: '2026-10-12' },
+    { id: '5446022', code: 'VN326070', alias: 'BN18', name: 'HOÀNG NHƯ Ý BÙI', dob: '2017-05-10', bmt: '2026-09-25' },
+    { id: '5104075', code: 'VN325104', alias: 'BN19', name: 'TRẦN PHƯỚC AN HỒ', dob: '2024-09-23', bmt: '2026-09-18' },
+    { id: '5410177', code: 'VN326021', alias: 'BN20', name: 'THỊ MỸ DUYÊN PHAN', dob: '2022-06-10', bmt: '2026-09-07' },
+    { id: '5444587', code: 'VN326053', alias: 'BN21', name: 'ANH QUÂN HOÀNG', dob: '2020-08-14', bmt: '2026-08-25' },
+    { id: '5444530', code: 'VN326044', alias: 'BN22', name: 'NGUYỄN THẢO VY BÙI', dob: '2013-10-23', bmt: '2026-08-17' },
+    { id: '5376021', code: 'VN326012', alias: 'BN23', name: 'ĐĂNG KHÔI MAI', dob: '2023-03-15', bmt: '2026-08-11' },
+    { id: '4988586', code: 'VN325058', alias: 'BN24', name: 'HOÀNG MINH ANH LÊ', dob: '2018-04-02', bmt: '2026-07-13' },
+    { id: '5326619', code: 'VN326008', alias: 'BN25', name: 'BẢO CHÂU NGUYỄN', dob: '2015-10-10', bmt: '2026-07-01' },
+    { id: '5166121', code: 'VN325113', alias: 'BN26', name: 'MINH THƯ ĐỖ', dob: '2018-04-26', bmt: '2026-06-30' },
+    { id: '5016127', code: 'VN325062', alias: 'BN27', name: 'GIA HÂN HOÀNG', dob: '2021-12-21', bmt: '2026-04-06' },
+    { id: '5225773', code: 'VN325119', alias: 'BN28', name: 'TRẦN PHÚC VINH NGUYỄN', dob: '2015-11-29', bmt: '2026-03-10' },
+    { id: '4863863', code: 'VN324061', alias: 'BN29', name: 'VŨ QUỲNH CHI', dob: '2019-06-12', bmt: '2026-02-22' },
+    { id: '5104080', code: 'VN325106', alias: 'BN30', name: 'TRÀ MY HOÀNG', dob: '2019-06-14', bmt: '2025-12-23' },
+    { id: '5010110', code: 'VN325060', alias: 'BN31', name: 'THANH TRÚC NGUYỄN', dob: '2019-05-08', bmt: '2025-11-17' },
+    { id: '5016119', code: 'VN325061', alias: 'BN32', name: 'TRUNG TIẾN NGUYỄN', dob: '2023-09-23', bmt: '2025-11-13' },
+    { id: '4976673', code: 'VN325030', alias: 'BN33', name: 'TRỌNG TÚ NGUYỄN', dob: '2019-03-16', bmt: '2025-10-08' },
+    { id: '4335626', code: 'VNX24009', alias: 'BN34', name: 'Lê Hoàng Vương Phạm', dob: '2016-09-20', bmt: '2025-09-08' },
+    { id: '4833380', code: 'VN324051', alias: 'BN35', name: 'QUỐC THỊNH DƯƠNG', dob: '2022-08-15', bmt: '2025-07-14' },
+    { id: '4336477', code: 'VNX24019', alias: 'BN36', name: 'Ngọc Hân Lê', dob: '2015-05-16', bmt: '2025-07-01' },
+    { id: '4858131', code: 'VN324055', alias: 'BN37', name: 'HUY HOÀNG NGUYỄN', dob: '2023-05-21', bmt: '2025-06-19' },
+    { id: '4783428', code: 'VN324026', alias: 'BN38', name: 'Thuỳ Dương Bui', dob: '2016-06-29', bmt: '2025-05-19' },
+    { id: '4253619', code: 'VNX23004', alias: 'BN39', name: 'Nguyễn Chánh Gia Bảo', dob: '2014-10-06', bmt: '2025-02-17' },
+    { id: '4438173', code: 'VNX24037', alias: 'BN40', name: 'Lê Đức Tâm', dob: '2017-05-20', bmt: '2025-01-09' },
+    { id: '4253766', code: 'VNX23017', alias: 'BN41', name: 'Bùi Hoàng Thiên', dob: '2020-08-11', bmt: '2025-01-07' },
+    { id: '4336471', code: 'VNX24017', alias: 'BN42', name: 'Thanh Mai Thư Đặng', dob: '2014-08-12', bmt: '2024-11-27' },
+    { id: '4438053', code: 'VNX24036', alias: 'BN43', name: 'Ánh Dương', dob: '2021-09-30', bmt: '2024-11-12' },
+    { id: '4335607', code: 'VNX24007', alias: 'BN44', name: 'Viết Thiện Trần', dob: '2020-10-08', bmt: '2024-09-03' }
+];
+
+function createDefaultChimStore() {
+    const items = {};
+    SEED_CHIM_ROSTER.forEach(r => {
+        items[r.id] = {
+            id: r.id, code: r.code, alias: r.alias, name: r.name, dob: r.dob, bmt: r.bmt,
+            latest: null, manualPlan: '', pending: [], history: [], note: '', linkedPid: '', updatedAt: null
+        };
+    });
+    return { schema: 'chim-webapp-v1', importedAt: '', items };
+}
+
+function ensureChimStore(targetDb) {
+    if (!targetDb.chimerism || typeof targetDb.chimerism !== 'object' || !targetDb.chimerism.items) {
+        targetDb.chimerism = createDefaultChimStore();
+    }
+    return targetDb.chimerism;
+}
+
+let db = { version: 1, updatedAt: '', patients: {}, chimerism: createDefaultChimStore() };
 let remoteSha = null;
-let currentTab = localStorage.getItem(TAB_KEY) === 'post_tx' ? 'post_tx' : 'thal';
+const savedTab = localStorage.getItem(TAB_KEY);
+let currentTab = ['thal', 'post_tx', 'chimerism'].includes(savedTab) ? savedTab : 'thal';
 let currentFilter = 'all';
 let viewMode = window.innerWidth < 820 ? 'card' : 'table';
 const LOGS = [];
@@ -475,7 +780,9 @@ const LOGS = [];
 // State tạm cho Modal Sửa
 let thalEditState = { pid: null, isCreate: false, thalNotes: [], hgbRows: [], drugRows: [], prevTf: null };
 let ptEditState = { pid: null, isCreate: false, chimDates: [], problemNotes: [], existingLabs: null };
+let chimEditState = { id: null, isCreate: false, pending: [], history: [] };
 let quickNoteState = { pid: null, mode: 'post_tx' };
+const timelineRanges = {}; // lưu khoảng ngày đang mở rộng cho từng thẻ
 
 const THAL_FILTERS = [
     { key: 'all', label: 'Tất cả' },
@@ -497,6 +804,16 @@ const PT_FILTERS = [
     { key: 'chim_due', label: 'Chimerism ≥ 14 ngày / Chưa lấy' },
     { key: 'chim_today', label: 'Lấy Chimerism hôm nay' },
     { key: 'has_note', label: 'Có Note vấn đề' }
+];
+
+const CHIM_FILTERS = [
+    { key: 'all', label: 'Tất cả' },
+    { key: 'soon7', label: '🔥 7 ngày tới' },
+    { key: 'soon30', label: '📅 30 ngày tới' },
+    { key: 'grouped', label: '🗓️ Gom theo ngày dự kiến' },
+    { key: 'pending', label: '⏳ Chờ KQ' },
+    { key: 'manual', label: '📌 Đã chốt tay' },
+    { key: 'future', label: '🔜 Sắp ghép (< D0)' }
 ];
 
 function log(level, mod, msg, detail = null) {
@@ -586,6 +903,153 @@ function daysSince(shortDate) {
     return diff >= 0 ? diff : null;
 }
 
+// ===== PURE ISO CALENDAR MATH (CHUẨN NGÀY LỊCH VIỆT NAM UTC+7) =====
+const DAY_MS = 86400000;
+function getTodayISO() {
+    return new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+}
+function isoToMs(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return NaN;
+    return Date.parse(iso + 'T00:00:00Z');
+}
+function msToIso(ms) {
+    return new Date(ms).toISOString().slice(0, 10);
+}
+function addDaysISO(iso, n) {
+    const t = isoToMs(iso);
+    return Number.isFinite(t) ? msToIso(t + n * DAY_MS) : '';
+}
+function gapDaysISO(a, b) {
+    const ma = isoToMs(a), mb = isoToMs(b);
+    if (!Number.isFinite(ma) || !Number.isFinite(mb)) return null;
+    return Math.round((ma - mb) / DAY_MS);
+}
+function weekdayISO(iso) {
+    const t = isoToMs(iso);
+    return Number.isFinite(t) ? new Date(t).getUTCDay() : -1;
+}
+function isWeekendISO(iso) {
+    const w = weekdayISO(iso);
+    return w === 0 || w === 6;
+}
+// Đẩy ngày cuối tuần: T7 -> T6 (-1), CN -> T2 (+1)
+function adjustWorkdayISO(iso) {
+    const w = weekdayISO(iso);
+    if (w === 6) return addDaysISO(iso, -1);
+    if (w === 0) return addDaysISO(iso, 1);
+    return iso;
+}
+function formatISOToVN(iso, shortYear = false) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '—';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${shortYear ? y.slice(-2) : y}`;
+}
+function formatFullDayVN(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
+    const names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    return `${names[weekdayISO(iso)]} ${formatISOToVN(iso)}`;
+}
+function fmtBmtD(iso, bmt) {
+    const g = gapDaysISO(iso, bmt);
+    if (g === null) return '';
+    return 'D' + (g >= 0 ? '+' : '') + g;
+}
+function fmtShortD(iso, bmt) {
+    const g = gapDaysISO(iso, bmt);
+    if (g === null) return '';
+    return g === 0 ? 'D0' : (g > 0 ? '+' + g : String(g));
+}
+function fmtRelDays(n) {
+    if (n === null) return '';
+    if (n === 0) return 'Hôm nay';
+    return n > 0 ? `Còn ${n} ngày` : `Qua ${-n} ngày`;
+}
+function diffDaysFromToday(iso) {
+    return gapDaysISO(getTodayISO(), iso);
+}
+
+// ===== CHIMERISM SCHEDULE ENGINE (BMT + 30k, T7->T6, CN->T2) =====
+function computeAutoChimTarget(bmt, doneSet, pendingSet) {
+    if (!bmt || !/^\d{4}-\d{2}-\d{2}$/.test(bmt)) return null;
+    const now = getTodayISO();
+    const curD = gapDaysISO(now, bmt);
+    const startK = Math.max(1, Math.floor((curD - 2) / 30));
+    for (let k = startK; k < startK + 150; k++) {
+        const m = k * 30;
+        const raw = addDaysISO(bmt, m);
+        const adj = adjustWorkdayISO(raw);
+        if (adj < now) continue;
+        if (doneSet.has(adj) || doneSet.has(raw) || pendingSet.has(adj) || pendingSet.has(raw)) continue;
+        return { date: adj, raw, milestone: m, shifted: adj !== raw };
+    }
+    return null;
+}
+
+function normalizeChimVal(v) {
+    const s = String(v ?? '').trim();
+    if (!s) return '';
+    const isNum = /^[<>≤≥~]?\s*\d+(?:[.,]\d+)?\s*%?$/.test(s);
+    return isNum && !s.includes('%') ? s + '%' : s;
+}
+
+function parseChimNum(v) {
+    const s = String(v ?? '').replace(',', '.');
+    const m = s.match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : null;
+}
+
+function computeChimState(item) {
+    const now = getTodayISO();
+    const bmt = item.bmt || '';
+    const curD = bmt ? gapDaysISO(now, bmt) : null;
+    const history = Array.isArray(item.history)
+        ? [...item.history].filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a, b) => b.date.localeCompare(a.date))
+        : [];
+    const postHistory = bmt ? history.filter(x => x.date >= bmt && x.date <= now) : history;
+    const sampleMap = new Map();
+    postHistory.forEach(x => { if (!sampleMap.has(x.date)) sampleMap.set(x.date, x); });
+    const latest = postHistory[0] || item.latest || null;
+
+    const pending = Array.isArray(item.pending)
+        ? [...new Set(item.pending.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !sampleMap.has(d)))].sort()
+        : [];
+    const doneSet = new Set(sampleMap.keys());
+    const pendingSet = new Set(pending);
+
+    const manualPlan = item.manualPlan && /^\d{4}-\d{2}-\d{2}$/.test(item.manualPlan) ? item.manualPlan : '';
+    const solvedManual = Boolean(manualPlan && (doneSet.has(manualPlan) || pendingSet.has(manualPlan)));
+    const activeManual = manualPlan && !solvedManual ? manualPlan : '';
+
+    const auto = computeAutoChimTarget(bmt, doneSet, pendingSet);
+    const target = activeManual || (auto ? auto.date : '');
+    const targetSource = activeManual ? 'manual' : 'auto';
+    const when = target ? gapDaysISO(target, now) : null;
+
+    let label = 'Theo dõi', tagCls = 'tag-gray', rank = 5;
+    if (pending.length) {
+        const age = gapDaysISO(now, pending[0]);
+        label = (age > 3 ? `Kiểm tra KQ · ${age}ng` : `Chờ KQ · ${age}ng`);
+        tagCls = age > 3 ? 'tag-red' : 'tag-blue';
+        rank = age > 3 ? 0 : 2;
+    } else if (when !== null) {
+        label = fmtRelDays(when);
+        if (when <= 0) { tagCls = 'tag-red'; rank = 0; }
+        else if (when <= 7) { tagCls = 'tag-amber'; rank = 1; }
+        else { tagCls = 'tag-green'; rank = 3; }
+    }
+    if (curD !== null && curD < 0 && !pending.length && !activeManual) {
+        label = `Sắp ghép ${fmtBmtD(now, bmt)}`;
+        tagCls = 'tag-gray';
+        rank = 7;
+    }
+
+    return {
+        item, bmt, curD, history, postHistory, sampleMap, latest,
+        pending, pendingSet, doneSet, activeManual, auto, target, targetSource,
+        when, label, tagCls, rank
+    };
+}
+
 // ===== HELPERS CHUẨN HÓA NHÓM MÁU, NOTE THAL & THUỐC (ĐỒNG BỘ v2.2.1) =====
 function normalizeBloodGroup(raw) {
     if (!raw) return '';
@@ -602,11 +1066,9 @@ function normalizeBloodGroup(raw) {
     if (mSimple) return `${mSimple[1].toUpperCase()} Rh${mSimple[2]}`;
     return cleaned;
 }
-
 function canonicalBloodGroup(raw) {
     return normalizeBloodGroup(raw).toUpperCase().replace(/\(D\)/g, '').replace(/\s+/g, '');
 }
-
 function isDifferentBloodGroup(bg1, bg2) {
     const c1 = canonicalBloodGroup(bg1);
     const c2 = canonicalBloodGroup(bg2);
@@ -649,7 +1111,6 @@ function parseTargetDrug(rawDrugName) {
 
         const strengthLabel = strengthMg ? `${strengthMg}mg` : '?mg';
         const displayName = brandPart ? `Deferasirox ${strengthLabel} (${brandPart})` : `Deferasirox ${strengthLabel}`;
-
         return {
             activeIngredient: 'Deferasirox',
             key: strengthMg ? `deferasirox_${strengthMg}mg` : 'deferasirox',
@@ -688,7 +1149,6 @@ function parseTargetDrug(rawDrugName) {
             rawName: raw
         };
     }
-
     return null;
 }
 
@@ -710,7 +1170,6 @@ function normalizeStoredDrug(d) {
     if (!mgPerDay && pillsPerDay > 0 && strengthMg > 0) {
         mgPerDay = Math.round(pillsPerDay * strengthMg * 100) / 100;
     }
-
     return { ...d, activeIngredient, strengthMg, formulation, pillsPerDay, mgPerDay };
 }
 
@@ -729,34 +1188,6 @@ function getThalNotes(p) {
 }
 
 // ===== HELPERS CHO BỆNH SAU GHÉP =====
-function getTodayISO() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-}
-
-function parseISODateLocal(iso) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
-    const [y, m, d] = iso.split('-').map(Number);
-    return new Date(y, m - 1, d);
-}
-
-function formatISOToVN(iso, shortYear = false) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
-    const [y, m, d] = iso.split('-');
-    return `${d}/${m}/${shortYear ? y.slice(-2) : y}`;
-}
-
-function diffDaysFromToday(iso) {
-    const target = parseISODateLocal(iso);
-    if (!target) return null;
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((today.getTime() - target.getTime()) / 86400000);
-}
-
 function formatPostTxDay(iso) {
     const diff = diffDaysFromToday(iso);
     if (diff === null) return { label: 'Chưa có Ngày 0', diff: null, cls: 'pt-day-empty' };
@@ -785,6 +1216,7 @@ function createEmptyPostTx() {
         enabled: false,
         transplantDate: '',
         chimerismDates: [],
+        chimerismPlan: '',
         problemNotes: [],
         latestLabs: { updatedAt: '', items: {} }
     };
@@ -847,6 +1279,7 @@ async function fetchRemoteRaw() {
     if (!res.ok) throw { status: res.status, message: data.message || res.statusText };
     const parsed = JSON.parse(b64ToUtf8(data.content || '') || '{"version":1,"patients":{}}');
     if (!parsed.patients) parsed.patients = {};
+    ensureChimStore(parsed);
     return { db: parsed, sha: data.sha };
 }
 
@@ -869,8 +1302,10 @@ async function syncFromGitHub() {
         remoteSha = res.sha;
         db = res.db;
         localStorage.setItem(CACHE_KEY, JSON.stringify(db));
-        log('SUCCESS', 'GITHUB', `Đồng bộ xong: ${Object.keys(db.patients).length} BN (SHA ${remoteSha.slice(0, 7)})`);
-        toast(`Đã đồng bộ ${Object.keys(db.patients).length} bệnh nhân`);
+        const pCount = Object.keys(db.patients).length;
+        const cCount = Object.keys(db.chimerism?.items || {}).length;
+        log('SUCCESS', 'GITHUB', `Đồng bộ xong: ${pCount} BN HIS · ${cCount} hồ sơ Chimerism (SHA ${remoteSha.slice(0, 7)})`);
+        toast(`Đã đồng bộ ${pCount} BN · ${cCount} Chimerism`);
         render();
     } catch (err) {
         log('ERROR', 'GITHUB', `Lỗi tải (${err.status || 'NET'}): ${err.message}`, err);
@@ -881,8 +1316,14 @@ async function syncFromGitHub() {
 async function mutateAndPushToGitHub(mutatorFn, commitMsg, attempt = 1) {
     const cfg = getCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) {
-        toast('Chưa cấu hình GitHub!');
-        return false;
+        // Cho phép dùng & lưu cục bộ nếu chưa nhập PAT
+        ensureChimStore(db);
+        mutatorFn(db);
+        db.updatedAt = new Date().toISOString();
+        localStorage.setItem(CACHE_KEY, JSON.stringify(db));
+        toast('💾 Đã lưu cục bộ (chưa cấu hình GitHub PAT)');
+        render();
+        return true;
     }
     if (!navigator.onLine) {
         toast('📴 Đang Offline — không thể đẩy lên GitHub!');
@@ -893,6 +1334,7 @@ async function mutateAndPushToGitHub(mutatorFn, commitMsg, attempt = 1) {
         const latest = await fetchRemoteRaw();
         const targetDb = latest.db;
         const freshSha = latest.sha;
+        ensureChimStore(targetDb);
         mutatorFn(targetDb);
         targetDb.updatedAt = new Date().toISOString();
 
@@ -936,34 +1378,216 @@ async function mutateAndPushToGitHub(mutatorFn, commitMsg, attempt = 1) {
     }
 }
 
+// ===== COMPONENT THANH KÉO NGÀY THÁNG NGANG (REUSABLE) =====
+function buildTimelineMarkup({ uidKey, bmt, target, sampleMap, pendingSet, startDate, endDate }) {
+    const now = getTodayISO();
+    const totalDays = Math.max(1, (gapDaysISO(endDate, startDate) || 0) + 1);
+    const cells = [];
+
+    for (let i = 0; i < totalDays; i++) {
+        const d = addDaysISO(startDate, i);
+        const [y, m, dd] = d.split('-');
+        const mNum = Number(m);
+        const dayNum = Number(dd);
+        const off = bmt ? gapDaysISO(d, bmt) : null;
+        const wknd = isWeekendISO(d);
+        const isTarget = d === target;
+        const isToday = d === now;
+        const isM30 = off !== null && off > 0 && off % 30 === 0;
+        const sample = sampleMap ? sampleMap.get(d) : null;
+        const isPend = pendingSet ? pendingSet.has(d) : false;
+
+        const cls = [
+            'tl-day',
+            mNum % 2 === 0 ? 'm-even' : 'm-odd',
+            dayNum === 1 ? 'month-start' : '',
+            wknd ? 'is-wknd' : '',
+            isTarget ? 'is-target' : '',
+            isToday ? 'is-today' : '',
+            isM30 ? 'is-m30' : ''
+        ].filter(Boolean).join(' ');
+
+        const wdNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+        const topLabel = dayNum === 1
+            ? `<span class="tl-mbadge">T${mNum}</span>`
+            : (isToday ? 'Nay' : wdNames[weekdayISO(d)]);
+
+        const dots = (sample ? `<span class="tl-dot tl-dot-done" title="KQ: ${esc(sample.value || 'Đã lấy')}"></span>` : '')
+            + (isPend ? '<span class="tl-dot tl-dot-pend" title="Đã lấy mẫu · chờ KQ"></span>' : '');
+
+        const tip = `${formatFullDayVN(d)}${bmt ? ' (' + fmtBmtD(d, bmt) + ')' : ''}`
+            + (sample ? ` · KQ: ${sample.value || 'Đã lấy'}` : '')
+            + (isPend ? ' · Đang chờ KQ' : '')
+            + (isTarget ? ' · Ngày dự tính lấy Chimerism' : '');
+
+        cells.push(`<div class="${cls}" data-date="${d}" data-ym="Tháng ${mNum} / ${y}" data-mtype="${mNum % 2 === 0 ? 'even' : 'odd'}" title="${esc(tip)}">
+            <div class="tl-top">${topLabel}</div>
+            <div class="tl-num">${dayNum}</div>
+            <div class="tl-bmt">${bmt ? fmtShortD(d, bmt) : ''}</div>
+            <div class="tl-dots">${dots}</div>
+        </div>`);
+    }
+
+    return `
+        <div class="tl-wrap" data-tl-uid="${esc(uidKey)}">
+            <div class="tl-bar">
+                <span class="tl-month-label">
+                    <span class="tl-month-dot"></span>
+                    <span class="tl-month-txt"></span>
+                </span>
+                <div class="tl-controls">
+                    <button type="button" class="btn-secondary btn-xs tl-prev-more" title="Mở rộng thêm 30 ngày về trước">‹ -30ng</button>
+                    <button type="button" class="btn-secondary btn-xs tl-jump-today">Hôm nay</button>
+                    ${target ? '<button type="button" class="btn-chim btn-xs tl-jump-target">Mốc xanh</button>' : ''}
+                    <button type="button" class="btn-secondary btn-xs tl-next-more" title="Mở rộng thêm 30 ngày về sau">+30ng ›</button>
+                </div>
+            </div>
+            <div class="tl-strip">${cells.join('')}</div>
+            <div class="tl-legend">
+                <span class="tl-lg"><span class="tl-sw tl-sw-green"></span>Dự tính (chạm ô để đổi)</span>
+                <span class="tl-lg"><b style="color:#dc2626;">26</b> T7/CN</span>
+                <span class="tl-lg"><span class="tl-sw tl-sw-m1"></span><span class="tl-sw tl-sw-m2"></span>Đổi màu sang tháng mới</span>
+                <span class="tl-lg"><span class="tl-dot tl-dot-done"></span>Đã có KQ</span>
+                <span class="tl-lg"><span class="tl-dot tl-dot-pend"></span>Chờ KQ</span>
+            </div>
+        </div>
+    `;
+}
+
+function getDefaultTimelineWindow(target, latestDate) {
+    const now = getTodayISO();
+    let start = addDaysISO(now, -18);
+    if (latestDate && latestDate < start && gapDaysISO(now, latestDate) <= 60) {
+        start = addDaysISO(latestDate, -4);
+    }
+    let end = addDaysISO(now, 52);
+    if (target && target > addDaysISO(end, -15)) {
+        end = addDaysISO(target, 25);
+    }
+    return { start, end };
+}
+
+function wireTimelineContainer(wrapEl, opts) {
+    if (!wrapEl) return;
+    const strip = wrapEl.querySelector('.tl-strip');
+    const monthTxt = wrapEl.querySelector('.tl-month-txt');
+    const monthDot = wrapEl.querySelector('.tl-month-dot');
+    if (!strip) return;
+
+    const updateMonthHeader = () => {
+        const rect = strip.getBoundingClientRect();
+        const probeX = rect.left + Math.min(rect.width * 0.35, 130);
+        for (const cell of strip.children) {
+            const cr = cell.getBoundingClientRect();
+            if (cr.right >= probeX) {
+                if (monthTxt) monthTxt.textContent = cell.dataset.ym || '';
+                if (monthDot) monthDot.style.background = cell.dataset.mtype === 'even' ? '#eef6fb' : '#fdf6e7';
+                break;
+            }
+        }
+    };
+
+    const scrollToDate = (iso, smooth = false) => {
+        const cell = strip.querySelector(`[data-date="${iso}"]`);
+        if (!cell) return;
+        const left = Math.max(0, cell.offsetLeft - strip.clientWidth / 2 + cell.offsetWidth / 2);
+        strip.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+        requestAnimationFrame(updateMonthHeader);
+    };
+
+    const now = getTodayISO();
+    const focusDate = opts.focusDate || (opts.target && gapDaysISO(opts.target, now) >= -3 && gapDaysISO(opts.target, now) <= 25 ? opts.target : now);
+    requestAnimationFrame(() => scrollToDate(focusDate, false));
+
+    strip.addEventListener('scroll', updateMonthHeader, { passive: true });
+
+    // Chỉ bật drag-scroll bằng chuột trên desktop; trên điện thoại Android giữ native pan-x mượt mà!
+    let isDown = false, dragged = false, startX = 0, startLeft = 0;
+    strip.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isDown = true; dragged = false; startX = e.clientX; startLeft = strip.scrollLeft;
+        strip.classList.add('dragging');
+        strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener('pointermove', (e) => {
+        if (!isDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) dragged = true;
+        strip.scrollLeft = startLeft - dx;
+    });
+    const stopDrag = () => { isDown = false; strip.classList.remove('dragging'); };
+    strip.addEventListener('pointerup', stopDrag);
+    strip.addEventListener('pointercancel', stopDrag);
+
+    strip.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            strip.scrollLeft += e.deltaY;
+        }
+    }, { passive: false });
+
+    strip.addEventListener('click', (e) => {
+        if (dragged) return;
+        const cell = e.target.closest('.tl-day');
+        if (!cell) return;
+        const d = cell.dataset.date;
+        if (opts.onPickDate) opts.onPickDate(d);
+    });
+
+    const btnToday = wrapEl.querySelector('.tl-jump-today');
+    if (btnToday) btnToday.onclick = () => scrollToDate(now, true);
+    const btnTarget = wrapEl.querySelector('.tl-jump-target');
+    if (btnTarget && opts.target) btnTarget.onclick = () => scrollToDate(opts.target, true);
+    const btnPrev = wrapEl.querySelector('.tl-prev-more');
+    if (btnPrev && opts.onExpand) btnPrev.onclick = () => opts.onExpand(-30);
+    const btnNext = wrapEl.querySelector('.tl-next-more');
+    if (btnNext && opts.onExpand) btnNext.onclick = () => opts.onExpand(30);
+}
+
 // ===== SWITCH CHẾ ĐỘ & BỘ LỌC =====
 function switchTab(tab) {
-    currentTab = tab === 'post_tx' ? 'post_tx' : 'thal';
+    currentTab = ['thal', 'post_tx', 'chimerism'].includes(tab) ? tab : 'thal';
     currentFilter = 'all';
     localStorage.setItem(TAB_KEY, currentTab);
 
     const isPt = currentTab === 'post_tx';
+    const isChim = currentTab === 'chimerism';
     document.body.classList.toggle('mode-pt', isPt);
-    document.getElementById('app-header').classList.toggle('mode-pt', isPt);
-    document.getElementById('meta-theme-color').setAttribute('content', isPt ? '#4338ca' : '#0f766e');
-    document.getElementById('app-title').textContent = isPt ? '🧬 Sau ghép' : '🩸 ThalTrack';
-    document.getElementById('sw-thal').classList.toggle('active', !isPt);
+    document.body.classList.toggle('mode-chim', isChim);
+    const hdr = document.getElementById('app-header');
+    hdr.classList.toggle('mode-pt', isPt);
+    hdr.classList.toggle('mode-chim', isChim);
+
+    document.getElementById('meta-theme-color').setAttribute('content', isChim ? '#15803d' : (isPt ? '#4338ca' : '#0f766e'));
+    document.getElementById('app-title').textContent = isChim ? '🧪 Chimerism' : (isPt ? '🧬 Sau ghép' : '🩸 ThalTrack');
+    document.getElementById('sw-thal').classList.toggle('active', currentTab === 'thal');
     document.getElementById('sw-pt').classList.toggle('active', isPt);
+    document.getElementById('sw-chim').classList.toggle('active', isChim);
 
     const addBtn = document.getElementById('btn-add');
-    addBtn.textContent = isPt ? '+ Thêm BN sau ghép' : '+ Thêm BN';
-    addBtn.className = isPt ? 'btn-indigo' : 'btn-primary';
+    const importBtn = document.getElementById('btn-import-chim');
+    importBtn.style.display = isChim ? 'inline-flex' : 'none';
 
-    document.getElementById('search-input').placeholder = isPt
-        ? '🔍 Tìm BN sau ghép theo tên, Mã BN, nhóm máu, vấn đề, xét nghiệm...'
-        : '🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc, dị ứng, ghi chú...';
+    if (isChim) {
+        addBtn.textContent = '+ Thêm BN';
+        addBtn.className = 'btn-secondary';
+        document.getElementById('search-input').placeholder = '🔍 Tìm BN Chimerism theo tên (không dấu), mã VN, BN01–BN44, ngày sinh...';
+    } else if (isPt) {
+        addBtn.textContent = '+ Thêm BN sau ghép';
+        addBtn.className = 'btn-indigo';
+        document.getElementById('search-input').placeholder = '🔍 Tìm BN sau ghép theo tên, Mã BN, nhóm máu, vấn đề, xét nghiệm...';
+    } else {
+        addBtn.textContent = '+ Thêm BN';
+        addBtn.className = 'btn-primary';
+        document.getElementById('search-input').placeholder = '🔍 Tìm theo tên (không dấu), Mã BN, địa chỉ, nhóm máu, thuốc, dị ứng, ghi chú...';
+    }
 
     renderFilterChips();
     render();
 }
 
 function renderFilterChips() {
-    const list = currentTab === 'post_tx' ? PT_FILTERS : THAL_FILTERS;
+    const list = currentTab === 'chimerism' ? CHIM_FILTERS : (currentTab === 'post_tx' ? PT_FILTERS : THAL_FILTERS);
     const wrap = document.getElementById('filter-chips');
     wrap.innerHTML = list.map(f =>
         `<button class="chip ${currentFilter === f.key ? 'active' : ''}" data-filter="${f.key}">${f.label}</button>`
@@ -1022,6 +1646,32 @@ function getFilteredPostTxList() {
         });
 }
 
+function getFilteredChimStates() {
+    const store = ensureChimStore(db);
+    const words = normVN(document.getElementById('search-input').value).split(' ').filter(Boolean);
+    const allStates = Object.values(store.items || {}).map(computeChimState);
+
+    return allStates.filter(s => {
+        if (words.length) {
+            const hay = normVN([s.item.name, s.item.code, s.item.alias, s.item.id, formatISOToVN(s.item.dob), s.item.note].join(' '));
+            if (!words.every(w => hay.includes(w))) return false;
+        }
+        if (currentFilter === 'soon7') return s.when !== null && s.when <= 7;
+        if (currentFilter === 'soon30') return s.when !== null && s.when <= 30;
+        if (currentFilter === 'grouped') return Boolean(s.target);
+        if (currentFilter === 'pending') return s.pending.length > 0;
+        if (currentFilter === 'manual') return Boolean(s.activeManual);
+        if (currentFilter === 'future') return s.curD !== null && s.curD < 0;
+        return true;
+    }).sort((a, b) => {
+        if (currentFilter === 'grouped') {
+            return (a.target || '9999-99-99').localeCompare(b.target || '9999-99-99') || a.item.name.localeCompare(b.item.name, 'vi');
+        }
+        if (a.rank !== b.rank) return a.rank - b.rank;
+        return (a.when ?? 99999) - (b.when ?? 99999) || (b.bmt || '').localeCompare(a.bmt || '');
+    });
+}
+
 function buildThalDrugsAndHelpers(p) {
     const w = parseFloat(String(p.weight || '').replace(',', '.')) || 0;
     const normDrugs = (p.drugs || []).map(normalizeStoredDrug).filter(Boolean);
@@ -1048,7 +1698,6 @@ function buildThalDrugsAndHelpers(p) {
             helpers.push(`HCK: ${(p.transfusion.volumeTotal / w).toFixed(1)} ml/kg`);
         }
     }
-
     return { normDrugs, deferaTotalMg, drugsHtml, helpers };
 }
 
@@ -1066,22 +1715,558 @@ function buildThalNotesHtml(p) {
 
 // ===== RENDER CHÍNH =====
 function render() {
+    ensureChimStore(db);
     const allPatients = Object.values(db.patients || {});
     const ptTotal = allPatients.filter(isPostTransplantPatient).length;
+    const chimTotal = Object.keys(db.chimerism?.items || {}).length;
     document.getElementById('cnt-thal').textContent = `(${allPatients.length})`;
     document.getElementById('cnt-pt').textContent = `(${ptTotal})`;
+    document.getElementById('cnt-chim').textContent = `(${chimTotal})`;
 
     document.getElementById('stat-updated').textContent = db.updatedAt
         ? `Cập nhật: ${new Date(db.updatedAt).toLocaleString('vi-VN')}`
         : 'Chưa có dữ liệu đồng bộ';
 
-    if (currentTab === 'post_tx') {
+    if (currentTab === 'chimerism') {
+        renderChimerismView(chimTotal);
+    } else if (currentTab === 'post_tx') {
         renderPostTxView(ptTotal);
     } else {
         renderThalView(allPatients.length);
     }
 }
 
+// ===== RENDER TAB CHIMERISM (THẺ PHÁC THẢO + THANH KÉO NGANG) =====
+function getChimValClass(val) {
+    const n = parseChimNum(val);
+    if (n === null) return '';
+    if (n >= 95) return 'chim-val-good';
+    if (n >= 80) return 'chim-val-mid';
+    return 'chim-val-low';
+}
+
+function buildChimCardHtml(s) {
+    const { item, bmt, latest, target, targetSource, auto, when, pending } = s;
+    const now = getTodayISO();
+    const hasTodayPend = pending.includes(now);
+    const latestStr = latest
+        ? `${formatISOToVN(latest.date)} <small style="color:#64748b">(${fmtBmtD(latest.date, bmt)} · ${gapDaysISO(now, latest.date)}ng)</small>`
+        : '<span style="color:#94a3b8;font-weight:500;">Chưa có KQ từ D0</span>';
+    const valText = latest ? normalizeChimVal(latest.value) : '—';
+    const valCls = latest ? getChimValClass(latest.value) : '';
+
+    const targetDesc = target
+        ? (targetSource === 'manual'
+            ? 'Đã chốt tay · chạm ô bất kỳ trên thanh để đổi'
+            : `Tự động BMT +${auto.milestone}${auto.shifted ? ` (đẩy từ ${formatFullDayVN(auto.raw)} sang ngày làm việc gần nhất)` : ''}`)
+        : 'Chưa xác định ngày dự tính';
+
+    const win = timelineRanges[item.id] || getDefaultTimelineWindow(target, latest?.date);
+    const tlHtml = buildTimelineMarkup({
+        uidKey: 'card_' + item.id,
+        bmt,
+        target,
+        sampleMap: s.sampleMap,
+        pendingSet: s.pendingSet,
+        startDate: win.start,
+        endDate: win.end
+    });
+
+    const linkedPt = item.linkedPid && db.patients[item.linkedPid] ? db.patients[item.linkedPid] : null;
+
+    return `
+        <div class="p-card chim-card" data-chim-id="${esc(item.id)}">
+            <div class="chim-top">
+                <div>
+                    <div class="p-name">${esc(item.name)}</div>
+                    <div class="p-sub"><b>${esc(item.alias || '')}</b> · ${esc(item.code)} ${linkedPt ? `· <span class="tag tag-purple">HIS ${esc(linkedPt.pid)}</span>` : ''}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    <div class="chim-dob">Sinh: ${formatISOToVN(item.dob)}</div>
+                    <span class="tag ${s.tagCls}">${esc(s.label)}</span>
+                </div>
+            </div>
+
+            <div class="chim-kv-grid">
+                <div class="chim-kv">
+                    <div class="chim-kv-lbl">Ngày ghép tủy BMT</div>
+                    <div class="chim-kv-val">${formatISOToVN(bmt)} · <span style="color:#4338ca">${fmtBmtD(now, bmt)}</span></div>
+                </div>
+                <div class="chim-kv">
+                    <div class="chim-kv-lbl">Giá trị Chimerism gần nhất</div>
+                    <div class="chim-kv-val ${valCls}" style="font-size:15.5px;">${esc(valText)}</div>
+                </div>
+                <div class="chim-kv" style="grid-column: 1 / -1;">
+                    <div class="chim-kv-lbl">Lần lấy Chimerism gần nhất</div>
+                    <div class="chim-kv-val" style="font-size:13px;">${latestStr}</div>
+                </div>
+            </div>
+
+            <div class="chim-target-box ${targetSource === 'manual' ? 'is-manual' : ''}">
+                <div class="p-kv" style="margin-bottom:2px;">
+                    <span class="p-label" style="color:#15803d;font-weight:700;">Ngày lấy Chimerism dự tính</span>
+                    ${targetSource === 'manual' ? `<button type="button" class="btn-secondary btn-xs" onclick="resetChimManualPlan('${esc(item.id)}')">↺ Tự động</button>` : ''}
+                </div>
+                <div class="chim-target-date">${target ? `${formatFullDayVN(target)} · ${fmtBmtD(target, bmt)} (${fmtRelDays(when)})` : '—'}</div>
+                <div class="chim-target-sub">${esc(targetDesc)}</div>
+            </div>
+
+            ${pending.length ? `<div style="margin-bottom:8px;font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:5px 8px;">⏳ <b>Chờ kết quả:</b> ${pending.map(d => `${formatISOToVN(d, true)} (${gapDaysISO(now, d)}ng)`).join(', ')}</div>` : ''}
+            ${item.note ? `<div style="margin-bottom:8px;font-size:12px;color:#334155;background:#f8fafc;border-left:3px solid #15803d;padding:5px 8px;border-radius:4px;">📝 ${esc(item.note)}</div>` : ''}
+
+            ${tlHtml}
+
+            <div class="chim-card-actions">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="${hasTodayPend ? 'btn-chim' : 'btn-secondary'} btn-sm" onclick="toggleChimPendingToday('${esc(item.id)}')">
+                        ${hasTodayPend ? '✓ Đã lấy hôm nay' : '+ Lấy hôm nay'}
+                    </button>
+                    <button type="button" class="btn-secondary btn-sm" onclick="openEditChim('${esc(item.id)}', true)">+ Nhập KQ</button>
+                </div>
+                <button type="button" class="btn-chim btn-sm" onclick="openEditChim('${esc(item.id)}', false)">✏️ Sửa / Lịch sử</button>
+            </div>
+        </div>
+    `;
+}
+
+function renderChimerismView(totalChim) {
+    const states = getFilteredChimStates();
+    const store = ensureChimStore(db);
+    document.getElementById('stat-count').textContent = `Hiển thị ${states.length} / ${totalChim} hồ sơ Chimerism`;
+
+    const area = document.getElementById('content-area');
+    const hasAnyHistory = Object.values(store.items || {}).some(x => (x.history && x.history.length > 0) || x.latest);
+    const importBanner = !hasAnyHistory
+        ? `<div class="chim-banner">
+            <span>💡 Đã nạp sẵn <b>${totalChim} bệnh nhân</b> kèm ngày sinh & ngày ghép. Bấm <b>📥 Nhập JSON BMTPlus</b> (từ script Tampermonkey 1.3) để đồng bộ lịch sử % Chimerism.</span>
+            <button type="button" class="btn-chim btn-sm" onclick="document.getElementById('chim-file-input').click()">📥 Nhập JSON ngay</button>
+          </div>`
+        : (store.importedAt ? `<div class="chim-banner" style="padding:7px 12px;">
+            <span>✅ Dữ liệu BMTPlus nhập lần cuối: <b>${esc(store.importedAt)}</b> · Mốc tự động theo <b>BMT + 30k</b> (T7→T6, CN→T2).</span>
+          </div>` : '');
+
+    if (!states.length) {
+        area.innerHTML = importBanner + `<div style="text-align:center;padding:40px;color:#64748b;background:#fff;border-radius:10px;">Không có hồ sơ Chimerism nào khớp bộ lọc.</div>`;
+        return;
+    }
+
+    if (viewMode === 'table') {
+        const now = getTodayISO();
+        area.innerHTML = importBanner + `
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="min-width:185px;">Bệnh nhân / Ngày sinh</th>
+                            <th style="min-width:125px;">Ngày ghép (BMT)</th>
+                            <th style="min-width:165px;">Chimerism gần nhất</th>
+                            <th style="min-width:195px;">Ngày dự tính (Xanh lá)</th>
+                            <th style="min-width:155px;">Chờ KQ / Ghi chú</th>
+                            <th style="width:165px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${states.map(s => {
+                            const { item, bmt, latest, target, targetSource, auto, when, pending } = s;
+                            const hasToday = pending.includes(now);
+                            const valText = latest ? normalizeChimVal(latest.value) : '—';
+                            const valCls = latest ? getChimValClass(latest.value) : '';
+                            return `
+                                <tr>
+                                    <td>
+                                        <b>${esc(item.name)}</b> <span class="tag ${s.tagCls}">${esc(s.label)}</span><br>
+                                        <span class="tag tag-blue">${esc(item.alias || '')}</span> <small>${esc(item.code)} · Sinh <b>${formatISOToVN(item.dob)}</b></small>
+                                    </td>
+                                    <td>
+                                        <b>${formatISOToVN(bmt)}</b><br>
+                                        <span class="tag tag-purple">${fmtBmtD(now, bmt)}</span>
+                                    </td>
+                                    <td>
+                                        ${latest ? `<b class="${valCls}" style="font-size:14px;">${esc(valText)}</b><br><small>${formatISOToVN(latest.date)} (${fmtBmtD(latest.date, bmt)} · ${gapDaysISO(now, latest.date)}ng)</small>` : '<span style="color:#94a3b8;">Chưa có KQ</span>'}
+                                    </td>
+                                    <td>
+                                        ${target ? `<div style="color:#14532d;font-weight:700;">${formatFullDayVN(target)} (${fmtBmtD(target, bmt)})</div>
+                                        <small style="color:#166534;">${fmtRelDays(when)} · ${targetSource === 'manual' ? 'Chốt tay' : (auto.shifted ? 'Đẩy từ ' + formatFullDayVN(auto.raw) : 'Tự động')}</small>` : '—'}
+                                    </td>
+                                    <td>
+                                        ${pending.length ? `<div style="color:#b45309;font-size:12px;">⏳ ${pending.map(d => formatISOToVN(d, true)).join(', ')}</div>` : ''}
+                                        ${item.note ? `<div style="font-size:12px;color:#475569;">📝 ${esc(item.note)}</div>` : ''}
+                                    </td>
+                                    <td>
+                                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                                            <button class="btn-chim btn-sm" onclick="openEditChim('${esc(item.id)}', false)">🗓️ Thanh ngày</button>
+                                            <button class="${hasToday ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="toggleChimPendingToday('${esc(item.id)}')" title="Đánh dấu lấy mẫu hôm nay">${hasToday ? '✓ Nay' : '+ Nay'}</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+        return;
+    }
+
+    // Card view (có hỗ trợ gom theo ngày dự kiến khi chọn chip 'grouped')
+    let bodyHtml = '';
+    if (currentFilter === 'grouped') {
+        const groups = new Map();
+        states.forEach(s => {
+            const k = s.target || 'Chưa xác định';
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(s);
+        });
+        for (const [dateKey, list] of groups.entries()) {
+            const title = /^\d{4}-\d{2}-\d{2}$/.test(dateKey)
+                ? `${formatFullDayVN(dateKey)} (${fmtRelDays(gapDaysISO(dateKey, getTodayISO()))})`
+                : dateKey;
+            bodyHtml += `<div class="chim-group-hdr"><span>📅 ${esc(title)}</span><span>${list.length} bệnh nhân</span></div>`;
+            bodyHtml += `<div class="card-grid">${list.map(buildChimCardHtml).join('')}</div>`;
+        }
+    } else {
+        bodyHtml = `<div class="card-grid">${states.map(buildChimCardHtml).join('')}</div>`;
+    }
+
+    area.innerHTML = importBanner + bodyHtml;
+
+    // Gắn tương tác kéo/chạm cho từng thanh ngày trên card
+    states.forEach(s => {
+        const wrap = area.querySelector(`[data-tl-uid="card_${CSS.escape(s.item.id)}"]`);
+        if (!wrap) return;
+        wireTimelineContainer(wrap, {
+            target: s.target,
+            onPickDate: (d) => onPickChimDate(s.item.id, d),
+            onExpand: (delta) => expandChimTimeline(s.item.id, delta, s)
+        });
+    });
+}
+
+function expandChimTimeline(chimId, delta, s) {
+    const cur = timelineRanges[chimId] || getDefaultTimelineWindow(s.target, s.latest?.date);
+    if (delta < 0) timelineRanges[chimId] = { start: addDaysISO(cur.start, delta), end: cur.end };
+    else timelineRanges[chimId] = { start: cur.start, end: addDaysISO(cur.end, delta) };
+    render();
+    // Giữ vị trí cuộn tới vùng vừa mở rộng
+    requestAnimationFrame(() => {
+        const wrap = document.querySelector(`[data-tl-uid="card_${CSS.escape(chimId)}"]`);
+        if (!wrap) return;
+        const strip = wrap.querySelector('.tl-strip');
+        if (strip) strip.scrollLeft = delta < 0 ? 80 : strip.scrollWidth;
+    });
+}
+
+async function onPickChimDate(chimId, dateIso) {
+    const store = ensureChimStore(db);
+    const item = store.items[chimId];
+    if (!item) return;
+    if (item.bmt && dateIso < item.bmt) {
+        if (!confirm(`Ngày ${formatISOToVN(dateIso)} trước ngày ghép D0 (${formatISOToVN(item.bmt)}). Vẫn chọn làm ngày dự tính?`)) return;
+    }
+    if (isWeekendISO(dateIso)) {
+        if (!confirm(`${formatFullDayVN(dateIso)} là cuối tuần (T7/CN). Vẫn chọn ngày này làm ngày dự tính?`)) return;
+    }
+    await mutateAndPushToGitHub((targetDb) => {
+        const st = ensureChimStore(targetDb);
+        if (!st.items[chimId]) return;
+        st.items[chimId].manualPlan = dateIso;
+    }, `Set Chimerism target ${dateIso} for ${item.code || chimId}`);
+    if (document.getElementById('modal-edit-chim').classList.contains('open') && chimEditState.id === chimId) {
+        openEditChim(chimId, false);
+    }
+}
+
+window.resetChimManualPlan = async function(chimId) {
+    const store = ensureChimStore(db);
+    const item = store.items[chimId];
+    if (!item) return;
+    await mutateAndPushToGitHub((targetDb) => {
+        const st = ensureChimStore(targetDb);
+        if (st.items[chimId]) st.items[chimId].manualPlan = '';
+    }, `Reset Chimerism target to auto for ${item.code || chimId}`);
+    if (document.getElementById('modal-edit-chim').classList.contains('open') && chimEditState.id === chimId) {
+        openEditChim(chimId, false);
+    }
+};
+
+window.toggleChimPendingToday = async function(chimId) {
+    const now = getTodayISO();
+    const store = ensureChimStore(db);
+    const item = store.items[chimId];
+    if (!item) return;
+    await mutateAndPushToGitHub((targetDb) => {
+        const st = ensureChimStore(targetDb);
+        const rec = st.items[chimId];
+        if (!rec) return;
+        const set = new Set(Array.isArray(rec.pending) ? rec.pending : []);
+        if (set.has(now)) set.delete(now);
+        else set.add(now);
+        rec.pending = [...set].sort();
+    }, `Toggle Chimerism sampled today (${now}) for ${item.code || chimId}`);
+};
+
+// ===== NHẬP FILE JSON TỪ TAMPERMONKEY v1.3.0 =====
+document.getElementById('btn-import-chim').onclick = () => {
+    document.getElementById('chim-file-input').value = '';
+    document.getElementById('chim-file-input').click();
+};
+
+document.getElementById('chim-file-input').onchange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (data.schema !== 'chim-webapp-v1' || !Array.isArray(data.patients)) {
+            return toast('❌ Tệp không đúng định dạng Chimerism-WebApp JSON (schema chim-webapp-v1).');
+        }
+        let added = 0, updated = 0;
+        const ok = await mutateAndPushToGitHub((targetDb) => {
+            const st = ensureChimStore(targetDb);
+            st.importedAt = `${data.exported_at || getTodayISO()} (${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})`;
+
+            for (const incoming of data.patients) {
+                if (!incoming?.id || !incoming?.bmt) continue;
+                const prev = st.items[incoming.id];
+                if (!prev) added++; else updated++;
+
+                // Gộp lịch sử kết quả theo ngày (giữ các kết quả nhập tay trên điện thoại nếu BMTPlus chưa nhập)
+                const histMap = new Map();
+                (prev?.history || []).forEach(h => { if (h?.date) histMap.set(h.date, { date: h.date, value: String(h.value ?? '') }); });
+                (incoming.history || []).forEach(h => { if (h?.date) histMap.set(h.date, { date: h.date, value: String(h.value ?? '') }); });
+                const mergedHistory = [...histMap.values()].sort((a, b) => b.date.localeCompare(a.date));
+
+                const validPost = mergedHistory.filter(h => h.date >= incoming.bmt);
+                const latest = validPost[0]
+                    ? { date: validPost[0].date, D: gapDaysISO(validPost[0].date, incoming.bmt), value: validPost[0].value }
+                    : (incoming.latest || prev?.latest || null);
+
+                const doneSet = new Set(mergedHistory.map(h => h.date));
+                const mergedPending = [...new Set([...(prev?.pending || []), ...(incoming.pending || [])])]
+                    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !doneSet.has(d))
+                    .sort();
+
+                st.items[incoming.id] = {
+                    id: String(incoming.id),
+                    code: incoming.code || prev?.code || '',
+                    alias: incoming.alias || prev?.alias || '',
+                    name: incoming.name || prev?.name || '',
+                    dob: incoming.dob || prev?.dob || '',
+                    bmt: incoming.bmt || prev?.bmt || '',
+                    latest,
+                    manualPlan: prev?.manualPlan || incoming.manual_plan || '',
+                    pending: mergedPending,
+                    history: mergedHistory,
+                    note: prev?.note || '',
+                    linkedPid: prev?.linkedPid || '',
+                    updatedAt: incoming.updated_at || prev?.updatedAt || Date.now()
+                };
+            }
+        }, `Import Chimerism JSON (${data.patients.length} patients)`);
+
+        if (ok) {
+            log('SUCCESS', 'CHIMERISM', `Nhập JSON thành công: ${updated} cập nhật, ${added} ca mới`);
+            toast(`✅ Đã nhập ${data.patients.length} hồ sơ Chimerism (+${added} mới)`);
+        }
+    } catch (err) {
+        log('ERROR', 'CHIMERISM', 'Lỗi đọc tệp JSON BMTPlus', err.message);
+        toast('❌ Không đọc được tệp JSON: ' + err.message);
+    }
+};
+
+// ===== MODAL CHI TIẾT / SỬA / NHẬP KQ CHIMERISM =====
+function renderChimModalLists() {
+    const bmt = document.getElementById('ec-bmt').value.trim();
+    const now = getTodayISO();
+
+    // Pending
+    const pBox = document.getElementById('ec-pend-list');
+    if (!chimEditState.pending.length) {
+        pBox.innerHTML = '<small style="color:#94a3b8;">Không có mẫu đang chờ kết quả.</small>';
+    } else {
+        pBox.innerHTML = chimEditState.pending.map((d, i) => `
+            <div class="edit-row">
+                <span class="tag ${gapDaysISO(now, d) > 3 ? 'tag-red' : 'tag-amber'}">${formatFullDayVN(d)} (${bmt ? fmtBmtD(d, bmt) : ''}) · ${gapDaysISO(now, d)} ngày</span>
+                <button type="button" class="btn-danger btn-xs" onclick="onEcDelPend(${i})">Bỏ dấu</button>
+            </div>
+        `).join('');
+    }
+
+    // History
+    const hBox = document.getElementById('ec-hist-list');
+    document.getElementById('ec-hist-count').textContent = `${chimEditState.history.length} kết quả`;
+    if (!chimEditState.history.length) {
+        hBox.innerHTML = '<small style="color:#94a3b8;">Chưa có lịch sử kết quả.</small>';
+    } else {
+        const rows = chimEditState.history.map((h, i) => {
+            const prev = chimEditState.history[i + 1];
+            const interval = prev ? `${gapDaysISO(h.date, prev.date)} ngày` : '—';
+            return `<tr>
+                <td><b>${formatISOToVN(h.date)}</b></td>
+                <td>${bmt ? fmtBmtD(h.date, bmt) : '—'}</td>
+                <td>${interval}</td>
+                <td><b class="${getChimValClass(h.value)}">${esc(normalizeChimVal(h.value))}</b></td>
+                <td style="text-align:right;"><button type="button" class="btn-danger btn-xs" onclick="onEcDelHist(${i})">✕</button></td>
+            </tr>`;
+        }).join('');
+        hBox.innerHTML = `<table class="mini-table">
+            <thead><tr><th>Ngày lấy</th><th>D+</th><th>Cách trước</th><th>Kết quả</th><th></th></tr></thead>
+            <tbody>${rows}</tbody>
+        </table>`;
+    }
+}
+
+window.onEcDelPend = (i) => { chimEditState.pending.splice(i, 1); renderChimModalLists(); };
+window.onEcDelHist = (i) => { chimEditState.history.splice(i, 1); renderChimModalLists(); };
+
+window.openEditChim = function(chimId = '', focusResult = false) {
+    const store = ensureChimStore(db);
+    const item = chimId ? store.items[chimId] : null;
+    const isCreate = !item;
+
+    chimEditState = {
+        id: item?.id || null,
+        isCreate,
+        pending: Array.isArray(item?.pending) ? [...item.pending] : [],
+        history: Array.isArray(item?.history) ? item.history.map(h => ({ ...h })).sort((a, b) => b.date.localeCompare(a.date)) : []
+    };
+
+    document.getElementById('edit-chim-title').textContent = isCreate
+        ? '➕ Thêm hồ sơ Chimerism mới'
+        : `🧪 ${item.name} (${item.code})`;
+
+    document.getElementById('ec-code').value = item?.code || '';
+    document.getElementById('ec-name').value = item?.name || '';
+    document.getElementById('ec-dob').value = item?.dob || '';
+    document.getElementById('ec-bmt').value = item?.bmt || '';
+    document.getElementById('ec-plan').value = item?.manualPlan || '';
+    document.getElementById('ec-note').value = item?.note || '';
+    document.getElementById('ec-new-res-date').value = getTodayISO();
+    document.getElementById('ec-new-res-val').value = '';
+
+    // Dropdown liên kết thủ công HIS PID (không tự ghép)
+    const linkSel = document.getElementById('ec-linked-pid');
+    const hisList = Object.values(db.patients || {}).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'vi'));
+    linkSel.innerHTML = '<option value="">-- Không liên kết --</option>' +
+        hisList.map(p => `<option value="${esc(p.pid)}" ${item?.linkedPid === p.pid ? 'selected' : ''}>${esc(p.name || p.pid)} (PID: ${esc(p.pid)}${p.dob ? ' · ' + esc(p.dob) : ''})</option>`).join('');
+
+    // Thanh kéo ngày ngay trong Modal (tiện cho cả Table view máy tính và điện thoại)
+    const tlWrap = document.getElementById('chim-modal-tl-wrap');
+    if (!isCreate && item.bmt) {
+        const s = computeChimState(item);
+        tlWrap.style.display = 'block';
+        const resetBtn = document.getElementById('chim-modal-reset-auto');
+        resetBtn.style.display = s.targetSource === 'manual' ? 'inline-flex' : 'none';
+        resetBtn.onclick = () => resetChimManualPlan(item.id);
+        document.getElementById('chim-modal-target-info').innerHTML = s.target
+            ? `<b>Dự tính:</b> ${formatFullDayVN(s.target)} (${fmtBmtD(s.target, s.bmt)} · ${fmtRelDays(s.when)}) — ${s.targetSource === 'manual' ? 'Đã chốt tay' : 'Tự động BMT +' + s.auto.milestone}`
+            : 'Chưa có mốc dự tính';
+
+        const win = getDefaultTimelineWindow(s.target, s.latest?.date);
+        const host = document.getElementById('chim-modal-tl-host');
+        host.innerHTML = buildTimelineMarkup({
+            uidKey: 'modal_' + item.id,
+            bmt: s.bmt,
+            target: s.target,
+            sampleMap: s.sampleMap,
+            pendingSet: s.pendingSet,
+            startDate: addDaysISO(win.start, -15),
+            endDate: addDaysISO(win.end, 30)
+        });
+        wireTimelineContainer(host.querySelector('.tl-wrap'), {
+            target: s.target,
+            onPickDate: (d) => onPickChimDate(item.id, d)
+        });
+    } else {
+        tlWrap.style.display = 'none';
+    }
+
+    renderChimModalLists();
+
+    const delBtn = document.getElementById('btn-delete-chim');
+    delBtn.style.display = !isCreate ? 'inline-flex' : 'none';
+    delBtn.onclick = async () => {
+        if (!confirm(`Xóa hồ sơ Chimerism "${item.name}" (${item.code})?`)) return;
+        const ok = await mutateAndPushToGitHub((targetDb) => {
+            const st = ensureChimStore(targetDb);
+            delete st.items[item.id];
+        }, `Delete Chimerism ${item.code || item.id}`);
+        if (ok) closeModal('modal-edit-chim');
+    };
+
+    openModal('modal-edit-chim');
+    if (focusResult) {
+        setTimeout(() => document.getElementById('ec-new-res-val').focus(), 100);
+    }
+};
+
+document.getElementById('ec-add-res-btn').onclick = () => {
+    const d = document.getElementById('ec-new-res-date').value.trim();
+    const v = document.getElementById('ec-new-res-val').value.trim();
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return toast('Chọn ngày lấy mẫu hợp lệ!');
+    if (!v) return toast('Nhập giá trị kết quả Chimerism!');
+    chimEditState.history = chimEditState.history.filter(x => x.date !== d);
+    chimEditState.history.unshift({ date: d, value: v });
+    chimEditState.history.sort((a, b) => b.date.localeCompare(a.date));
+    chimEditState.pending = chimEditState.pending.filter(x => x !== d);
+    document.getElementById('ec-new-res-val').value = '';
+    renderChimModalLists();
+    toast('Đã thêm kết quả vào danh sách — bấm Lưu lên GitHub để đồng bộ.');
+};
+
+document.getElementById('ec-add-pend-today').onclick = () => {
+    const now = getTodayISO();
+    if (!chimEditState.pending.includes(now)) chimEditState.pending.push(now);
+    chimEditState.pending.sort();
+    renderChimModalLists();
+};
+
+document.getElementById('btn-save-chim').onclick = async () => {
+    const code = document.getElementById('ec-code').value.trim().toUpperCase();
+    const name = document.getElementById('ec-name').value.trim();
+    const dob = document.getElementById('ec-dob').value.trim();
+    const bmt = document.getElementById('ec-bmt').value.trim();
+    const manualPlan = document.getElementById('ec-plan').value.trim();
+    const note = document.getElementById('ec-note').value.trim();
+    const linkedPid = document.getElementById('ec-linked-pid').value.trim();
+
+    if (!name || !bmt) return toast('Vui lòng nhập Họ tên và Ngày ghép BMT (D0)!');
+    const id = chimEditState.id || ('M' + Date.now());
+
+    const ok = await mutateAndPushToGitHub((targetDb) => {
+        const st = ensureChimStore(targetDb);
+        const prev = st.items[id] || {};
+        const sortedHist = [...chimEditState.history].sort((a, b) => b.date.localeCompare(a.date));
+        const validPost = sortedHist.filter(x => x.date >= bmt);
+        const latest = validPost[0]
+            ? { date: validPost[0].date, D: gapDaysISO(validPost[0].date, bmt), value: validPost[0].value }
+            : null;
+        const doneSet = new Set(sortedHist.map(x => x.date));
+        const cleanedPend = [...new Set(chimEditState.pending)].filter(d => !doneSet.has(d)).sort();
+        const alias = prev.alias || ('BN' + String(Object.keys(st.items).length + 1).padStart(2, '0'));
+
+        st.items[id] = {
+            ...prev,
+            id,
+            code: code || prev.code || id,
+            alias,
+            name,
+            dob,
+            bmt,
+            latest,
+            manualPlan,
+            pending: cleanedPend,
+            history: sortedHist,
+            note,
+            linkedPid,
+            updatedAt: Date.now()
+        };
+    }, `Save Chimerism ${code || name}`);
+
+    if (ok) closeModal('modal-edit-chim');
+};
+
+// ===== RENDER THALASSEMIA (GIỮ NGUYÊN 100% TÍNH NĂNG v2.2.1) =====
 function renderThalView(totalAll) {
     const list = getFilteredThalList();
     document.getElementById('stat-count').textContent = `Hiển thị ${list.length} / ${totalAll} bệnh nhân`;
@@ -1256,6 +2441,7 @@ function renderThalView(totalAll) {
     }
 }
 
+// ===== RENDER SAU GHÉP (NÂNG CẤP THÊM MỐC CHIMERISM DỰ KIẾN + THANH NGÀY) =====
 function buildPostTxHelpersHtml(p) {
     const pt = p.postTransplant || createEmptyPostTx();
     const dayInfo = formatPostTxDay(pt.transplantDate);
@@ -1269,6 +2455,21 @@ function buildPostTxHelpersHtml(p) {
                 ? `<span class="tag ${chim.daysAgo >= 14 ? 'tag-red' : 'tag-amber'}">Cách ${chim.daysAgo} ngày</span>`
                 : `<span class="tag tag-blue">Sau ${Math.abs(chim.daysAgo)} ngày</span>`);
         chimStatusHtml = `${badge} <small style="color:#475569;">Gần nhất: <b>${formatISOToVN(chim.latestDate, true)}</b> (${chim.total} lần)</small>`;
+    }
+
+    // Gợi ý Chimerism BMT +30k (đẩy T7->T6, CN->T2) cho BN Sau ghép đã có Ngày 0
+    let nextChimHtml = '';
+    if (pt.transplantDate) {
+        const doneSet = new Set(pt.chimerismDates || []);
+        const auto = computeAutoChimTarget(pt.transplantDate, doneSet, new Set());
+        const target = (pt.chimerismPlan && !doneSet.has(pt.chimerismPlan)) ? pt.chimerismPlan : (auto ? auto.date : '');
+        if (target) {
+            const w = gapDaysISO(target, getTodayISO());
+            nextChimHtml = `<div style="margin-top:5px;font-size:12px;color:#14532d;background:#ecfdf3;border:1px solid #86efac;border-radius:6px;padding:4px 7px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span>🗓️ Dự kiến: <b>${formatFullDayVN(target)}</b> (${fmtBmtD(target, pt.transplantDate)} · ${fmtRelDays(w)})</span>
+                <button type="button" class="btn-chim btn-xs" onclick="openPtTimeline('${esc(p.pid)}')">Thanh ngày</button>
+            </div>`;
+        }
     }
 
     const notes = Array.isArray(pt.problemNotes) ? [...pt.problemNotes].sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
@@ -1300,8 +2501,72 @@ function buildPostTxHelpersHtml(p) {
         labsHtml = (priHtml ? `<div>${priHtml}</div>` : '') + otherHtml;
     }
 
-    return { pt, dayInfo, chim, chimStatusHtml, notesHtml, labsHtml };
+    return { pt, dayInfo, chim, chimStatusHtml, nextChimHtml, notesHtml, labsHtml };
 }
+
+window.openPtTimeline = function(pid) {
+    const p = db.patients[pid];
+    if (!p || !p.postTransplant?.transplantDate) return toast('Bệnh nhân chưa có Ngày ghép (Ngày 0)!');
+    const pt = p.postTransplant;
+    const bmt = pt.transplantDate;
+    const doneDates = Array.isArray(pt.chimerismDates) ? pt.chimerismDates : [];
+    const sampleMap = new Map(doneDates.map(d => [d, { date: d, value: 'Đã lấy' }]));
+    const doneSet = new Set(doneDates);
+    const auto = computeAutoChimTarget(bmt, doneSet, new Set());
+    const manual = pt.chimerismPlan && !doneSet.has(pt.chimerismPlan) ? pt.chimerismPlan : '';
+    const target = manual || (auto ? auto.date : '');
+
+    document.getElementById('pt-tl-title').textContent = `🗓️ Thanh ngày Chimerism: ${p.name || p.pid}`;
+    const body = document.getElementById('pt-tl-body');
+    const win = getDefaultTimelineWindow(target, doneDates[0]);
+    body.innerHTML = `
+        <div class="chim-target-box ${manual ? 'is-manual' : ''}">
+            <div class="p-kv">
+                <span>Ngày ghép BMT: <b>${formatISOToVN(bmt)}</b> (${fmtBmtD(getTodayISO(), bmt)})</span>
+                ${manual ? `<button type="button" class="btn-secondary btn-xs" id="pt-tl-reset">↺ Về tự động</button>` : ''}
+            </div>
+            <div class="chim-target-date">${target ? `${formatFullDayVN(target)} · ${fmtBmtD(target, bmt)} (${fmtRelDays(gapDaysISO(target, getTodayISO()))})` : '—'}</div>
+            <div class="chim-target-sub">${manual ? 'Đã chốt tay · chạm ô bất kỳ để dời ngày xanh lá' : (auto ? `Tự động BMT +${auto.milestone}${auto.shifted ? ' (đẩy từ ' + formatFullDayVN(auto.raw) + ')' : ''}` : '')}</div>
+        </div>
+        ${buildTimelineMarkup({
+            uidKey: 'pt_' + pid,
+            bmt,
+            target,
+            sampleMap,
+            pendingSet: new Set(),
+            startDate: addDaysISO(win.start, -15),
+            endDate: addDaysISO(win.end, 30)
+        })}
+    `;
+
+    const resetBtn = document.getElementById('pt-tl-reset');
+    if (resetBtn) {
+        resetBtn.onclick = async () => {
+            await mutateAndPushToGitHub((targetDb) => {
+                if (targetDb.patients[pid]?.postTransplant) targetDb.patients[pid].postTransplant.chimerismPlan = '';
+            }, `Reset post-tx Chimerism plan for BN ${pid}`);
+            openPtTimeline(pid);
+        };
+    }
+
+    wireTimelineContainer(body.querySelector('.tl-wrap'), {
+        target,
+        onPickDate: async (d) => {
+            if (d < bmt && !confirm(`Ngày ${formatISOToVN(d)} trước Ngày 0. Vẫn đặt?`)) return;
+            if (isWeekendISO(d) && !confirm(`${formatFullDayVN(d)} là cuối tuần. Vẫn chọn?`)) return;
+            await mutateAndPushToGitHub((targetDb) => {
+                const rec = targetDb.patients[pid];
+                if (!rec) return;
+                rec.postTransplant = Object.assign(createEmptyPostTx(), rec.postTransplant || {});
+                rec.postTransplant.chimerismPlan = d;
+                rec.updatedAt = new Date().toISOString();
+            }, `Set post-tx Chimerism plan ${d} for BN ${pid}`);
+            openPtTimeline(pid);
+        }
+    });
+
+    openModal('modal-pt-timeline');
+};
 
 function renderPostTxView(totalPt) {
     const list = getFilteredPostTxList();
@@ -1323,9 +2588,9 @@ function renderPostTxView(totalPt) {
                         <tr>
                             <th style="min-width:155px;">Bệnh nhân</th>
                             <th style="min-width:120px;">Ngày sau ghép</th>
-                            <th style="min-width:185px;">Chimerism</th>
-                            <th style="min-width:230px;">Vấn đề theo dõi (theo ngày)</th>
-                            <th style="min-width:270px;">Xét nghiệm gần nhất</th>
+                            <th style="min-width:220px;">Chimerism</th>
+                            <th style="min-width:220px;">Vấn đề theo dõi (theo ngày)</th>
+                            <th style="min-width:260px;">Xét nghiệm gần nhất</th>
                             <th style="width:95px;">Thao tác</th>
                         </tr>
                     </thead>
@@ -1350,6 +2615,7 @@ function renderPostTxView(totalPt) {
                                     </td>
                                     <td>
                                         <div>${h.chimStatusHtml}</div>
+                                        ${h.nextChimHtml}
                                         <div style="margin-top:6px;">
                                             <label class="chim-toggle ${checked ? 'checked' : ''}">
                                                 <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChimerismToday('${esc(p.pid)}', this.checked, this)">
@@ -1402,6 +2668,7 @@ function renderPostTxView(totalPt) {
                             </label>
                         </div>
                         <div style="margin-top:4px;">${h.chimStatusHtml}</div>
+                        ${h.nextChimHtml}
                     </div>
 
                     <div class="p-section">
@@ -1674,7 +2941,6 @@ document.getElementById('btn-save-patient').onclick = async () => {
     if (!pid) return toast('Cần nhập Mã bệnh nhân (PID)!');
 
     const editedPbg = normalizeBloodGroup(document.getElementById('e-bg').value.trim());
-
     const tfBg = normalizeBloodGroup(document.getElementById('e-tf-bg').value.trim());
     const tfVol = parseInt(document.getElementById('e-tf-vol').value.trim(), 10) || 0;
     const tfDetail = document.getElementById('e-tf-detail').value.trim();
@@ -1745,7 +3011,7 @@ document.getElementById('btn-save-patient').onclick = async () => {
             : '';
 
         targetDb.patients[pid] = {
-            ...old, // Bảo toàn postTransplant & lastVisitId
+            ...old,
             pid,
             name: document.getElementById('e-name').value.trim(),
             gender: document.getElementById('e-gender').value.trim(),
@@ -1920,6 +3186,7 @@ document.getElementById('btn-save-pt').onclick = async () => {
     const ok = await mutateAndPushToGitHub((targetDb) => {
         const old = targetDb.patients[pid] || { pid, hgbHistory: [], drugs: [] };
         const preservedLabs = old.postTransplant?.latestLabs || ptEditState.existingLabs || { updatedAt: '', items: {} };
+        const preservedPlan = old.postTransplant?.chimerismPlan || '';
         const pbgDate = editedPbg
             ? (editedPbg === (old.patientBloodGroup || '') ? (old.patientBloodGroupDate || '') : '')
             : '';
@@ -1936,6 +3203,7 @@ document.getElementById('btn-save-pt').onclick = async () => {
                 enabled: true,
                 transplantDate: txDate,
                 chimerismDates: cleanedChim,
+                chimerismPlan: preservedPlan,
                 problemNotes: cleanedNotes,
                 latestLabs: preservedLabs
             },
@@ -1946,9 +3214,36 @@ document.getElementById('btn-save-pt').onclick = async () => {
     if (ok) closeModal('modal-edit-pt');
 };
 
-// ===== XUẤT CSV (THEO TAB HIỆN TẠI, ĐỒNG BỘ v2.2.1) =====
+// ===== XUẤT CSV (THEO TAB HIỆN TẠI: THAL / SAU GHÉP / CHIMERISM) =====
 document.getElementById('btn-export').onclick = () => {
     const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+    if (currentTab === 'chimerism') {
+        const list = getFilteredChimStates();
+        const headers = ['KyHieu', 'MaBMTPlus', 'HoTen', 'NgaySinh', 'NgayGhep_D0', 'D_HienTai', 'LayGanNhat', 'KetQuaGanNhat', 'NgayDuTinh', 'MocDuTinh', 'NguonLich', 'ChoKQ', 'GhiChu'];
+        const rows = list.map(s => [
+            s.item.alias || '',
+            s.item.code || '',
+            s.item.name || '',
+            formatISOToVN(s.item.dob),
+            formatISOToVN(s.bmt),
+            s.bmt ? fmtBmtD(getTodayISO(), s.bmt) : '',
+            s.latest ? formatISOToVN(s.latest.date) : '',
+            s.latest ? normalizeChimVal(s.latest.value) : '',
+            s.target ? formatISOToVN(s.target) : '',
+            s.target && s.bmt ? fmtBmtD(s.target, s.bmt) : '',
+            s.targetSource === 'manual' ? 'Chốt tay' : 'Tự động BMT+30k',
+            s.pending.map(d => formatISOToVN(d, true)).join('; '),
+            s.item.note || ''
+        ].map(csvCell).join(','));
+        const blob = new Blob(['\uFEFF' + headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Chimerism_${getTodayISO()}.csv`;
+        a.click();
+        log('SUCCESS', 'EXPORT', `Đã xuất CSV Chimerism (${list.length} dòng)`);
+        return;
+    }
 
     if (currentTab === 'post_tx') {
         const list = getFilteredPostTxList();
@@ -2015,9 +3310,11 @@ document.getElementById('btn-export').onclick = () => {
 // ===== SỰ KIỆN THANH CÔNG CỤ =====
 document.getElementById('sw-thal').onclick = () => switchTab('thal');
 document.getElementById('sw-pt').onclick = () => switchTab('post_tx');
+document.getElementById('sw-chim').onclick = () => switchTab('chimerism');
 document.getElementById('btn-sync').onclick = syncFromGitHub;
 document.getElementById('btn-add').onclick = () => {
-    if (currentTab === 'post_tx') openEditPostTx('');
+    if (currentTab === 'chimerism') openEditChim('', false);
+    else if (currentTab === 'post_tx') openEditPostTx('');
     else openEdit('');
 };
 document.getElementById('btn-view-toggle').onclick = () => { viewMode = viewMode === 'table' ? 'card' : 'table'; render(); };
@@ -2064,7 +3361,10 @@ document.getElementById('search-input').oninput = render;
 // Khởi chạy
 try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && cached.patients) db = cached;
+    if (cached && cached.patients) {
+        db = cached;
+        ensureChimStore(db);
+    }
 } catch {}
 switchTab(currentTab);
 if (getCfg().token) syncFromGitHub(); else openModal('modal-settings');
@@ -2072,7 +3372,7 @@ if (getCfg().token) syncFromGitHub(); else openModal('modal-settings');
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-            .then(() => log('SUCCESS', 'PWA', 'Service Worker v2.2.1 đã kích hoạt (hỗ trợ Offline).'))
+            .then(() => log('SUCCESS', 'PWA', 'Service Worker v2.3.0 đã kích hoạt (hỗ trợ Offline).'))
             .catch(err => log('ERROR', 'PWA', 'Lỗi đăng ký Service Worker', err.message));
     });
 }
