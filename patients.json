@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T14:06:35.616Z",
+  "updatedAt": "2026-12-28T00:13:03.920Z",
   "patients": {
     "2510043109": {
       "pid": "2510043109",
@@ -6279,18 +6279,18 @@
         "id": "5460011",
         "code": "VN326125",
         "alias": "BN12",
-        "name": "PHẠM KHÁNH MY NGUYỄN",
+        "name": "PHẠM KHÁNH MI NGUYỄN",
         "dob": "2015-06-24",
         "bmt": "2026-12-02",
         "latest": null,
-        "manualPlan": "",
+        "manualPlan": "2027-01-04",
         "pending": [
           "2026-12-26"
         ],
         "history": [],
         "note": "",
         "linkedPid": "",
-        "updatedAt": 1766682000000
+        "updatedAt": 1798380429471
       },
       "5503498": {
         "id": "5503498",
